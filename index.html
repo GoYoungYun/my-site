@@ -544,6 +544,235 @@
     }
 
     /* =========================================
+       1.5. Ocean Wave-Parting Scroll Reveal ("바다")
+    ========================================= */
+    .ocean-story {
+      position: relative;
+      height: 240vh;
+      background-color: #02314E;
+    }
+
+    .ocean-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background-color: #F4F8FC;
+    }
+
+    .ocean-photo-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ocean-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.16);
+      will-change: transform;
+    }
+
+    .ocean-photo-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(1, 30, 48, 0.14) 0%,
+        rgba(1, 30, 48, 0.04) 45%,
+        rgba(1, 25, 42, 0.72) 100%
+      );
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    /* Sculpted Wave Curtains that part left & right on scroll */
+    .ocean-waves {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ocean-wave-panel {
+      position: absolute;
+      top: -4%;
+      height: 108%;
+      width: 68%;
+      will-change: transform, opacity;
+    }
+
+    .ocean-wave-left {
+      left: -8%;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ocean-wave-right {
+      right: -8%;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ocean-wave-panel svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Giant Masked Typography ("바다") */
+    .ocean-word-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .ocean-word {
+      font-size: clamp(6.2rem, 19vw, 15.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      background-image: url('image/main_scroll.png');
+      background-size: cover;
+      background-position: center 45%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(2, 49, 78, 0.16));
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    .ocean-scroll-cue {
+      margin-top: 28px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: rgba(2, 49, 78, 0.78);
+      letter-spacing: -0.01em;
+      will-change: opacity, transform;
+    }
+
+    .ocean-scroll-arrow {
+      width: 24px;
+      height: 24px;
+      color: var(--navy);
+      animation: oceanCueBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes oceanCueBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Revealed Scene Caption */
+    .ocean-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 56px;
+      z-index: 5;
+      color: #FFFFFF;
+      opacity: 0;
+      transform: translateY(24px);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    .ocean-caption-eyebrow {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(2, 49, 78, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      margin-bottom: 14px;
+    }
+
+    .ocean-caption-title {
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      text-shadow: 0 4px 20px rgba(0, 18, 34, 0.55);
+    }
+
+    .ocean-caption-sub {
+      margin-top: 10px;
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 18, 34, 0.45);
+    }
+
+    @media (max-width: 768px) {
+      .ocean-story {
+        height: 200vh;
+      }
+
+      .ocean-wave-panel {
+        width: 72%;
+      }
+
+      .ocean-wave-left {
+        left: -10%;
+      }
+
+      .ocean-wave-right {
+        right: -10%;
+      }
+
+      .ocean-caption {
+        bottom: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ocean-story {
+        height: 76vh;
+      }
+
+      .ocean-stage {
+        position: relative;
+        height: 76vh;
+      }
+
+      .ocean-waves,
+      .ocean-word-layer {
+        display: none;
+      }
+
+      .ocean-photo {
+        transform: scale(1.06);
+      }
+
+      .ocean-photo-vignette,
+      .ocean-caption {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* =========================================
        2. Process Section (Pure White #FFFFFF)
        Open 3-column flow without boxed cards
     ========================================= */
@@ -1533,6 +1762,62 @@
       </div>
     </section>
 
+    <!-- 1.5. Ocean Wave-Parting Scroll Reveal ("바다") -->
+    <section class="ocean-story" id="oceanStory" aria-label="서해 바다 꽃게 조업 현장">
+      <div class="ocean-stage">
+        <div class="ocean-photo-wrap">
+          <img src="image/main_scroll.png" alt="서해 바다에서 꽃게 그물을 끌어올리는 신선한 조업 현장" class="ocean-photo" id="oceanPhoto" loading="lazy" />
+        </div>
+        <div class="ocean-photo-vignette" id="oceanVignette" aria-hidden="true"></div>
+
+        <!-- Parting Wave Curtains -->
+        <div class="ocean-waves" aria-hidden="true">
+          <div class="ocean-wave-panel ocean-wave-left" id="oceanWaveLeft">
+            <svg viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer sea spray glow -->
+              <path d="M0 0 H572 C610 170, 520 330, 582 510 C618 655, 525 815, 578 1000 H0 Z" fill="rgba(162, 206, 232, 0.34)" />
+              <!-- Main misty wave body -->
+              <path d="M0 0 H555 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000 H0 Z" fill="rgba(244, 248, 252, 0.92)" />
+              <!-- Foaming wave crest -->
+              <path d="M555 0 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" />
+              <path d="M540 0 C577 170, 487 330, 549 510 C585 655, 493 815, 545 1000" stroke="rgba(2, 49, 78, 0.14)" stroke-width="3" fill="none" />
+            </svg>
+          </div>
+          <div class="ocean-wave-panel ocean-wave-right" id="oceanWaveRight">
+            <svg viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer sea spray glow -->
+              <path d="M600 0 H28 C-10 170, 80 330, 18 510 C-18 655, 75 815, 22 1000 H600 Z" fill="rgba(162, 206, 232, 0.34)" />
+              <!-- Main misty wave body -->
+              <path d="M600 0 H45 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000 H600 Z" fill="rgba(244, 248, 252, 0.92)" />
+              <!-- Foaming wave crest -->
+              <path d="M45 0 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" />
+              <path d="M60 0 C23 170, 113 330, 51 510 C15 655, 107 815, 55 1000" stroke="rgba(2, 49, 78, 0.14)" stroke-width="3" fill="none" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Masked Typography Portal -->
+        <div class="ocean-word-layer" aria-hidden="true">
+          <div class="ocean-word" id="oceanWord">바다</div>
+          <div class="ocean-scroll-cue" id="oceanCue">
+            <span>스크롤하여 바다 현장 속으로 들어가 보세요</span>
+            <svg class="ocean-scroll-arrow" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Revealed Caption -->
+        <div class="ocean-caption" id="oceanCaption">
+          <div class="container">
+            <span class="ocean-caption-eyebrow">FRESH FROM THE SEA</span>
+            <h2 class="ocean-caption-title">바다에서 갓 올린 신선함 그대로</h2>
+            <p class="ocean-caption-sub">sea night는 산지의 생생한 신선함을 고객 식탁까지 그대로 직송합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. Process Section -->
     <section class="section process-section" id="process">
       <div class="container">
@@ -2023,6 +2308,85 @@
           }
         });
       });
+
+      // Ocean Wave-Parting Scroll Animation ("바다")
+      const oceanStory = document.getElementById('oceanStory');
+      const oceanWaveLeft = document.getElementById('oceanWaveLeft');
+      const oceanWaveRight = document.getElementById('oceanWaveRight');
+      const oceanWord = document.getElementById('oceanWord');
+      const oceanCue = document.getElementById('oceanCue');
+      const oceanPhoto = document.getElementById('oceanPhoto');
+      const oceanVignette = document.getElementById('oceanVignette');
+      const oceanCaption = document.getElementById('oceanCaption');
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let oceanTicking = false;
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function updateOceanScroll() {
+        oceanTicking = false;
+        if (!oceanStory || prefersReduced) return;
+
+        const rect = oceanStory.getBoundingClientRect();
+        const scrollable = oceanStory.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+
+        const p = clamp01(-rect.top / scrollable);
+
+        // Waves part smoothly left & right (0.04 -> 0.78)
+        const waveT = easeInOutCubic(clamp01((p - 0.04) / 0.74));
+        const shiftX = waveT * 116;
+        const shiftY = waveT * -2.5;
+        oceanWaveLeft.style.transform = 'translate3d(' + (-shiftX).toFixed(2) + '%, ' + shiftY.toFixed(2) + '%, 0)';
+        oceanWaveRight.style.transform = 'translate3d(' + shiftX.toFixed(2) + '%, ' + (-shiftY).toFixed(2) + '%, 0)';
+        const waveOpacity = clamp01(1 - (p - 0.64) / 0.18);
+        oceanWaveLeft.style.opacity = waveOpacity.toFixed(3);
+        oceanWaveRight.style.opacity = waveOpacity.toFixed(3);
+
+        // Giant "바다" text zooms forward & dissolves as waves open
+        const wordT = clamp01(p / 0.60);
+        const wordScale = 1 + easeInOutCubic(wordT) * 1.9;
+        const wordOpacity = clamp01(1 - wordT * 1.15);
+        oceanWord.style.transform = 'scale(' + wordScale.toFixed(3) + ')';
+        oceanWord.style.opacity = wordOpacity.toFixed(3);
+
+        // Scroll hint fades out immediately on scroll
+        const cueOpacity = clamp01(1 - p / 0.18);
+        oceanCue.style.opacity = cueOpacity.toFixed(3);
+        oceanCue.style.transform = 'translateY(' + (p * 30).toFixed(1) + 'px)';
+
+        // Background ocean photo subtle cinematic parallax zoom-out (stays >= 1.05 to keep edges clean)
+        const photoScale = 1.16 - easeOutCubic(p) * 0.11;
+        oceanPhoto.style.transform = 'scale(' + photoScale.toFixed(3) + ')';
+
+        // Vignette & caption fade in once waves have parted (0.62 -> 0.88)
+        const capT = easeOutCubic(clamp01((p - 0.62) / 0.26));
+        oceanVignette.style.opacity = capT.toFixed(3);
+        oceanCaption.style.opacity = capT.toFixed(3);
+        oceanCaption.style.transform = 'translateY(' + ((1 - capT) * 24).toFixed(1) + 'px)';
+      }
+
+      if (oceanStory && !prefersReduced) {
+        window.addEventListener('scroll', function () {
+          if (!oceanTicking) {
+            oceanTicking = true;
+            window.requestAnimationFrame(updateOceanScroll);
+          }
+        }, { passive: true });
+        window.addEventListener('resize', updateOceanScroll, { passive: true });
+        updateOceanScroll();
+      }
 
       // Active navigation highlight on scroll
       const navLinks = document.querySelectorAll('.nav-links a');
