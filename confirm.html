@@ -609,6 +609,7 @@
         >
           <input type="hidden" name="_subject" id="mailSubject" value="[sea night 셀러 문의]" />
           <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" id="mailNext" value="" />
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -652,7 +653,8 @@
         <h2>위탁판매 문의가 정상 접수되었습니다!</h2>
         <p>
           선택하신 상품 목록과 연락처가 sea night 담당자에게 전달되었습니다.<br />
-          확인 후 공급 단가표와 판매용 이미지 자료를 빠르게 안내해 드리겠습니다.
+          확인 후 공급 단가표와 판매용 이미지 자료를 빠르게 안내해 드리겠습니다.<br />
+          <strong id="redirectCountdown" style="display:inline-block;margin-top:10px;color:#02314E;">3초 후 메인 화면으로 자동 이동합니다.</strong>
         </p>
         <div class="state-actions">
           <a href="index.html" class="btn-submit">메인으로 돌아가기</a>
@@ -693,6 +695,17 @@
         step3Pill.classList.add('is-current');
         heroTitle.textContent = '문의 접수가 완료되었습니다';
         heroDesc.textContent = '남겨주신 내용으로 담당자가 빠르게 연락드리겠습니다.';
+        let remain = 3;
+        const countdownEl = document.getElementById('redirectCountdown');
+        const timer = setInterval(function () {
+          remain -= 1;
+          if (remain <= 0) {
+            clearInterval(timer);
+            window.location.href = 'index.html';
+          } else if (countdownEl) {
+            countdownEl.textContent = remain + '초 후 메인 화면으로 자동 이동합니다.';
+          }
+        }, 1000);
         return;
       }
 
