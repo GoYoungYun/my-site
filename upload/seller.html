@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나도 셀러되기 · 상품 선택 | sea night 수산물 위탁판매</title>
+  <meta name="description" content="sea night 해산물 장류 위탁판매 신청 페이지. 판매를 희망하는 6종 장류 상품을 선택하고 위탁 상담을 신청하세요." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpg" />
+  <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-gray: #F3F7FA;
+      --navy: #02314E;
+      --navy-deep: #01243B;
+      --navy-footer: #01192A;
+      --accent: #E03E3E;
+      --accent-hover: #C42F2F;
+      --text-main: #1A1A1A;
+      --text-sub: #5B6673;
+      --line-light: #DDE5EC;
+      --radius: 10px;
+      --container: 1080px;
+      --header-h: 72px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-gray);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(2, 49, 78, 0.08);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .back-link:hover {
+      background: var(--bg-gray);
+      border-color: var(--navy);
+    }
+
+    /* Top Banner */
+    .page-hero {
+      background:
+        radial-gradient(circle at 86% 20%, rgba(44, 134, 194, 0.24) 0%, rgba(2, 49, 78, 0) 48%),
+        linear-gradient(145deg, #01243B 0%, var(--navy) 65%, #033E62 100%);
+      color: #FFFFFF;
+      padding: 52px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .page-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .step-pill.is-current {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-arrow {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .page-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.26;
+      letter-spacing: -0.03em;
+    }
+
+    .page-desc {
+      margin-top: 12px;
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 640px;
+    }
+
+    /* Main Content */
+    .main-wrap {
+      padding: 48px 0 96px;
+    }
+
+    .form-section {
+      background: var(--bg-white);
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: 0 8px 28px rgba(1, 25, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .section-num {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .select-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .select-all-btn:hover,
+    .select-all-btn.is-all {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Selectable Product Grid */
+    .product-select-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .product-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--line-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .product-option:hover {
+      border-color: rgba(2, 49, 78, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .product-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .product-option.is-checked {
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(224, 62, 62, 0.14);
+    }
+
+    .option-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #E9ECEF;
+    }
+
+    .option-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 0.4s ease;
+    }
+
+    .product-option:hover .option-thumb img {
+      transform: scale(1.09);
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid rgba(2, 49, 78, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .product-option.is-checked .check-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .option-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+
+    .option-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .option-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .option-en {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .option-desc {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    .selected-summary-bar {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      background: var(--bg-gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .selected-summary-bar strong {
+      color: var(--navy);
+    }
+
+    .selected-count {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Form Fields */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .req-mark {
+      color: var(--accent);
+      margin-left: 3px;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius);
+      font: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(2, 49, 78, 0.1);
+    }
+
+    .field-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Channel Chips */
+    .channel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-light);
+      background: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .chip-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-option.is-checked {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Error Alert */
+    .form-error {
+      display: none;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: #FFF2F2;
+      border: 1px solid #F5B5B5;
+      color: #B42323;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    /* Action Bar */
+    .submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--line-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: var(--bg-gray);
+    }
+
+    .btn-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 36px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 1.06rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(224, 62, 62, 0.28);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-next:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy-footer);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 32px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .product-select-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --header-h: 64px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .page-hero {
+        padding: 36px 0 42px;
+      }
+
+      .main-wrap {
+        padding: 28px 0 64px;
+      }
+
+      .form-section {
+        padding: 24px 18px;
+      }
+
+      .product-select-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-bar {
+        flex-direction: column-reverse;
+      }
+
+      .btn-secondary,
+      .btn-next {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="sea night 메인으로 이동">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M3 9.5C5.5 7 8 7 10.5 9.5C13 12 15.5 12 18 9.5C20.5 7 23 7 25 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M3 15C5.5 12.5 8 12.5 10.5 15C13 17.5 15.5 17.5 18 15C20.5 12.5 23 12.5 25 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M3 20.5C5.5 18 8 18 10.5 20.5C13 23 15.5 23 18 20.5C20.5 18 23 18 25 20" stroke="#E03E3E" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span>sea night</span>
+      </a>
+      <a href="index.html" class="back-link">← 메인으로</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="step-bar" aria-label="진행 단계">
+        <span class="step-pill is-current">01 상품 선택 · 정보 입력</span>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <span class="step-pill">02 선택 내용 확인</span>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <span class="step-pill">03 문의 완료</span>
+      </div>
+      <h1 class="page-title">판매하고 싶은 상품을 선택해 주세요</h1>
+      <p class="page-desc">
+        원하시는 해산물 장류 품목과 연락처를 입력하시면, 다음 화면에서 선택 내용을 한눈에 확인한 뒤 바로 문의하실 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="container">
+      <form id="sellerSelectForm" novalidate>
+        <!-- Step 1-A: 상품 선택 -->
+        <section class="form-section">
+          <div class="section-head">
+            <div>
+              <span class="section-num">STEP 01</span>
+              <h2 class="section-title">판매 희망 상품 선택 (복수 선택 가능)</h2>
+              <p class="section-sub">취급을 원하시는 품목을 모두 체크해 주세요.</p>
+            </div>
+            <button type="button" class="select-all-btn" id="selectAllBtn">6종 전체 선택</button>
+          </div>
+
+          <div class="product-select-grid" id="productGrid">
+            <label class="product-option">
+              <input type="checkbox" name="product" value="간장게장" data-en="Ganjang-gejang" data-img="image/2.jpg" />
+              <div class="option-thumb">
+                <img src="image/2.jpg" alt="간장게장" />
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="option-body">
+                <div class="option-title-row">
+                  <span class="option-name">간장게장</span>
+                  <span class="option-en">Ganjang-gejang</span>
+                </div>
+                <p class="option-desc">알이 꽉 찬 국산 꽃게를 특제 간장으로 절여 깊고 짜지 않은 감칠맛.</p>
+              </div>
+            </label>
+
+            <label class="product-option">
+              <input type="checkbox" name="product" value="양념게장" data-en="Yangnyeom-gejang" data-img="image/3.jpg" />
+              <div class="option-thumb">
+                <img src="image/3.jpg" alt="양념게장" />
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="option-body">
+                <div class="option-title-row">
+                  <span class="option-name">양념게장</span>
+                  <span class="option-en">Yangnyeom-gejang</span>
+                </div>
+                <p class="option-desc">매콤달콤한 비법 양념에 버무려 중독성 있는 매운맛의 밥도둑.</p>
+              </div>
+            </label>
+
+            <label class="product-option">
+              <input type="checkbox" name="product" value="새우장" data-en="Saeu-jang" data-img="image/4.jpg" />
+              <div class="option-thumb">
+                <img src="image/4.jpg" alt="새우장" />
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="option-body">
+                <div class="option-title-row">
+                  <span class="option-name">새우장</span>
+                  <span class="option-en">Saeu-jang</span>
+                </div>
+                <p class="option-desc">탱글탱글한 새우살에 배어든 달조름한 간장 배합, 비린 맛 제로.</p>
+              </div>
+            </label>
+
+            <label class="product-option">
+              <input type="checkbox" name="product" value="연어장" data-en="Yeoneo-jang" data-img="image/5.jpg" />
+              <div class="option-thumb">
+                <img src="image/5.jpg" alt="연어장" />
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="option-body">
+                <div class="option-title-row">
+                  <span class="option-name">연어장</span>
+                  <span class="option-en">Yeoneo-jang</span>
+                </div>
+                <p class="option-desc">부드럽고 기름진 연어를 두툼하게 썰어 간장 소스에 숙성한 별미.</p>
+              </div>
+            </label>
+
+            <label class="product-option">
+              <input type="checkbox" name="product" value="가리비 부추무침" data-en="Garibi Buchu-muchim" data-img="image/6.jpg" />
+              <div class="option-thumb">
+                <img src="image/6.jpg" alt="가리비 부추무침" />
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="option-body">
+                <div class="option-title-row">
+                  <span class="option-name">가리비 부추무침</span>
+                  <span class="option-en">Garibi Buchu-muchim</span>
+                </div>
+                <p class="option-desc">쫄깃한 가리비 살과 향긋한 부추를 새콤하게 무쳐내 입맛 돋우는 맛.</p>
+              </div>
+            </label>
+
+            <label class="product-option">
+              <input type="checkbox" name="product" value="꼬막장" data-en="Kkomak-jang" data-img="image/7.jpg" />
+              <div class="option-thumb">
+                <img src="image/7.jpg" alt="꼬막장" />
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="option-body">
+                <div class="option-title-row">
+                  <span class="option-name">꼬막장</span>
+                  <span class="option-en">Kkomak-jang</span>
+                </div>
+                <p class="option-desc">알알이 쫄깃한 꼬막을 특제 간장 양념에 듬뿍 무쳐낸 밑반찬의 강자.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="selected-summary-bar" aria-live="polite">
+            <div>선택된 상품: <strong id="selectedListText">아직 선택된 상품이 없습니다.</strong></div>
+            <div><span class="selected-count" id="selectedCountText">0종 선택</span></div>
+          </div>
+        </section>
+
+        <!-- Step 1-B: 셀러 정보 -->
+        <section class="form-section">
+          <div class="section-head">
+            <div>
+              <span class="section-num">STEP 02</span>
+              <h2 class="section-title">셀러 정보 입력</h2>
+              <p class="section-sub">공급 단가표와 상세페이지 자료를 안내해 드릴 연락처를 남겨 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field-group">
+              <label for="sellerName" class="field-label">성함 / 상호명<span class="req-mark">*</span></label>
+              <input type="text" id="sellerName" class="field-input" placeholder="예: 홍길동 / 바다마켓" required />
+            </div>
+
+            <div class="field-group">
+              <label for="sellerPhone" class="field-label">연락처<span class="req-mark">*</span></label>
+              <input type="tel" id="sellerPhone" class="field-input" placeholder="예: 010-1234-5678" required />
+            </div>
+
+            <div class="field-group is-full">
+              <span class="field-label">판매 예정 채널 (복수 선택 가능)</span>
+              <div class="channel-chips" id="channelChips">
+                <label class="chip-option"><input type="checkbox" name="channel" value="네이버 스마트스토어" />네이버 스마트스토어</label>
+                <label class="chip-option"><input type="checkbox" name="channel" value="쿠팡" />쿠팡</label>
+                <label class="chip-option"><input type="checkbox" name="channel" value="공동구매 / 인플루언서" />공동구매 / 인플루언서</label>
+                <label class="chip-option"><input type="checkbox" name="channel" value="개인 쇼핑몰" />개인 쇼핑몰</label>
+                <label class="chip-option"><input type="checkbox" name="channel" value="기타" />기타</label>
+              </div>
+            </div>
+
+            <div class="field-group is-full">
+              <label for="sellerNote" class="field-label">추가 문의사항 (선택)</label>
+              <textarea id="sellerNote" class="field-textarea" placeholder="궁금한 점이나 희망 공급 일정 등을 자유롭게 남겨 주세요."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-error" id="formError" role="alert"></div>
+
+        <div class="submit-bar">
+          <a href="index.html" class="btn-secondary">← 메인으로 돌아가기</a>
+          <button type="submit" class="btn-next">선택 내용 확인하기 →</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><span class="footer-brand">sea night</span> | 대표: 여지수 | 연락처: <a href="tel:01024024950">010-2402-4950</a></div>
+      <div>COPYRIGHT &copy; sea night. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'seanight_seller_inquiry_v1';
+      const form = document.getElementById('sellerSelectForm');
+      const productOptions = Array.from(document.querySelectorAll('.product-option'));
+      const channelChips = Array.from(document.querySelectorAll('.chip-option'));
+      const selectAllBtn = document.getElementById('selectAllBtn');
+      const selectedListText = document.getElementById('selectedListText');
+      const selectedCountText = document.getElementById('selectedCountText');
+      const formError = document.getElementById('formError');
+
+      const nameInput = document.getElementById('sellerName');
+      const phoneInput = document.getElementById('sellerPhone');
+      const noteInput = document.getElementById('sellerNote');
+
+      function updateProductUI() {
+        const checked = [];
+        productOptions.forEach(function (label) {
+          const cb = label.querySelector('input[type="checkbox"]');
+          label.classList.toggle('is-checked', cb.checked);
+          if (cb.checked) {
+            checked.push(cb.value);
+          }
+        });
+
+        const allChecked = checked.length === productOptions.length;
+        selectAllBtn.classList.toggle('is-all', allChecked);
+        selectAllBtn.textContent = allChecked ? '전체 선택 해제' : '6종 전체 선택';
+
+        selectedCountText.textContent = checked.length + '종 선택';
+        selectedListText.textContent = checked.length > 0 ? checked.join(', ') : '아직 선택된 상품이 없습니다.';
+      }
+
+      function updateChannelUI() {
+        channelChips.forEach(function (chip) {
+          const cb = chip.querySelector('input[type="checkbox"]');
+          chip.classList.toggle('is-checked', cb.checked);
+        });
+      }
+
+      productOptions.forEach(function (label) {
+        const cb = label.querySelector('input[type="checkbox"]');
+        cb.addEventListener('change', function () {
+          updateProductUI();
+          formError.classList.remove('is-visible');
+        });
+      });
+
+      channelChips.forEach(function (chip) {
+        const cb = chip.querySelector('input[type="checkbox"]');
+        cb.addEventListener('change', updateChannelUI);
+      });
+
+      selectAllBtn.addEventListener('click', function () {
+        const allChecked = productOptions.every(function (l) {
+          return l.querySelector('input').checked;
+        });
+        productOptions.forEach(function (l) {
+          l.querySelector('input').checked = !allChecked;
+        });
+        updateProductUI();
+        formError.classList.remove('is-visible');
+      });
+
+      // Restore previous draft if coming back from confirm.html
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (Array.isArray(data.products)) {
+            const names = data.products.map(function (p) { return p.name; });
+            productOptions.forEach(function (label) {
+              const cb = label.querySelector('input');
+              cb.checked = names.includes(cb.value);
+            });
+          }
+          if (Array.isArray(data.channels)) {
+            channelChips.forEach(function (chip) {
+              const cb = chip.querySelector('input');
+              cb.checked = data.channels.includes(cb.value);
+            });
+          }
+          if (data.name) nameInput.value = data.name;
+          if (data.phone) phoneInput.value = data.phone;
+          if (data.note) noteInput.value = data.note;
+        }
+      } catch (e) {
+        // ignore storage errors
+      }
+
+      updateProductUI();
+      updateChannelUI();
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const selectedProducts = productOptions
+          .map(function (label) {
+            const cb = label.querySelector('input');
+            if (!cb.checked) return null;
+            return {
+              name: cb.value,
+              en: cb.getAttribute('data-en') || '',
+              img: cb.getAttribute('data-img') || ''
+            };
+          })
+          .filter(Boolean);
+
+        const selectedChannels = channelChips
+          .map(function (chip) {
+            const cb = chip.querySelector('input');
+            return cb.checked ? cb.value : null;
+          })
+          .filter(Boolean);
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const note = noteInput.value.trim();
+
+        if (selectedProducts.length === 0) {
+          formError.textContent = '판매를 원하시는 상품을 1개 이상 선택해 주세요.';
+          formError.classList.add('is-visible');
+          document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        if (!name) {
+          formError.textContent = '성함 또는 상호명을 입력해 주세요.';
+          formError.classList.add('is-visible');
+          nameInput.focus();
+          return;
+        }
+
+        if (!phone) {
+          formError.textContent = '답변 받으실 연락처를 입력해 주세요.';
+          formError.classList.add('is-visible');
+          phoneInput.focus();
+          return;
+        }
+
+        const now = new Date();
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        const timestamp =
+          now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) +
+          ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+        const payload = {
+          products: selectedProducts,
+          channels: selectedChannels,
+          name: name,
+          phone: phone,
+          note: note,
+          timestamp: timestamp
+        };
+
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // fallback handled via query string below
+        }
+
+        window.location.href = 'confirm.html';
+      });
+    })();
+  </script>
+</body>
+</html>

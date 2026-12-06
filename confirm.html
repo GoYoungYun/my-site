@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선택 내용 확인 · 위탁판매 문의 | sea night</title>
+  <meta name="description" content="선택하신 sea night 위탁판매 상품과 신청 정보를 확인하고 문의 메일을 전송합니다." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpeg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-gray: #F3F7FA;
+      --navy: #02314E;
+      --navy-deep: #01243B;
+      --navy-footer: #01192A;
+      --accent: #E03E3E;
+      --accent-hover: #C42F2F;
+      --text-main: #1A1A1A;
+      --text-sub: #5B6673;
+      --line-light: #DDE5EC;
+      --radius: 10px;
+      --container: 880px;
+      --header-h: 72px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-gray);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(2, 49, 78, 0.08);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .back-link:hover {
+      background: var(--bg-gray);
+      border-color: var(--navy);
+    }
+
+    /* Hero */
+    .page-hero {
+      background:
+        radial-gradient(circle at 86% 20%, rgba(44, 134, 194, 0.24) 0%, rgba(2, 49, 78, 0) 48%),
+        linear-gradient(145deg, #01243B 0%, var(--navy) 65%, #033E62 100%);
+      color: #FFFFFF;
+      padding: 48px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .page-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .step-pill.is-done {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .step-pill.is-current {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-arrow {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .page-title {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+    }
+
+    .page-desc {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Main Card */
+    .main-wrap {
+      padding: 44px 0 96px;
+    }
+
+    .summary-sheet {
+      background: var(--bg-white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(1, 25, 42, 0.07);
+      border: 1px solid var(--line-light);
+    }
+
+    .sheet-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sheet-header h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-date {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .sheet-body {
+      padding: 32px;
+    }
+
+    .sheet-block + .sheet-block {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .block-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .block-label h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .count-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(224, 62, 62, 0.1);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    /* Checked Product List */
+    .checked-products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .checked-product-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: var(--bg-gray);
+      border: 1px solid var(--line-light);
+    }
+
+    .checked-product-row img {
+      width: 68px;
+      height: 52px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .checked-product-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .checked-product-en {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* Summary Table */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--navy);
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 15px 12px;
+      border-bottom: 1px solid var(--line-light);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.98rem;
+    }
+
+    .summary-table th {
+      width: 130px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #F9FBFD;
+      white-space: nowrap;
+    }
+
+    .summary-table td {
+      color: var(--text-main);
+      white-space: pre-wrap;
+    }
+
+    .mail-notice {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: #F4F8FB;
+      border-left: 4px solid var(--navy);
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .mail-notice strong {
+      color: var(--navy);
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--line-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: var(--bg-gray);
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 36px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 1.08rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(224, 62, 62, 0.3);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* Empty / Complete States */
+    .state-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 56px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(1, 25, 42, 0.06);
+      border: 1px solid var(--line-light);
+    }
+
+    .state-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(2, 49, 78, 0.08);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .state-icon.is-success {
+      background: rgba(224, 62, 62, 0.12);
+      color: var(--accent);
+    }
+
+    .state-card h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .state-card p {
+      font-size: 1rem;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .state-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy-footer);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 32px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --header-h: 64px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .page-hero {
+        padding: 36px 0 42px;
+      }
+
+      .main-wrap {
+        padding: 28px 0 64px;
+      }
+
+      .sheet-header {
+        padding: 20px 20px;
+      }
+
+      .sheet-body {
+        padding: 22px 18px;
+      }
+
+      .checked-products {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-table th {
+        width: 96px;
+        font-size: 0.88rem;
+      }
+
+      .summary-table td {
+        font-size: 0.94rem;
+      }
+
+      .action-bar {
+        flex-direction: column-reverse;
+      }
+
+      .btn-secondary,
+      .btn-submit {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="sea night 메인으로 이동">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M3 9.5C5.5 7 8 7 10.5 9.5C13 12 15.5 12 18 9.5C20.5 7 23 7 25 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M3 15C5.5 12.5 8 12.5 10.5 15C13 17.5 15.5 17.5 18 15C20.5 12.5 23 12.5 25 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M3 20.5C5.5 18 8 18 10.5 20.5C13 23 15.5 23 18 20.5C20.5 18 23 18 25 20" stroke="#E03E3E" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span>sea night</span>
+      </a>
+      <a href="index.html" class="back-link">← 메인으로</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="step-bar" aria-label="진행 단계">
+        <span class="step-pill is-done">01 상품 선택 · 정보 입력</span>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <span class="step-pill is-current" id="step2Pill">02 선택 내용 확인</span>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <span class="step-pill" id="step3Pill">03 문의 완료</span>
+      </div>
+      <h1 class="page-title" id="heroTitle">선택하신 내용을 마지막으로 확인해 주세요</h1>
+      <p class="page-desc" id="heroDesc">
+        아래 확인서의 내용이 그대로 담당자 메일로 전달됩니다. 수정이 필요하면 ‘다시 선택하기’를 눌러 주세요.
+      </p>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="container">
+      <!-- Confirmation Summary View -->
+      <div id="confirmView">
+        <div class="summary-sheet">
+          <div class="sheet-header">
+            <h2>sea night 위탁판매 신청 확인서</h2>
+            <span class="sheet-date" id="summaryDate"></span>
+          </div>
+
+          <div class="sheet-body">
+            <div class="sheet-block">
+              <div class="block-label">
+                <h3>선택한 판매 희망 상품</h3>
+                <span class="count-badge" id="summaryCount">총 0종</span>
+              </div>
+              <div class="checked-products" id="checkedProductsList"></div>
+            </div>
+
+            <div class="sheet-block">
+              <div class="block-label">
+                <h3>신청자 정보</h3>
+              </div>
+              <table class="summary-table" aria-label="신청자 입력 정보">
+                <tbody>
+                  <tr>
+                    <th scope="row">성함 / 상호명</th>
+                    <td id="summaryName">-</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">연락처</th>
+                    <td id="summaryPhone">-</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">판매 채널</th>
+                    <td id="summaryChannels">-</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">추가 문의사항</th>
+                    <td id="summaryNote">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mail-notice">
+              <strong>문의하기</strong> 버튼을 누르면 위 확인서 내용이 <strong>sea night 담당자 메일</strong>로 바로 전송됩니다. 빠른 상담을 원하시면 <a href="tel:01024024950"><strong>010-2402-4950</strong></a>으로 전화 주세요.
+            </div>
+          </div>
+        </div>
+
+        <!-- FormSubmit Email Form (sends exact confirmation sheet to kyy9212@naver.com) -->
+        <form
+          id="mailSubmitForm"
+          action="https://formsubmit.co/kyy9212@naver.com"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" id="mailSubject" value="[sea night 셀러 문의]" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" id="mailNext" value="" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <input type="hidden" name="선택 상품 목록" id="fieldProducts" value="" />
+          <input type="hidden" name="선택 상품 수" id="fieldCount" value="" />
+          <input type="hidden" name="성함 / 상호명" id="fieldName" value="" />
+          <input type="hidden" name="연락처" id="fieldPhone" value="" />
+          <input type="hidden" name="판매 예정 채널" id="fieldChannels" value="" />
+          <input type="hidden" name="추가 문의사항" id="fieldNote" value="" />
+          <input type="hidden" name="신청 일시" id="fieldTimestamp" value="" />
+          <input type="hidden" name="확인서 전문" id="fieldSummaryText" value="" />
+
+          <div class="action-bar">
+            <a href="seller.html" class="btn-secondary">← 다시 선택하기</a>
+            <button type="submit" class="btn-submit" id="submitBtn">이 내용으로 문의하기</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Empty State (if visited directly without selecting) -->
+      <div id="emptyView" class="state-card is-hidden">
+        <div class="state-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>선택된 상품 내역이 없습니다</h2>
+        <p>먼저 판매를 희망하시는 상품과 연락처를 선택해 주세요.</p>
+        <div class="state-actions">
+          <a href="seller.html" class="btn-submit">상품 선택하러 가기 →</a>
+        </div>
+      </div>
+
+      <!-- Sent Complete State (?sent=1) -->
+      <div id="completeView" class="state-card is-hidden">
+        <div class="state-icon is-success" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>위탁판매 문의가 정상 접수되었습니다!</h2>
+        <p>
+          선택하신 상품 목록과 연락처가 sea night 담당자에게 전달되었습니다.<br />
+          확인 후 공급 단가표와 판매용 이미지 자료를 빠르게 안내해 드리겠습니다.
+        </p>
+        <div class="state-actions">
+          <a href="index.html" class="btn-submit">메인으로 돌아가기</a>
+          <a href="tel:01024024950" class="btn-secondary">010-2402-4950 바로 전화하기</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><span class="footer-brand">sea night</span> | 대표: 여지수 | 연락처: <a href="tel:01024024950">010-2402-4950</a></div>
+      <div>COPYRIGHT &copy; sea night. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'seanight_seller_inquiry_v1';
+      const params = new URLSearchParams(window.location.search);
+      const isSent = params.get('sent') === '1';
+
+      const confirmView = document.getElementById('confirmView');
+      const emptyView = document.getElementById('emptyView');
+      const completeView = document.getElementById('completeView');
+      const step2Pill = document.getElementById('step2Pill');
+      const step3Pill = document.getElementById('step3Pill');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroDesc = document.getElementById('heroDesc');
+
+      if (isSent) {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        confirmView.classList.add('is-hidden');
+        emptyView.classList.add('is-hidden');
+        completeView.classList.remove('is-hidden');
+        step2Pill.classList.remove('is-current');
+        step2Pill.classList.add('is-done');
+        step3Pill.classList.add('is-current');
+        heroTitle.textContent = '문의 접수가 완료되었습니다';
+        heroDesc.textContent = '남겨주신 내용으로 담당자가 빠르게 연락드리겠습니다.';
+        return;
+      }
+
+      let data = null;
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (raw) data = JSON.parse(raw);
+      } catch (e) {}
+
+      if (!data || !Array.isArray(data.products) || data.products.length === 0) {
+        confirmView.classList.add('is-hidden');
+        emptyView.classList.remove('is-hidden');
+        return;
+      }
+
+      // Render summary
+      document.getElementById('summaryDate').textContent = '작성 일시: ' + (data.timestamp || '');
+      document.getElementById('summaryCount').textContent = '총 ' + data.products.length + '종 선택';
+
+      const listEl = document.getElementById('checkedProductsList');
+      listEl.innerHTML = '';
+      data.products.forEach(function (item) {
+        const card = document.createElement('div');
+        card.className = 'checked-product-row';
+
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.name;
+
+        const info = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'checked-product-name';
+        nameEl.textContent = item.name;
+
+        const enEl = document.createElement('div');
+        enEl.className = 'checked-product-en';
+        enEl.textContent = item.en;
+
+        info.appendChild(nameEl);
+        info.appendChild(enEl);
+        card.appendChild(img);
+        card.appendChild(info);
+        listEl.appendChild(card);
+      });
+
+      const channelsText = (data.channels && data.channels.length > 0) ? data.channels.join(', ') : '미선택';
+      const noteText = data.note ? data.note : '없음';
+      const productNamesList = data.products.map(function (p, idx) {
+        return (idx + 1) + '. ' + p.name + (p.en ? ' (' + p.en + ')' : '');
+      }).join('\n');
+      const productNamesInline = data.products.map(function (p) { return p.name; }).join(', ');
+
+      document.getElementById('summaryName').textContent = data.name;
+      document.getElementById('summaryPhone').textContent = data.phone;
+      document.getElementById('summaryChannels').textContent = channelsText;
+      document.getElementById('summaryNote').textContent = noteText;
+
+      // Populate hidden FormSubmit email fields matching the confirmation sheet verbatim
+      document.getElementById('mailSubject').value =
+        '[sea night 셀러 문의] ' + data.name + '님 (' + data.products.length + '종 선택)';
+      document.getElementById('fieldProducts').value = productNamesInline;
+      document.getElementById('fieldCount').value = '총 ' + data.products.length + '종';
+      document.getElementById('fieldName').value = data.name;
+      document.getElementById('fieldPhone').value = data.phone;
+      document.getElementById('fieldChannels').value = channelsText;
+      document.getElementById('fieldNote').value = noteText;
+      document.getElementById('fieldTimestamp').value = data.timestamp || '';
+      document.getElementById('fieldSummaryText').value =
+        '=== sea night 위탁판매 신청 확인서 ===\n' +
+        '작성 일시: ' + (data.timestamp || '') + '\n\n' +
+        '[선택한 판매 희망 상품 (' + data.products.length + '종)]\n' +
+        productNamesList + '\n\n' +
+        '[신청자 정보]\n' +
+        '- 성함 / 상호명: ' + data.name + '\n' +
+        '- 연락처: ' + data.phone + '\n' +
+        '- 판매 예정 채널: ' + channelsText + '\n' +
+        '- 추가 문의사항: ' + noteText;
+
+      // Set _next redirect URL when hosted on http/https
+      const nextInput = document.getElementById('mailNext');
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        nextInput.value = window.location.origin + window.location.pathname + '?sent=1';
+      } else {
+        nextInput.removeAttribute('name');
+      }
+
+      document.getElementById('mailSubmitForm').addEventListener('submit', function () {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = '문의 전송 중...';
+      });
+    })();
+  </script>
+</body>
+</html>
