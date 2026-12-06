@@ -1179,6 +1179,73 @@
       letter-spacing: 0.02em;
     }
 
+    /* =========================================
+       Floating Boat CTA ("나도 셀러되기")
+    ========================================= */
+    .floating-boat {
+      position: fixed;
+      right: 26px;
+      bottom: 28px;
+      z-index: 950;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      width: 148px;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 24px rgba(1, 25, 42, 0.28));
+      animation: boatBob 3.4s ease-in-out infinite;
+      transition: transform var(--transition), filter var(--transition);
+    }
+
+    .floating-boat:hover {
+      animation-play-state: paused;
+      transform: translateY(-5px) scale(1.04);
+      filter: drop-shadow(0 18px 30px rgba(1, 25, 42, 0.36));
+    }
+
+    .floating-boat:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
+
+    .floating-boat-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .floating-boat-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56%;
+      transform: translateY(-50%);
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    @keyframes boatBob {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(-1.2deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-boat {
+        animation: none;
+      }
+    }
+
     /* Toast Notice */
     .toast {
       position: fixed;
@@ -1357,6 +1424,16 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
+      }
+
+      .floating-boat {
+        right: 14px;
+        bottom: 18px;
+        width: 124px;
+      }
+
+      .floating-boat-label {
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -1845,6 +1922,29 @@
       <p class="footer-copy">COPYRIGHT &copy; sea night. ALL RIGHTS RESERVED.</p>
     </div>
   </footer>
+
+  <!-- Floating Boat Button -->
+  <a href="#contact" class="floating-boat" aria-label="나도 셀러되기 - 위탁판매 상담 문의로 이동">
+    <svg class="floating-boat-svg" viewBox="0 0 180 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Mast & Flag -->
+      <rect x="87" y="6" width="5" height="22" rx="2.5" fill="#02314E" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M92 8 L116 14.5 L92 21 Z" fill="#E03E3E" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Ship Cabin / Bridge -->
+      <path d="M52 46 L59 26 C60.2 22.8 63 21 66.5 21 H113.5 C117 21 119.8 22.8 121 26 L128 46 Z" fill="#FFFFFF" stroke="#02314E" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Cabin Windows -->
+      <rect x="68" y="29" width="14" height="9" rx="3" fill="#02314E"/>
+      <rect x="88" y="29" width="14" height="9" rx="3" fill="#02314E"/>
+      <rect x="108" y="29" width="10" height="9" rx="3" fill="#02314E"/>
+      <!-- Main Boat Hull -->
+      <path d="M10 46 H170 C166 64 156 83 141 88 H39 C24 83 14 64 10 46 Z" fill="#E03E3E" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Hull Navy Waterline Stripe -->
+      <path d="M27 79 H153 C149 84 145 87 140 88 H40 C35 87 31 84 27 79 Z" fill="#02314E"/>
+      <!-- Ocean Wave Under Boat -->
+      <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#02314E" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span class="floating-boat-label">나도 셀러되기</span>
+  </a>
 
   <div class="toast" id="toastNotice" role="status" aria-live="polite"></div>
 
