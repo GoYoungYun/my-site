@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>선택 내용 확인 · 위탁판매 문의 | sea night</title>
-  <meta name="description" content="선택하신 sea night 위탁판매 상품과 신청 정보를 확인하고 문의 메일을 전송합니다." />
+  <title>선택 내용 확인 · 위탁판매 문의 | 오제이씨푸드</title>
+  <meta name="description" content="선택하신 오제이씨푸드 위탁판매 상품과 신청 정보를 확인하고 문의 메일을 전송합니다." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpg" />
   <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpg" />
@@ -101,10 +101,20 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-svg {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .brand-logo-svg {
+        height: 44px;
+      }
     }
 
     .back-link {
@@ -526,13 +536,21 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="sea night 메인으로 이동">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M3 9.5C5.5 7 8 7 10.5 9.5C13 12 15.5 12 18 9.5C20.5 7 23 7 25 9" stroke="#00BCE8" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M3 15C5.5 12.5 8 12.5 10.5 15C13 17.5 15.5 17.5 18 15C20.5 12.5 23 12.5 25 14.5" stroke="#01ABE8" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M3 20.5C5.5 18 8 18 10.5 20.5C13 23 15.5 23 18 20.5C20.5 18 23 18 25 20" stroke="#485DAB" stroke-width="2.6" stroke-linecap="round"/>
+      <a href="index.html" class="brand" aria-label="오제이씨푸드 메인으로 이동">
+        <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
+          <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+          <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+          <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+          <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+          <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+          <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+          <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+          <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
         </svg>
-        <span>sea night</span>
       </a>
       <a href="index.html" class="back-link">← 메인으로</a>
     </div>
@@ -560,7 +578,7 @@
       <div id="confirmView">
         <div class="summary-sheet">
           <div class="sheet-header">
-            <h2>sea night 위탁판매 신청 확인서</h2>
+            <h2>오제이씨푸드 위탁판매 신청 확인서</h2>
             <span class="sheet-date" id="summaryDate"></span>
           </div>
 
@@ -600,7 +618,7 @@
             </div>
 
             <div class="mail-notice">
-              <strong>문의하기</strong> 버튼을 누르면 위 확인서 내용이 <strong>sea night 담당자 메일</strong>로 바로 전송됩니다. 빠른 상담을 원하시면 <a href="tel:01024024950"><strong>010-2402-4950</strong></a>으로 전화 주세요.
+              <strong>문의하기</strong> 버튼을 누르면 위 확인서 내용이 <strong>오제이씨푸드 담당자 메일</strong>로 바로 전송됩니다. 빠른 상담을 원하시면 <a href="tel:01024024950"><strong>010-2402-4950</strong></a>으로 전화 주세요.
             </div>
           </div>
         </div>
@@ -611,7 +629,7 @@
           action="https://formsubmit.co/kyy9212@naver.com"
           method="POST"
         >
-          <input type="hidden" name="_subject" id="mailSubject" value="[sea night 셀러 문의]" />
+          <input type="hidden" name="_subject" id="mailSubject" value="[오제이씨푸드 셀러 문의]" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" id="mailNext" value="" />
@@ -656,7 +674,7 @@
         </div>
         <h2>위탁판매 문의가 정상 접수되었습니다!</h2>
         <p>
-          선택하신 상품 목록과 연락처가 sea night 담당자에게 전달되었습니다.<br />
+          선택하신 상품 목록과 연락처가 오제이씨푸드 담당자에게 전달되었습니다.<br />
           확인 후 공급 단가표와 판매용 이미지 자료를 빠르게 안내해 드리겠습니다.<br />
           <strong id="redirectCountdown" style="display:inline-block;margin-top:10px;color:#394D94;">3초 후 메인 화면으로 자동 이동합니다.</strong>
         </p>
@@ -670,8 +688,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><span class="footer-brand">sea night</span> | 대표: 여지수 | 연락처: <a href="tel:01024024950">010-2402-4950</a></div>
-      <div>COPYRIGHT &copy; sea night. ALL RIGHTS RESERVED.</div>
+      <div><span class="footer-brand">오제이씨푸드</span> | 대표: 여지수 | 연락처: <a href="tel:01024024950">010-2402-4950</a></div>
+      <div>COPYRIGHT &copy; 오제이씨푸드. ALL RIGHTS RESERVED.</div>
     </div>
   </footer>
 
@@ -769,7 +787,7 @@
 
       // Populate hidden FormSubmit email fields matching the confirmation sheet verbatim
       document.getElementById('mailSubject').value =
-        '[sea night 셀러 문의] ' + data.name + '님 (' + data.products.length + '종 선택)';
+        '[오제이씨푸드 셀러 문의] ' + data.name + '님 (' + data.products.length + '종 선택)';
       document.getElementById('fieldProducts').value = productNamesInline;
       document.getElementById('fieldCount').value = '총 ' + data.products.length + '종';
       document.getElementById('fieldName').value = data.name;
@@ -778,7 +796,7 @@
       document.getElementById('fieldNote').value = noteText;
       document.getElementById('fieldTimestamp').value = data.timestamp || '';
       document.getElementById('fieldSummaryText').value =
-        '=== sea night 위탁판매 신청 확인서 ===\n' +
+        '=== 오제이씨푸드 위탁판매 신청 확인서 ===\n' +
         '작성 일시: ' + (data.timestamp || '') + '\n\n' +
         '[선택한 판매 희망 상품 (' + data.products.length + '종)]\n' +
         productNamesList + '\n\n' +

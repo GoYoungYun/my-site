@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sea night | 인천 수산물 해산물 장류 위탁판매 B2B</title>
-  <meta name="description" content="재고와 배송 걱정 없는 해산물 장류 위탁판매, sea night. 인천 서해구 가좌동 수산물 위탁판매 파트너로 간장게장, 양념게장, 새우장, 연어장, 가리비 부추무침, 꼬막장 6종 당일 발송을 지원합니다." />
-  <meta name="keywords" content="sea night, 씨나이트, 수산물 위탁판매, 해산물 장류 위탁판매, B2B 수산물 도매, 간장게장 위탁, 양념게장 위탁, 새우장 위탁, 연어장 위탁, 꼬막장 위탁, 인천 가좌동 수산물" />
+  <title>오제이씨푸드 | 인천 수산물 해산물 장류 위탁판매 B2B</title>
+  <meta name="description" content="재고와 배송 걱정 없는 해산물 장류 위탁판매, 오제이씨푸드. 인천 서해구 가좌동 수산물 위탁판매 파트너로 간장게장, 양념게장, 새우장, 연어장, 가리비 부추무침, 꼬막장 6종 당일 발송을 지원합니다." />
+  <meta name="keywords" content="오제이씨푸드, OJSEAFOOD, 수산물 위탁판매, 해산물 장류 위탁판매, B2B 수산물 도매, 간장게장 위탁, 양념게장 위탁, 새우장 위탁, 연어장 위탁, 꼬막장 위탁, 인천 가좌동 수산물" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://내사이트.vercel.app/" />
 
@@ -16,16 +16,16 @@
   <!-- Open Graph (카카오톡 / SNS 공유용) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:site_name" content="sea night" />
-  <meta property="og:title" content="sea night | 재고와 배송 걱정 없는 해산물 장류 위탁판매" />
+  <meta property="og:site_name" content="오제이씨푸드" />
+  <meta property="og:title" content="오제이씨푸드 | 재고와 배송 걱정 없는 해산물 장류 위탁판매" />
   <meta property="og:description" content="사입 부담 없이 주문이 들어오면 바로 연결되는 간편한 위탁판매. 간장게장, 양념게장, 새우장, 연어장, 가리비 부추무침, 꼬막장 6종 라인업을 한 번에 제안합니다." />
   <meta property="og:url" content="https://내사이트.vercel.app/" />
   <meta property="og:image" content="https://내사이트.vercel.app/image/1.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="sea night | 재고와 배송 걱정 없는 해산물 장류 위탁판매" />
-  <meta name="twitter:description" content="게장부터 새우장, 연어장, 꼬막장까지 검증된 6종 해산물 장류 B2B 위탁판매 파트너, sea night." />
+  <meta name="twitter:title" content="오제이씨푸드 | 재고와 배송 걱정 없는 해산물 장류 위탁판매" />
+  <meta name="twitter:description" content="게장부터 새우장, 연어장, 꼬막장까지 검증된 6종 해산물 장류 B2B 위탁판매 파트너, 오제이씨푸드." />
   <meta name="twitter:image" content="https://내사이트.vercel.app/image/1.jpg" />
 
   <!-- Pretendard Font -->
@@ -37,7 +37,7 @@
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "sea night",
+    "name": "오제이씨푸드",
     "description": "재고와 배송 걱정 없는 해산물 장류 위탁판매 B2B 전문 파트너",
     "url": "https://내사이트.vercel.app/",
     "telephone": "+82-10-2402-4950",
@@ -434,13 +434,16 @@
       flex-shrink: 0;
     }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
+    .brand-logo-svg {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .brand-logo-svg {
+        height: 46px;
+      }
     }
 
     .nav-desktop {
@@ -761,7 +764,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding-right: 170px;
+      padding-right: 290px;
     }
 
     .hero-dots {
@@ -1776,70 +1779,589 @@
     }
 
     /* =========================================
-       Floating Boat CTA ("나도 셀러되기")
+       Dual Floating B2B Seller CTA Dock
     ========================================= */
-    .floating-boat {
+    .floating-cta-dock {
       position: fixed;
-      right: 26px;
+      right: 28px;
       bottom: 28px;
-      z-index: 950;
-      display: inline-flex;
+      z-index: 999;
+      display: flex;
       flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.is-intro-active .floating-cta-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+
+    /* (1) Top Auxiliary Button: KakaoTalk Quick Inquiry */
+    .floating-kakao-wrap {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      width: 148px;
-      cursor: pointer;
-      filter: drop-shadow(0 12px 24px rgba(1, 25, 42, 0.28));
-      animation: boatBob 3.4s ease-in-out infinite;
-      transition: transform var(--transition), filter var(--transition);
     }
 
-    .floating-boat:hover {
-      animation-play-state: paused;
-      transform: translateY(-5px) scale(1.04);
-      filter: drop-shadow(0 18px 30px rgba(1, 25, 42, 0.36));
-    }
-
-    .floating-boat:focus-visible {
-      outline: 3px solid #FFFFFF;
-      outline-offset: 4px;
-      border-radius: 16px;
-    }
-
-    .floating-boat-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .floating-boat-label {
+    .floating-kakao-tooltip {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 56%;
-      transform: translateY(-50%);
-      text-align: center;
-      font-size: 0.92rem;
-      font-weight: 800;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #1E2B5C;
       color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(18, 27, 61, 0.26);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    }
+
+    .floating-kakao-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      background: #1E2B5C;
+      transform: translateY(-50%) rotate(45deg);
+      border-radius: 1px;
+    }
+
+    .floating-kakao-wrap:hover .floating-kakao-tooltip,
+    .floating-kakao-wrap:focus-within .floating-kakao-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .floating-kakao-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #FEE500;
+      color: #3C1E1E;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 20px rgba(18, 27, 61, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .floating-kakao-btn:hover {
+      transform: translateY(-3px) scale(1.06);
+      background: #FADA0A;
+      box-shadow: 0 12px 26px rgba(18, 27, 61, 0.3);
+    }
+
+    .floating-kakao-btn:focus-visible {
+      outline: 3px solid #0284C7;
+      outline-offset: 3px;
+    }
+
+    /* (2) Bottom Signature CTA: Net Illustration + Benefit Bubble + Main Pill */
+    .floating-seller-cta {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .floating-net-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      margin-right: 16px;
+      margin-bottom: -14px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .floating-benefit-bubble {
+      position: absolute;
+      right: calc(100% + 4px);
+      bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #1E2B5C;
+      border: 1.5px solid rgba(2, 132, 199, 0.28);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+      font-size: 0.76rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
       white-space: nowrap;
-      pointer-events: none;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes boatBob {
+    .floating-benefit-bubble::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      background: #FFFFFF;
+      border-top: 1.5px solid rgba(2, 132, 199, 0.28);
+      border-right: 1.5px solid rgba(2, 132, 199, 0.28);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .floating-benefit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284C7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+      flex-shrink: 0;
+    }
+
+    .floating-benefit-bubble strong {
+      color: #0284C7;
+      font-weight: 900;
+    }
+
+    .floating-net-img {
+      width: 82px;
+      height: auto;
+      display: block;
+      transform-origin: 50% 0%;
+      filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.92)) drop-shadow(0 10px 18px rgba(2, 132, 199, 0.26));
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    @keyframes float {
       0%, 100% {
-        transform: translateY(0) rotate(0deg);
+        transform: translateY(0) rotate(-1.2deg);
       }
       50% {
-        transform: translateY(-5px) rotate(-1.2deg);
+        transform: translateY(-7px) rotate(1.4deg);
       }
+    }
+
+    .floating-main-btn {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 18px 12px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      color: #FFFFFF;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.35);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, background 0.26s ease;
+    }
+
+    .floating-seller-cta:hover .floating-main-btn {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, #0396DF 0%, #0284C7 100%);
+      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.48);
+    }
+
+    .floating-seller-cta:hover .floating-benefit-bubble {
+      transform: translateY(-3px);
+    }
+
+    .floating-main-btn:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 4px;
+    }
+
+    .floating-main-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .floating-main-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .floating-main-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .floating-main-sub {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .floating-main-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 2px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .floating-seller-cta:hover .floating-main-arrow {
+      transform: translateX(4px);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .floating-boat {
+      .floating-net-img {
         animation: none;
       }
+    }
+
+    /* =========================================
+       Quick Seller Onboarding Modal
+    ========================================= */
+    .seller-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(12, 20, 44, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .seller-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .seller-modal-dialog {
+      width: 100%;
+      max-width: 470px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 28px 64px rgba(12, 20, 44, 0.34);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seller-modal-backdrop.is-open .seller-modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .seller-modal-header {
+      position: relative;
+      padding: 24px 26px 22px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+    }
+
+    .seller-modal-header.is-kakao {
+      background: linear-gradient(135deg, #FEE500 0%, #F7D400 100%);
+      color: #3C1E1E;
+    }
+
+    .seller-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .seller-modal-header.is-kakao .seller-modal-badge {
+      background: rgba(60, 30, 30, 0.12);
+    }
+
+    .seller-modal-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      padding-right: 32px;
+    }
+
+    .seller-modal-desc {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .seller-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: background-color 0.2s ease;
+    }
+
+    .seller-modal-close:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .seller-modal-header.is-kakao .seller-modal-close {
+      background: rgba(60, 30, 30, 0.1);
+    }
+
+    .seller-modal-body {
+      padding: 24px 26px 26px;
+    }
+
+    .modal-field + .modal-field {
+      margin-top: 16px;
+    }
+
+    .modal-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1E2B5C;
+      margin-bottom: 7px;
+    }
+
+    .modal-req {
+      color: #0284C7;
+      margin-left: 2px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #DCE3F2;
+      font: inherit;
+      font-size: 0.96rem;
+      color: #1A1F33;
+      background: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: #0284C7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .modal-channel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E8;
+      background: #F1F5FB;
+      color: #1E2B5C;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-chip.is-checked {
+      background: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.26);
+    }
+
+    .modal-error {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #FFF2F2;
+      border: 1px solid #F5B5B5;
+      color: #B42323;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .modal-error.is-visible {
+      display: block;
+    }
+
+    .modal-submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.4);
+    }
+
+    .modal-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .modal-alt-link {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #E8EEF8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: #5A647B;
+    }
+
+    .modal-alt-link a {
+      color: #0284C7;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .modal-alt-link a:hover {
+      text-decoration: underline;
+    }
+
+    .modal-done-box {
+      text-align: center;
+      padding: 10px 4px 6px;
+    }
+
+    .modal-done-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-done-box h4 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #1A1F33;
+      margin-bottom: 8px;
+    }
+
+    .modal-done-box p {
+      font-size: 0.92rem;
+      color: #5A647B;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .modal-kakao-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-kakao-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .modal-kakao-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .modal-kakao-btn.is-yellow {
+      background: #FEE500;
+      color: #3C1E1E;
+      box-shadow: 0 8px 18px rgba(254, 229, 0, 0.35);
+    }
+
+    .modal-kakao-btn.is-blue {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+    }
+
+    .modal-kakao-btn.is-outline {
+      background: #F3F6FB;
+      color: #1E2B5C;
+      border: 1.5px solid #DCE3F2;
+    }
+
+    .is-hidden {
+      display: none !important;
     }
 
     /* Toast Notice */
@@ -2041,14 +2563,76 @@
         gap: 4px;
       }
 
-      .floating-boat {
+      .floating-cta-dock {
         right: 14px;
-        bottom: 18px;
-        width: 124px;
+        bottom: 16px;
+        gap: 8px;
       }
 
-      .floating-boat-label {
-        font-size: 0.8rem;
+      .floating-kakao-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .floating-kakao-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .floating-kakao-tooltip {
+        display: none;
+      }
+
+      .floating-net-stage {
+        margin-right: 10px;
+        margin-bottom: -11px;
+      }
+
+      .floating-net-img {
+        width: 62px;
+      }
+
+      .floating-benefit-bubble {
+        bottom: 16px;
+        padding: 4px 9px;
+        font-size: 0.68rem;
+      }
+
+      .floating-main-btn {
+        padding: 9px 13px 9px 10px;
+        gap: 8px;
+      }
+
+      .floating-main-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .floating-main-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .floating-main-title {
+        font-size: 0.82rem;
+      }
+
+      .floating-main-sub {
+        font-size: 0.66rem;
+      }
+
+      .seller-modal-header {
+        padding: 20px 20px 18px;
+      }
+
+      .seller-modal-body {
+        padding: 20px;
+      }
+
+      .modal-alt-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
       }
     }
   </style>
@@ -2143,15 +2727,21 @@
   <!-- Fixed Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#hero" class="brand" aria-label="sea night 홈으로 이동">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 9.5C5.5 7 8 7 10.5 9.5C13 12 15.5 12 18 9.5C20.5 7 23 7 25 9" stroke="#00BCE8" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M3 15C5.5 12.5 8 12.5 10.5 15C13 17.5 15.5 17.5 18 15C20.5 12.5 23 12.5 25 14.5" stroke="#01ABE8" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M3 20.5C5.5 18 8 18 10.5 20.5C13 23 15.5 23 18 20.5C20.5 18 23 18 25 20" stroke="#485DAB" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span>sea night</span>
+      <a href="#hero" class="brand" aria-label="오제이씨푸드 홈으로 이동">
+        <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
+          <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+          <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+          <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+          <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+          <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+          <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+          <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+          <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+        </svg>
       </a>
 
       <nav class="nav-desktop" aria-label="주요 메뉴">
@@ -2199,7 +2789,7 @@
 
   <main>
     <!-- 1. Hero Section (Full-Bleed Susan Photo Carousel) -->
-    <section class="hero" id="hero" tabindex="0" aria-roledescription="carousel" aria-label="sea night 대표 해산물 장류 한상 슬라이드">
+    <section class="hero" id="hero" tabindex="0" aria-roledescription="carousel" aria-label="오제이씨푸드 대표 해산물 장류 한상 슬라이드">
       <div class="hero-carousel-bg" id="heroCarouselBg" aria-hidden="true">
         <div class="hero-carousel-track" id="heroCarouselTrack">
           <div class="hero-carousel-slide">
@@ -2242,7 +2832,7 @@
           <span class="hero-kicker">수산물 위탁판매 B2B</span>
           <h1 class="hero-title">
             재고와 배송 걱정 없는<br />
-            해산물 장류 위탁판매, <span class="brand-highlight">sea night</span>
+            해산물 장류 위탁판매, <span class="brand-highlight">오제이씨푸드</span>
           </h1>
           <p class="hero-desc">
             사입 부담 없이 주문이 들어오면 바로 연결되는 간편한 위탁판매를 시작해보세요.<br />
@@ -2332,7 +2922,7 @@
           <div class="container">
             <span class="ocean-caption-eyebrow">FRESH FROM THE SEA</span>
             <h2 class="ocean-caption-title">바다에서 갓 올린 신선함 그대로</h2>
-            <p class="ocean-caption-sub">sea night는 산지의 생생한 신선함을 고객 식탁까지 그대로 직송합니다.</p>
+            <p class="ocean-caption-sub">오제이씨푸드는 산지의 생생한 신선함을 고객 식탁까지 그대로 직송합니다.</p>
           </div>
         </div>
       </div>
@@ -2346,11 +2936,11 @@
             <span class="section-eyebrow">PROCESS</span>
             <h2 class="section-title">
               셀러는 판매에만 집중하세요<br />
-              출고와 배송은 sea night가 책임집니다
+              출고와 배송은 오제이씨푸드가 책임집니다
             </h2>
           </div>
           <p class="section-desc">
-            복잡한 포장, 재고 확보, 신선도 유지 걱정은 전부 sea night가 가져갑니다.<br />
+            복잡한 포장, 재고 확보, 신선도 유지 걱정은 전부 오제이씨푸드가 가져갑니다.<br />
             주문서 접수 시 당일 발송 원칙으로 고객의 식탁까지 안전하게 전달합니다.
           </p>
         </div>
@@ -2381,7 +2971,7 @@
               </span>
             </div>
             <h3 class="step-title">주문 전달</h3>
-            <p class="step-desc">고객 주문이 들어오면 sea night에 발주 정보를 접수합니다.</p>
+            <p class="step-desc">고객 주문이 들어오면 오제이씨푸드에 발주 정보를 접수합니다.</p>
           </article>
 
           <article class="step-item reveal">
@@ -2397,7 +2987,7 @@
               </span>
             </div>
             <h3 class="step-title">당일 발송</h3>
-            <p class="step-desc">신선 포장된 장류가 고객에게 sea night 이름(또는 위탁 약정 정보)으로 직송됩니다.</p>
+            <p class="step-desc">신선 포장된 장류가 고객에게 오제이씨푸드 이름(또는 위탁 약정 정보)으로 직송됩니다.</p>
           </article>
         </div>
       </div>
@@ -2410,7 +3000,7 @@
           <span class="section-eyebrow">LINEUP 06</span>
           <h2 class="section-title">인기 장류 6종 라인업</h2>
           <p class="section-desc">
-            밥반찬과 안주로 사계절 내내 수요가 꾸준한 sea night의 대표 해산물 장류입니다.
+            밥반찬과 안주로 사계절 내내 수요가 꾸준한 오제이씨푸드의 대표 해산물 장류입니다.
           </p>
           <span class="lineup-note">※ 위탁 공급 단가는 전화/상담을 통해 상세히 안내해 드립니다.</span>
         </div>
@@ -2513,7 +3103,7 @@
     <section class="section features-section" id="features">
       <div class="container">
         <div class="reveal">
-          <span class="section-eyebrow">WHY SEA NIGHT</span>
+          <span class="section-eyebrow">WHY 오제이씨푸드</span>
           <h2 class="section-title">위탁판매 셀러를 위한 3가지 안심 포인트</h2>
         </div>
 
@@ -2618,7 +3208,7 @@
           <div>
             <span class="section-eyebrow">PARTNER CONTACT</span>
             <h2 class="section-title">
-              지금 sea night의<br />
+              지금 오제이씨푸드의<br />
               성공 파트너가 되어보세요!
             </h2>
 
@@ -2689,7 +3279,7 @@
                 <circle cx="12" cy="9" r="2.6" fill="#FFFFFF"/>
               </svg>
             </div>
-            <p class="map-place-name">sea night</p>
+            <p class="map-place-name">오제이씨푸드</p>
             <p class="map-address-text">인천 서해구 가좌동 178-228</p>
           </div>
 
@@ -2709,7 +3299,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-meta">
-        <span class="footer-brand">sea night</span>
+        <span class="footer-brand">오제이씨푸드</span>
         <span class="footer-sep" aria-hidden="true">|</span>
         <span>대표: 여지수</span>
         <span class="footer-sep" aria-hidden="true">|</span>
@@ -2724,32 +3314,147 @@
           >인천 서해구 가좌동 178-228</a>
         </span>
       </div>
-      <p class="footer-copy">COPYRIGHT &copy; sea night. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy">COPYRIGHT &copy; 오제이씨푸드. ALL RIGHTS RESERVED.</p>
     </div>
   </footer>
 
-  <!-- Floating Boat Button -->
-  <a href="seller.html" class="floating-boat" aria-label="나도 셀러되기 - 판매 희망 상품 선택 페이지로 이동">
-    <svg class="floating-boat-svg" viewBox="0 0 180 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Mast & Flag -->
-      <rect x="87" y="6" width="5" height="22" rx="2.5" fill="#485DAB" stroke="#FFFFFF" stroke-width="2"/>
-      <path d="M92 8 L116 14.5 L92 21 Z" fill="#00BCE8" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-      <!-- Ship Cabin / Bridge -->
-      <path d="M52 46 L59 26 C60.2 22.8 63 21 66.5 21 H113.5 C117 21 119.8 22.8 121 26 L128 46 Z" fill="#FFFFFF" stroke="#485DAB" stroke-width="3" stroke-linejoin="round"/>
-      <!-- Cabin Windows -->
-      <rect x="68" y="29" width="14" height="9" rx="3" fill="#01ABE8"/>
-      <rect x="88" y="29" width="14" height="9" rx="3" fill="#01ABE8"/>
-      <rect x="108" y="29" width="10" height="9" rx="3" fill="#00BCE8"/>
-      <!-- Main Boat Hull -->
-      <path d="M10 46 H170 C166 64 156 83 141 88 H39 C24 83 14 64 10 46 Z" fill="#485DAB" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-      <!-- Hull Cyan Waterline Stripe -->
-      <path d="M27 79 H153 C149 84 145 87 140 88 H40 C35 87 31 84 27 79 Z" fill="#01ABE8"/>
-      <!-- Ocean Wave Under Boat -->
-      <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#00BCE8" stroke-width="2.6" stroke-linecap="round"/>
-    </svg>
-    <span class="floating-boat-label">나도 셀러되기</span>
-  </a>
+  <!-- Dual Floating B2B Seller CTA Dock -->
+  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="셀러 빠른 문의 및 입점 신청">
+    <!-- (1) Top Auxiliary Button: KakaoTalk Quick Inquiry -->
+    <div class="floating-kakao-wrap">
+      <span class="floating-kakao-tooltip" role="tooltip">카톡 빠른 문의</span>
+      <button
+        type="button"
+        class="floating-kakao-btn"
+        id="kakaoQuickBtn"
+        aria-label="카카오톡 빠른 단가 및 입점 문의"
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- (2) Bottom Signature CTA: Full-Catch Net + Benefit Bubble + Main Pill Button -->
+    <div class="floating-seller-cta">
+      <div class="floating-net-stage" aria-hidden="true">
+        <div class="floating-benefit-bubble">
+          <span class="floating-benefit-dot"></span>
+          <span>사입 <strong>0원</strong> · 당일출고</span>
+        </div>
+        <img src="image/main/floating2_trans.png" alt="" class="floating-net-img" />
+      </div>
+
+      <button
+        type="button"
+        class="floating-main-btn"
+        id="openSellerModalBtn"
+        aria-haspopup="dialog"
+        aria-controls="sellerModal"
+      >
+        <span class="floating-main-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="floating-main-copy">
+          <span class="floating-main-title">무재고 셀러 입점 신청</span>
+          <span class="floating-main-sub">공급단가표 즉시 확인</span>
+        </span>
+        <span class="floating-main-arrow" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Seller Onboarding / Kakao Consultation Modal -->
+  <div class="seller-modal-backdrop" id="sellerModal" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle" aria-hidden="true">
+    <div class="seller-modal-dialog">
+      <div class="seller-modal-header" id="sellerModalHeader">
+        <span class="seller-modal-badge" id="sellerModalBadge">B2B 무재고 위탁판매</span>
+        <h3 class="seller-modal-title" id="sellerModalTitle">간편 위탁 셀러 입점 신청</h3>
+        <p class="seller-modal-desc" id="sellerModalDesc">연락처를 남겨주시면 6종 공급단가표와 상세페이지 이미지를 빠르게 안내해 드립니다.</p>
+        <button type="button" class="seller-modal-close" id="closeSellerModalBtn" aria-label="창 닫기">&times;</button>
+      </div>
+
+      <div class="seller-modal-body">
+        <!-- Quick Seller Application Form View -->
+        <form id="quickSellerForm" novalidate>
+          <div class="modal-field">
+            <label for="modalSellerName" class="modal-label">이름 / 업체명<span class="modal-req">*</span></label>
+            <input type="text" id="modalSellerName" class="modal-input" placeholder="예: 홍길동 / 바다마켓" required />
+          </div>
+
+          <div class="modal-field">
+            <label for="modalSellerPhone" class="modal-label">연락처<span class="modal-req">*</span></label>
+            <input type="tel" id="modalSellerPhone" class="modal-input" placeholder="예: 010-1234-5678" required />
+          </div>
+
+          <div class="modal-field">
+            <span class="modal-label">판매 채널 (복수 선택 가능)</span>
+            <div class="modal-channel-chips" id="modalChannelChips">
+              <label class="modal-chip"><input type="checkbox" value="스마트스토어" />스마트스토어</label>
+              <label class="modal-chip"><input type="checkbox" value="쿠팡" />쿠팡</label>
+              <label class="modal-chip"><input type="checkbox" value="공동구매·인플루언서" />공동구매·인플루언서</label>
+              <label class="modal-chip"><input type="checkbox" value="자사몰·오픈마켓" />자사몰·오픈마켓</label>
+              <label class="modal-chip"><input type="checkbox" value="오프라인·기타" />오프라인·기타</label>
+            </div>
+          </div>
+
+          <div class="modal-error" id="modalFormError" role="alert"></div>
+
+          <button type="submit" class="modal-submit-btn" id="modalSubmitBtn">
+            <span>공급단가표 · 입점 안내 신청하기</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <div class="modal-alt-link">
+            <span>취급할 장류 6종을 직접 골라 신청하고 싶다면?</span>
+            <a href="seller.html">6종 상품 선택하기 →</a>
+          </div>
+        </form>
+
+        <!-- Form Submission Complete View -->
+        <div class="modal-done-box is-hidden" id="modalDoneView">
+          <div class="modal-done-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h4>셀러 입점 신청이 접수되었습니다!</h4>
+          <p id="modalDoneText">
+            담당자가 확인 후 공급단가표와 판매용 이미지 자료를 빠르게 안내해 드리겠습니다.
+          </p>
+          <div class="modal-kakao-actions">
+            <a href="tel:01024024950" class="modal-kakao-btn is-blue">010-2402-4950 바로 전화 상담</a>
+            <button type="button" class="modal-kakao-btn is-outline" id="modalDoneCloseBtn">닫기</button>
+          </div>
+        </div>
+
+        <!-- Kakao Quick Consultation View -->
+        <div class="is-hidden" id="modalKakaoView">
+          <p style="font-size:0.93rem;color:#5A647B;line-height:1.65;margin-bottom:18px;">
+            <strong style="color:#1E2B5C;">오제이씨푸드 24시간 연중무휴 빠른 상담</strong><br />
+            공급단가표, 최소 발주, 당일 출고 마감 시간 등 궁금하신 점을 편하신 방법으로 바로 문의해 주세요.
+          </p>
+          <div class="modal-kakao-actions">
+            <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20%EC%9C%84%ED%83%81%EC%85%80%EB%9F%AC%20%EB%AC%B8%EC%9D%98%5D%20%EA%B3%B5%EA%B8%89%EB%8B%A8%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EC%9E%85%EC%A0%90%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-kakao-btn is-yellow">
+              문자(SMS)로 빠른 단가 문의
+            </a>
+            <a href="tel:01024024950" class="modal-kakao-btn is-blue">
+              010-2402-4950 바로 전화 연결
+            </a>
+            <button type="button" class="modal-kakao-btn is-outline" id="switchToApplyBtn">
+              간편 위탁 셀러 입점 신청서 작성하기 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -3139,6 +3844,201 @@
       } else {
         document.querySelectorAll('.reveal').forEach(function (el) {
           el.classList.add('is-visible');
+        });
+      }
+
+      // =========================================
+      // Dual Floating B2B Seller CTA & Quick Modal
+      // =========================================
+      // 카카오 오픈채팅 URL을 아래에 입력하면 카톡 버튼 클릭 시 바로 새 창으로 연결됩니다.
+      const KAKAO_OPENCHAT_URL = '';
+
+      const sellerModal = document.getElementById('sellerModal');
+      const sellerModalHeader = document.getElementById('sellerModalHeader');
+      const sellerModalBadge = document.getElementById('sellerModalBadge');
+      const sellerModalTitle = document.getElementById('sellerModalTitle');
+      const sellerModalDesc = document.getElementById('sellerModalDesc');
+      const openSellerModalBtn = document.getElementById('openSellerModalBtn');
+      const kakaoQuickBtn = document.getElementById('kakaoQuickBtn');
+      const closeSellerModalBtn = document.getElementById('closeSellerModalBtn');
+      const quickSellerForm = document.getElementById('quickSellerForm');
+      const modalDoneView = document.getElementById('modalDoneView');
+      const modalKakaoView = document.getElementById('modalKakaoView');
+      const modalDoneCloseBtn = document.getElementById('modalDoneCloseBtn');
+      const switchToApplyBtn = document.getElementById('switchToApplyBtn');
+      const modalFormError = document.getElementById('modalFormError');
+      const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+      const modalSellerName = document.getElementById('modalSellerName');
+      const modalSellerPhone = document.getElementById('modalSellerPhone');
+      const modalChannelChips = document.querySelectorAll('#modalChannelChips .modal-chip');
+      let lastTriggerEl = null;
+
+      function setModalMode(mode) {
+        if (!sellerModal) return;
+        quickSellerForm.classList.add('is-hidden');
+        modalDoneView.classList.add('is-hidden');
+        modalKakaoView.classList.add('is-hidden');
+        modalFormError.classList.remove('is-visible');
+        sellerModalHeader.classList.remove('is-kakao');
+
+        if (mode === 'kakao') {
+          sellerModalHeader.classList.add('is-kakao');
+          sellerModalBadge.textContent = 'KAKAO · 빠른 상담';
+          sellerModalTitle.textContent = '빠른 단가 · 입점 상담 안내';
+          sellerModalDesc.textContent = '오픈채팅 연결 전에도 문자·전화·간편신청으로 즉시 상담받으실 수 있습니다.';
+          modalKakaoView.classList.remove('is-hidden');
+        } else if (mode === 'done') {
+          sellerModalBadge.textContent = '신청 접수 완료';
+          sellerModalTitle.textContent = '입점 신청이 완료되었습니다';
+          sellerModalDesc.textContent = '남겨주신 연락처로 담당자가 빠르게 회신드리겠습니다.';
+          modalDoneView.classList.remove('is-hidden');
+        } else {
+          sellerModalBadge.textContent = 'B2B 무재고 위탁판매';
+          sellerModalTitle.textContent = '간편 위탁 셀러 입점 신청';
+          sellerModalDesc.textContent = '연락처를 남겨주시면 6종 공급단가표와 상세페이지 이미지를 빠르게 안내해 드립니다.';
+          quickSellerForm.classList.remove('is-hidden');
+        }
+      }
+
+      function openSellerModal(mode, triggerEl) {
+        if (!sellerModal) return;
+        lastTriggerEl = triggerEl || document.activeElement;
+        setModalMode(mode);
+        sellerModal.classList.add('is-open');
+        sellerModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (mode === 'form' && modalSellerName) {
+          setTimeout(function () { modalSellerName.focus(); }, 180);
+        }
+      }
+
+      function closeSellerModal() {
+        if (!sellerModal) return;
+        sellerModal.classList.remove('is-open');
+        sellerModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      }
+
+      if (openSellerModalBtn) {
+        openSellerModalBtn.addEventListener('click', function () {
+          openSellerModal('form', openSellerModalBtn);
+        });
+      }
+
+      if (kakaoQuickBtn) {
+        kakaoQuickBtn.addEventListener('click', function () {
+          if (KAKAO_OPENCHAT_URL) {
+            window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener,noreferrer');
+          } else {
+            openSellerModal('kakao', kakaoQuickBtn);
+          }
+        });
+      }
+
+      if (closeSellerModalBtn) {
+        closeSellerModalBtn.addEventListener('click', closeSellerModal);
+      }
+
+      if (modalDoneCloseBtn) {
+        modalDoneCloseBtn.addEventListener('click', closeSellerModal);
+      }
+
+      if (switchToApplyBtn) {
+        switchToApplyBtn.addEventListener('click', function () {
+          setModalMode('form');
+          if (modalSellerName) modalSellerName.focus();
+        });
+      }
+
+      if (sellerModal) {
+        sellerModal.addEventListener('click', function (e) {
+          if (e.target === sellerModal) closeSellerModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sellerModal && sellerModal.classList.contains('is-open')) {
+          closeSellerModal();
+        }
+      });
+
+      modalChannelChips.forEach(function (chip) {
+        const input = chip.querySelector('input');
+        if (!input) return;
+        input.addEventListener('change', function () {
+          chip.classList.toggle('is-checked', input.checked);
+        });
+      });
+
+      if (quickSellerForm) {
+        quickSellerForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameVal = (modalSellerName.value || '').trim();
+          const phoneVal = (modalSellerPhone.value || '').trim();
+          const channels = Array.from(document.querySelectorAll('#modalChannelChips input:checked')).map(function (el) {
+            return el.value;
+          });
+
+          if (!nameVal) {
+            modalFormError.textContent = '이름 또는 업체명을 입력해 주세요.';
+            modalFormError.classList.add('is-visible');
+            modalSellerName.focus();
+            return;
+          }
+          if (!phoneVal || phoneVal.replace(/[^0-9]/g, '').length < 8) {
+            modalFormError.textContent = '연락 가능한 휴대폰 또는 대표 번호를 입력해 주세요.';
+            modalFormError.classList.add('is-visible');
+            modalSellerPhone.focus();
+            return;
+          }
+
+          modalFormError.classList.remove('is-visible');
+          modalSubmitBtn.disabled = true;
+          modalSubmitBtn.textContent = '신청 내용 전송 중...';
+
+          const payload = {
+            _subject: '[오제이씨푸드 간편 셀러 입점 신청] ' + nameVal + '님',
+            _template: 'table',
+            _captcha: 'false',
+            '신청 경로': '메인 플로팅 간편 입점 신청 모달',
+            '이름 / 업체명': nameVal,
+            '연락처': phoneVal,
+            '판매 채널': channels.length ? channels.join(', ') : '미선택',
+            '요청 내용': '무재고 셀러 입점 신청 및 6종 공급단가표 요청'
+          };
+
+          const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+          if (isHttp && window.fetch) {
+            fetch('https://formsubmit.co/ajax/kyy9212@naver.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            })
+              .then(function () {
+                quickSellerForm.reset();
+                modalChannelChips.forEach(function (c) { c.classList.remove('is-checked'); });
+                setModalMode('done');
+              })
+              .catch(function () {
+                modalFormError.textContent = '전송 중 일시적인 오류가 발생했습니다. 010-2402-4950으로 바로 전화 문의해 주세요.';
+                modalFormError.classList.add('is-visible');
+              })
+              .finally(function () {
+                modalSubmitBtn.disabled = false;
+                modalSubmitBtn.innerHTML = '<span>공급단가표 · 입점 안내 신청하기</span><span aria-hidden="true">→</span>';
+              });
+          } else {
+            setTimeout(function () {
+              quickSellerForm.reset();
+              modalChannelChips.forEach(function (c) { c.classList.remove('is-checked'); });
+              modalSubmitBtn.disabled = false;
+              modalSubmitBtn.innerHTML = '<span>공급단가표 · 입점 안내 신청하기</span><span aria-hidden="true">→</span>';
+              setModalMode('done');
+            }, 350);
+          }
         });
       }
     })();
