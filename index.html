@@ -55,15 +55,18 @@
   <style>
     :root {
       --bg-white: #FFFFFF;
-      --bg-gray: #F3F7FA;
-      --navy: #02314E;
-      --navy-deep: #01243B;
-      --navy-footer: #01192A;
-      --accent: #E03E3E;
-      --accent-hover: #C42F2F;
-      --text-main: #1A1A1A;
-      --text-sub: #5B6673;
-      --line-light: #DDE5EC;
+      --bg-gray: #F3F6FB;
+      --navy: #394D94;
+      --brand-indigo: #485DAB;
+      --brand-sky: #01ABE8;
+      --brand-cyan: #00BCE8;
+      --navy-deep: #1E2B5C;
+      --navy-footer: #121B3D;
+      --accent: #0198D8;
+      --accent-hover: #007DB8;
+      --text-main: #1A1F33;
+      --text-sub: #5A647B;
+      --line-light: #DCE3F2;
       --line-dark: rgba(255, 255, 255, 0.16);
       --radius: 8px;
       --container: 1200px;
@@ -91,6 +94,257 @@
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-x: clip;
+    }
+
+    body.is-intro-active {
+      overflow: hidden;
+    }
+
+    /* =========================================
+       0. Midnight Ocean Intro Preloader
+    ========================================= */
+    .ocean-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(72, 93, 171, 0.34) 0%, rgba(18, 27, 61, 0.88) 48%, #070C1F 100%),
+        #070C1F;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+      will-change: transform;
+    }
+
+    .ocean-intro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 18%, rgba(210, 236, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 28% 28%, rgba(180, 222, 250, 0.42) 50%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 74% 16%, rgba(220, 240, 255, 0.52) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 86% 32%, rgba(170, 214, 244, 0.38) 50%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 42% 12%, rgba(200, 230, 252, 0.44) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 62% 24%, rgba(190, 226, 250, 0.4) 50%, transparent 100%);
+      animation: introStarsTwinkle 4.5s ease-in-out infinite;
+    }
+
+    @keyframes introStarsTwinkle {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .ocean-intro.is-leaving {
+      transform: translate3d(0, -112%, 0);
+      pointer-events: none;
+    }
+
+    .ocean-intro.is-done {
+      display: none;
+    }
+
+    .intro-ambient-bubbles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .intro-ambient-bubbles span {
+      position: absolute;
+      bottom: -16px;
+      border-radius: 50%;
+      background: rgba(110, 184, 224, 0.16);
+      animation: introBubbleRise 5.4s ease-in infinite;
+    }
+
+    .intro-ambient-bubbles span:nth-child(1) { left: 18%; width: 5px; height: 5px; animation-delay: 0s; animation-duration: 5.8s; }
+    .intro-ambient-bubbles span:nth-child(2) { left: 34%; width: 3.5px; height: 3.5px; animation-delay: 0.9s; animation-duration: 4.9s; }
+    .intro-ambient-bubbles span:nth-child(3) { left: 52%; width: 6.5px; height: 6.5px; animation-delay: 0.3s; animation-duration: 6.1s; }
+    .intro-ambient-bubbles span:nth-child(4) { left: 68%; width: 4.5px; height: 4.5px; animation-delay: 1.4s; animation-duration: 5.2s; }
+    .intro-ambient-bubbles span:nth-child(5) { left: 82%; width: 6px; height: 6px; animation-delay: 0.6s; animation-duration: 5.6s; }
+
+    @keyframes introBubbleRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      25% { opacity: 0.52; }
+      100% { transform: translateY(-78vh) scale(1.1); opacity: 0; }
+    }
+
+    .intro-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .intro-droplet-wrap {
+      position: relative;
+      width: min(296px, 76vw);
+      aspect-ratio: 744 / 564;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 18px rgba(1, 171, 232, 0.22));
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+
+    .ocean-intro.is-full .intro-droplet-wrap {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 36px rgba(0, 188, 232, 0.5));
+    }
+
+    .intro-droplet-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .intro-oj-wave-back {
+      animation: introOjWaveFlow 3.2s linear infinite;
+    }
+
+    .intro-oj-wave-front {
+      animation: introOjWaveFlowReverse 2.5s linear infinite;
+    }
+
+    @keyframes introOjWaveFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-240px); }
+    }
+
+    @keyframes introOjWaveFlowReverse {
+      0% { transform: translateX(-240px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes introWaveFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-80px); }
+    }
+
+    @keyframes introWaveFlowReverse {
+      0% { transform: translateX(-80px); }
+      100% { transform: translateX(0); }
+    }
+
+    .intro-spark {
+      animation: introSparkPulse 2.4s ease-in-out infinite;
+    }
+
+    .intro-spark:nth-of-type(2) { animation-delay: 0.7s; }
+    .intro-spark:nth-of-type(3) { animation-delay: 1.4s; }
+
+    @keyframes introSparkPulse {
+      0%, 100% { opacity: 0.22; transform: scale(0.85); }
+      50% { opacity: 0.92; transform: scale(1.18); }
+    }
+
+    .intro-text {
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: rgba(220, 236, 248, 0.92);
+      margin-bottom: 24px;
+    }
+
+    .intro-horizon-wrap {
+      width: min(260px, 74vw);
+      position: relative;
+      padding-top: 34px;
+    }
+
+    .intro-horizon-track {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(160, 204, 234, 0.16);
+    }
+
+    .intro-horizon-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 58%, #00BCE8 100%);
+      box-shadow: 0 0 14px rgba(0, 188, 232, 0.58);
+    }
+
+    .intro-sail-crab {
+      position: absolute;
+      top: -33px;
+      left: 0%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 3px 10px rgba(0, 188, 232, 0.42));
+      will-change: left;
+    }
+
+    .intro-sail-crab img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      animation: introCrabScuttle 0.34s ease-in-out infinite alternate;
+    }
+
+    @keyframes introCrabScuttle {
+      0% { transform: translateY(0) rotate(-7deg); }
+      100% { transform: translateY(-2.5px) rotate(7deg); }
+    }
+
+    .intro-meta-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: rgba(146, 186, 214, 0.68);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .intro-percent {
+      font-weight: 700;
+      color: rgba(206, 230, 246, 0.86);
+    }
+
+    .intro-bottom-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -58px;
+      height: 60px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .intro-bottom-wave svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ocean-intro {
+        display: none;
+      }
+      body.is-intro-active {
+        overflow: visible;
+      }
     }
 
     img {
@@ -153,12 +407,12 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 51, 102, 0.08);
+      border-bottom: 1px solid rgba(72, 93, 171, 0.12);
       transition: box-shadow var(--transition);
     }
 
     .site-header.is-scrolled {
-      box-shadow: 0 6px 24px rgba(0, 38, 75, 0.08);
+      box-shadow: 0 6px 24px rgba(30, 43, 92, 0.1);
     }
 
     .header-inner {
@@ -307,7 +561,7 @@
       width: 100%;
       background: #FFFFFF;
       border-bottom: 1px solid var(--line-light);
-      box-shadow: 0 16px 32px rgba(0, 38, 75, 0.12);
+      box-shadow: 0 16px 32px rgba(30, 43, 92, 0.14);
       z-index: 999;
       padding: 16px 24px 28px;
     }
@@ -382,9 +636,10 @@
        1. Hero Section (Full-Bleed Susan Photo Carousel)
     ========================================= */
     .hero {
-      padding-top: calc(var(--header-h) + 88px);
-      padding-bottom: 120px;
-      min-height: clamp(640px, 86vh, 840px);
+      padding-top: calc(var(--header-h) + 64px);
+      padding-bottom: 112px;
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
       background-color: #1A1410;
@@ -411,20 +666,23 @@
 
     .hero-carousel-slide {
       flex: 0 0 100%;
+      min-width: 100%;
       width: 100%;
       height: 100%;
       overflow: hidden;
       position: relative;
+      backface-visibility: hidden;
     }
 
-    /* Scale + top-left anchor cleanly crops out bottom-right AI sparkle while filling full hero */
-    .hero-carousel-slide img {
+    /* Centered-left framing fills fullscreen cleanly while hiding bottom-right AI sparkle */
+    .hero-carousel-slide img,
+    .hero-carousel-slide video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: left top;
-      transform: scale(1.13);
-      transform-origin: 0% 25%;
+      object-position: 36% 56%;
+      transform: scale(1.12);
+      transform-origin: 20% 42%;
       display: block;
     }
 
@@ -476,8 +734,8 @@
     }
 
     .hero-arrow:hover {
-      background: rgba(2, 49, 78, 0.85);
-      border-color: #FFFFFF;
+      background: rgba(57, 77, 148, 0.88);
+      border-color: #00BCE8;
       transform: translateY(-50%) scale(1.06);
     }
 
@@ -532,8 +790,8 @@
     }
 
     .hero-dot-btn.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #01ABE8 0%, #00BCE8 100%);
+      border-color: #00BCE8;
       color: #FFFFFF;
     }
 
@@ -584,7 +842,7 @@
       color: #FFFFFF;
       white-space: nowrap;
       text-decoration: underline;
-      text-decoration-color: var(--accent);
+      text-decoration-color: var(--brand-cyan);
       text-decoration-thickness: 4px;
       text-underline-offset: 8px;
     }
@@ -612,20 +870,20 @@
       gap: 9px;
       padding: 17px 26px;
       border-radius: var(--radius);
-      background-color: var(--accent);
+      background: linear-gradient(135deg, #485DAB 0%, #0198D8 100%);
       color: #FFFFFF;
       font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       white-space: nowrap;
-      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
-      box-shadow: 0 10px 24px rgba(224, 62, 62, 0.32);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      box-shadow: 0 10px 24px rgba(1, 152, 216, 0.32);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
+      filter: brightness(1.07);
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(224, 62, 62, 0.42);
+      box-shadow: 0 14px 28px rgba(0, 188, 232, 0.4);
     }
 
     .btn-outline-hero {
@@ -658,7 +916,7 @@
     .ocean-story {
       position: relative;
       height: 240vh;
-      background-color: #02314E;
+      background-color: var(--navy-deep);
     }
 
     .ocean-stage {
@@ -667,7 +925,7 @@
       height: 100vh;
       width: 100%;
       overflow: hidden;
-      background-color: #F4F8FC;
+      background-color: #F3F6FB;
     }
 
     .ocean-photo-wrap {
@@ -760,7 +1018,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(2, 49, 78, 0.16));
+      filter: drop-shadow(0 6px 24px rgba(57, 77, 148, 0.2));
       will-change: transform, opacity;
       user-select: none;
     }
@@ -773,7 +1031,7 @@
       gap: 8px;
       font-size: 0.94rem;
       font-weight: 700;
-      color: rgba(2, 49, 78, 0.78);
+      color: rgba(57, 77, 148, 0.84);
       letter-spacing: -0.01em;
       will-change: opacity, transform;
     }
@@ -812,8 +1070,8 @@
       color: rgba(255, 255, 255, 0.85);
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(2, 49, 78, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(30, 43, 92, 0.62);
+      border: 1px solid rgba(0, 188, 232, 0.4);
       backdrop-filter: blur(6px);
       margin-bottom: 14px;
     }
@@ -942,7 +1200,7 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background-color: rgba(0, 51, 102, 0.07);
+      background-color: rgba(72, 93, 171, 0.1);
       color: var(--navy);
       display: inline-flex;
       align-items: center;
@@ -1068,9 +1326,9 @@
     ========================================= */
     .features-section {
       background:
-        radial-gradient(circle at 86% 18%, rgba(44, 134, 194, 0.22) 0%, rgba(2, 49, 78, 0) 45%),
-        radial-gradient(circle at 12% 88%, rgba(28, 108, 162, 0.18) 0%, rgba(2, 49, 78, 0) 42%),
-        linear-gradient(155deg, #01273F 0%, var(--navy) 55%, #033C5E 100%);
+        radial-gradient(circle at 86% 18%, rgba(0, 188, 232, 0.24) 0%, rgba(30, 43, 92, 0) 46%),
+        radial-gradient(circle at 12% 88%, rgba(72, 93, 171, 0.32) 0%, rgba(30, 43, 92, 0) 44%),
+        linear-gradient(155deg, #16204A 0%, #263670 55%, #374B92 100%);
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
@@ -1120,7 +1378,7 @@
       left: 0;
       width: 48px;
       height: 3px;
-      background-color: var(--accent);
+      background-color: var(--brand-cyan);
     }
 
     .feature-num {
@@ -1357,8 +1615,8 @@
       border-radius: 12px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 85% 20%, rgba(48, 146, 208, 0.28) 0%, rgba(2, 49, 78, 0) 52%),
-        linear-gradient(155deg, #01253D 0%, #023656 100%);
+        radial-gradient(circle at 85% 20%, rgba(0, 188, 232, 0.28) 0%, rgba(30, 43, 92, 0) 52%),
+        linear-gradient(155deg, #1A2552 0%, #374B92 100%);
       color: #FFFFFF;
       position: relative;
       min-height: 380px;
@@ -1368,7 +1626,7 @@
 
     .map-panel:hover {
       transform: translateY(-3px);
-      box-shadow: 0 20px 44px rgba(0, 38, 75, 0.22);
+      box-shadow: 0 20px 44px rgba(30, 43, 92, 0.24);
     }
 
     .map-grid-bg {
@@ -1426,11 +1684,11 @@
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background-color: var(--accent);
+      background: linear-gradient(135deg, #01ABE8 0%, #00BCE8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 14px rgba(224, 62, 62, 0.22), 0 12px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 14px rgba(0, 188, 232, 0.22), 0 12px 24px rgba(0, 0, 0, 0.28);
       margin-bottom: 20px;
     }
 
@@ -1676,7 +1934,8 @@
         min-height: 560px;
       }
 
-      .hero-carousel-slide img {
+      .hero-carousel-slide img,
+      .hero-carousel-slide video {
         object-position: 35% top;
         transform: scale(1.15);
         transform-origin: 25% 25%;
@@ -1794,16 +2053,102 @@
     }
   </style>
 </head>
-<body>
+<body class="is-intro-active">
+  <!-- 0. Midnight Ocean Intro Preloader -->
+  <div class="ocean-intro" id="oceanIntro" role="status" aria-label="바다의 신선함을 담는 중" title="클릭하면 바로 시작합니다">
+    <div class="intro-ambient-bubbles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="intro-center">
+      <div class="intro-droplet-wrap" aria-hidden="true">
+        <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+          <defs>
+            <!-- 100% Pure Crisp Vector Official OJSEAFOOD Logo (1:1 proportions & exact official colors) -->
+            <g id="ojVectorBrand">
+              <!-- Top 3-Piece Droplet Mark (cx=372, cy=198, r=178; exact 50.7% ratio to wordmark) -->
+              <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+              <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+              <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+
+              <!-- O (#00BCE8, exact official bold geometric ring) -->
+              <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+              <!-- J (#00BCE8, exact sweeping hook under O) -->
+              <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+
+              <!-- SEAFOOD (#485DAB, exact official bold geometric typography) -->
+              <!-- S -->
+              <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+              <!-- E -->
+              <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+              <!-- A -->
+              <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+              <!-- F -->
+              <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+              <!-- O1 -->
+              <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+              <!-- O2 -->
+              <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+              <!-- D -->
+              <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+            </g>
+
+            <!-- Rising Ocean Wave Mask sweeping from bottom of OJSEAFOOD up to top of droplet -->
+            <mask id="ojLogoWaveMask" maskUnits="userSpaceOnUse" x="-20" y="0" width="784" height="564">
+              <rect x="-20" y="0" width="784" height="564" fill="#000000" />
+              <g id="introLogoWaveLevel" transform="translate(0, 560)">
+                <path class="intro-oj-wave-back" d="M-240 16 Q -180 -6, -120 16 T 0 16 T 120 16 T 240 16 T 360 16 T 480 16 T 600 16 T 720 16 T 840 16 T 960 16 T 1080 16 V 680 H -240 Z" fill="rgba(255,255,255,0.45)" />
+                <path class="intro-oj-wave-front" d="M-240 24 Q -180 44, -120 24 T 0 24 T 120 24 T 240 24 T 360 24 T 480 24 T 600 24 T 720 24 T 840 24 T 960 24 T 1080 24 V 680 H -240 Z" fill="#FFFFFF" />
+              </g>
+            </mask>
+          </defs>
+
+          <!-- Faint midnight-glass silhouette -->
+          <use href="#ojVectorBrand" opacity="0.18" />
+
+          <!-- Full sharp vector OJSEAFOOD logo revealed by rising ocean wave -->
+          <use href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
+
+          <!-- Subtle night sparkles around logo -->
+          <circle class="intro-spark" cx="158" cy="96" r="4.2" fill="#00BCE8" />
+          <circle class="intro-spark" cx="596" cy="244" r="3.6" fill="#D6EEFF" />
+          <circle class="intro-spark" cx="578" cy="36" r="3.2" fill="#01ABE8" />
+        </svg>
+      </div>
+
+      <p class="intro-text">바다의 신선함을 담는 중</p>
+
+      <!-- Ocean Horizon Crab Scuttle Progress (0 -> 100%) -->
+      <div class="intro-horizon-wrap">
+        <div class="intro-horizon-track">
+          <div class="intro-horizon-fill" id="introHorizonFill"></div>
+          <span class="intro-sail-crab" id="introSailCrab" aria-hidden="true">
+            <img src="image/main/crab.png" alt="" />
+          </span>
+        </div>
+        <div class="intro-meta-row">
+          <span class="intro-percent" id="introPercent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curved Ocean Wave Bottom Hem for Curtain Lift -->
+    <div class="intro-bottom-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0 H1440 V18 C1220 62, 980 2, 720 30 C460 58, 220 6, 0 26 Z" fill="#070C1F" />
+      </svg>
+    </div>
+  </div>
+
   <!-- Fixed Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#hero" class="brand" aria-label="sea night 홈으로 이동">
         <span class="brand-icon" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 9.5C5.5 7 8 7 10.5 9.5C13 12 15.5 12 18 9.5C20.5 7 23 7 25 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M3 15C5.5 12.5 8 12.5 10.5 15C13 17.5 15.5 17.5 18 15C20.5 12.5 23 12.5 25 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M3 20.5C5.5 18 8 18 10.5 20.5C13 23 15.5 23 18 20.5C20.5 18 23 18 25 20" stroke="#E03E3E" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M3 9.5C5.5 7 8 7 10.5 9.5C13 12 15.5 12 18 9.5C20.5 7 23 7 25 9" stroke="#00BCE8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M3 15C5.5 12.5 8 12.5 10.5 15C13 17.5 15.5 17.5 18 15C20.5 12.5 23 12.5 25 14.5" stroke="#01ABE8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M3 20.5C5.5 18 8 18 10.5 20.5C13 23 15.5 23 18 20.5C20.5 18 23 18 25 20" stroke="#485DAB" stroke-width="2.6" stroke-linecap="round"/>
           </svg>
         </span>
         <span>sea night</span>
@@ -1858,7 +2203,7 @@
       <div class="hero-carousel-bg" id="heroCarouselBg" aria-hidden="true">
         <div class="hero-carousel-track" id="heroCarouselTrack">
           <div class="hero-carousel-slide">
-            <img src="image/susan/soycrab.png" alt="유기그릇에 담긴 간장게장 한상차림" fetchpriority="high" />
+            <img src="image/susan/soycrab.gif" alt="유기그릇에 담긴 간장게장 한상차림" fetchpriority="high" />
           </div>
           <div class="hero-carousel-slide">
             <img src="image/susan/yangcrab.png" alt="유기그릇에 담긴 양념게장 한상차림" loading="eager" />
@@ -1950,23 +2295,23 @@
           <div class="ocean-wave-panel ocean-wave-left" id="oceanWaveLeft">
             <svg viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Outer sea spray glow -->
-              <path d="M0 0 H572 C610 170, 520 330, 582 510 C618 655, 525 815, 578 1000 H0 Z" fill="rgba(162, 206, 232, 0.34)" />
+              <path d="M0 0 H572 C610 170, 520 330, 582 510 C618 655, 525 815, 578 1000 H0 Z" fill="rgba(1, 171, 232, 0.2)" />
               <!-- Main misty wave body -->
-              <path d="M0 0 H555 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000 H0 Z" fill="rgba(244, 248, 252, 0.92)" />
+              <path d="M0 0 H555 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000 H0 Z" fill="rgba(243, 246, 251, 0.93)" />
               <!-- Foaming wave crest -->
               <path d="M555 0 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" />
-              <path d="M540 0 C577 170, 487 330, 549 510 C585 655, 493 815, 545 1000" stroke="rgba(2, 49, 78, 0.14)" stroke-width="3" fill="none" />
+              <path d="M540 0 C577 170, 487 330, 549 510 C585 655, 493 815, 545 1000" stroke="rgba(72, 93, 171, 0.18)" stroke-width="3" fill="none" />
             </svg>
           </div>
           <div class="ocean-wave-panel ocean-wave-right" id="oceanWaveRight">
             <svg viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Outer sea spray glow -->
-              <path d="M600 0 H28 C-10 170, 80 330, 18 510 C-18 655, 75 815, 22 1000 H600 Z" fill="rgba(162, 206, 232, 0.34)" />
+              <path d="M600 0 H28 C-10 170, 80 330, 18 510 C-18 655, 75 815, 22 1000 H600 Z" fill="rgba(1, 171, 232, 0.2)" />
               <!-- Main misty wave body -->
-              <path d="M600 0 H45 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000 H600 Z" fill="rgba(244, 248, 252, 0.92)" />
+              <path d="M600 0 H45 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000 H600 Z" fill="rgba(243, 246, 251, 0.93)" />
               <!-- Foaming wave crest -->
               <path d="M45 0 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" />
-              <path d="M60 0 C23 170, 113 330, 51 510 C15 655, 107 815, 55 1000" stroke="rgba(2, 49, 78, 0.14)" stroke-width="3" fill="none" />
+              <path d="M60 0 C23 170, 113 330, 51 510 C15 655, 107 815, 55 1000" stroke="rgba(72, 93, 171, 0.18)" stroke-width="3" fill="none" />
             </svg>
           </div>
         </div>
@@ -2387,21 +2732,21 @@
   <a href="seller.html" class="floating-boat" aria-label="나도 셀러되기 - 판매 희망 상품 선택 페이지로 이동">
     <svg class="floating-boat-svg" viewBox="0 0 180 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <!-- Mast & Flag -->
-      <rect x="87" y="6" width="5" height="22" rx="2.5" fill="#02314E" stroke="#FFFFFF" stroke-width="2"/>
-      <path d="M92 8 L116 14.5 L92 21 Z" fill="#E03E3E" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="87" y="6" width="5" height="22" rx="2.5" fill="#485DAB" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M92 8 L116 14.5 L92 21 Z" fill="#00BCE8" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
       <!-- Ship Cabin / Bridge -->
-      <path d="M52 46 L59 26 C60.2 22.8 63 21 66.5 21 H113.5 C117 21 119.8 22.8 121 26 L128 46 Z" fill="#FFFFFF" stroke="#02314E" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M52 46 L59 26 C60.2 22.8 63 21 66.5 21 H113.5 C117 21 119.8 22.8 121 26 L128 46 Z" fill="#FFFFFF" stroke="#485DAB" stroke-width="3" stroke-linejoin="round"/>
       <!-- Cabin Windows -->
-      <rect x="68" y="29" width="14" height="9" rx="3" fill="#02314E"/>
-      <rect x="88" y="29" width="14" height="9" rx="3" fill="#02314E"/>
-      <rect x="108" y="29" width="10" height="9" rx="3" fill="#02314E"/>
+      <rect x="68" y="29" width="14" height="9" rx="3" fill="#01ABE8"/>
+      <rect x="88" y="29" width="14" height="9" rx="3" fill="#01ABE8"/>
+      <rect x="108" y="29" width="10" height="9" rx="3" fill="#00BCE8"/>
       <!-- Main Boat Hull -->
-      <path d="M10 46 H170 C166 64 156 83 141 88 H39 C24 83 14 64 10 46 Z" fill="#E03E3E" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-      <!-- Hull Navy Waterline Stripe -->
-      <path d="M27 79 H153 C149 84 145 87 140 88 H40 C35 87 31 84 27 79 Z" fill="#02314E"/>
+      <path d="M10 46 H170 C166 64 156 83 141 88 H39 C24 83 14 64 10 46 Z" fill="#485DAB" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Hull Cyan Waterline Stripe -->
+      <path d="M27 79 H153 C149 84 145 87 140 88 H40 C35 87 31 84 27 79 Z" fill="#01ABE8"/>
       <!-- Ocean Wave Under Boat -->
       <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#02314E" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M18 98 C28 91 38 91 48 98 C58 105 68 105 78 98 C88 91 98 91 108 98 C118 105 128 105 138 98 C148 91 156 91 162 96" stroke="#00BCE8" stroke-width="2.6" stroke-linecap="round"/>
     </svg>
     <span class="floating-boat-label">나도 셀러되기</span>
   </a>
@@ -2495,6 +2840,89 @@
       const oceanCaption = document.getElementById('oceanCaption');
 
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 0. Midnight Ocean Intro Preloader (full OJSEAFOOD logo wave fill bottom -> top)
+      const oceanIntro = document.getElementById('oceanIntro');
+      const introLogoWaveLevel = document.getElementById('introLogoWaveLevel');
+      const introHorizonFill = document.getElementById('introHorizonFill');
+      const introSailCrab = document.getElementById('introSailCrab');
+      const introPercent = document.getElementById('introPercent');
+
+      if (oceanIntro) {
+        let introFinished = false;
+
+        function finishIntro() {
+          if (introFinished) return;
+          introFinished = true;
+          oceanIntro.classList.add('is-leaving');
+          document.body.classList.remove('is-intro-active');
+          window.dispatchEvent(new Event('seanight:introDone'));
+          setTimeout(function () {
+            oceanIntro.classList.add('is-done');
+          }, 1080);
+        }
+
+        if (prefersReduced) {
+          oceanIntro.classList.add('is-done');
+          document.body.classList.remove('is-intro-active');
+          window.dispatchEvent(new Event('seanight:introDone'));
+        } else {
+          const duration = 3200;
+          let elapsed = 0;
+          let lastTick = Date.now();
+
+          function renderIntroProgress(p) {
+            const pct = Math.round(p * 100);
+            // Ocean wave rises continuously from below OJSEAFOOD (y=560) to above droplet top (y=-48)
+            const waveY = 560 - p * 608;
+            if (introLogoWaveLevel) {
+              introLogoWaveLevel.setAttribute('transform', 'translate(0, ' + waveY.toFixed(1) + ')');
+            }
+            if (introHorizonFill) {
+              introHorizonFill.style.width = (p * 100).toFixed(1) + '%';
+            }
+            if (introSailCrab) {
+              introSailCrab.style.left = (p * 100).toFixed(1) + '%';
+            }
+            if (introPercent) {
+              introPercent.textContent = pct + '%';
+            }
+          }
+
+          renderIntroProgress(0.02);
+
+          const tickTimer = setInterval(function () {
+            if (introFinished) {
+              clearInterval(tickTimer);
+              return;
+            }
+            const now = Date.now();
+            const dt = Math.min(64, Math.max(16, now - lastTick));
+            lastTick = now;
+            elapsed += dt;
+            const raw = Math.min(1, elapsed / duration);
+            const eased = raw < 0.5
+              ? 4 * raw * raw * raw
+              : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+
+            renderIntroProgress(eased);
+
+            if (raw >= 1) {
+              clearInterval(tickTimer);
+              oceanIntro.classList.add('is-full');
+              setTimeout(finishIntro, 520);
+            }
+          }, 16);
+
+          oceanIntro.addEventListener('click', function () {
+            clearInterval(tickTimer);
+            renderIntroProgress(1);
+            oceanIntro.classList.add('is-full');
+            finishIntro();
+          });
+        }
+      }
+
       let oceanTicking = false;
 
       function clamp01(v) {
@@ -2619,11 +3047,21 @@
           });
         });
 
-        heroEl.addEventListener('keydown', function (e) {
+        window.addEventListener('keydown', function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+          if (document.body.classList.contains('is-intro-active')) return;
+          const rect = heroEl.getBoundingClientRect();
+          const heroVisible = rect.bottom > 120 && rect.top < window.innerHeight;
+          if (!heroVisible) return;
+
           if (e.key === 'ArrowLeft') {
+            e.preventDefault();
             goToHeroSlide(heroSlide - 1);
             startHeroAuto();
           } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
             goToHeroSlide(heroSlide + 1);
             startHeroAuto();
           }
@@ -2648,7 +3086,11 @@
         }, { passive: true });
 
         goToHeroSlide(0);
-        startHeroAuto();
+        if (oceanIntro && !prefersReduced) {
+          window.addEventListener('seanight:introDone', startHeroAuto, { once: true });
+        } else {
+          startHeroAuto();
+        }
       }
 
       // Active navigation highlight on scroll
