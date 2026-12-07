@@ -379,71 +379,180 @@
     }
 
     /* =========================================
-       1. Hero Section (Full-Bleed Animated Sea Night Banner)
+       1. Hero Section (Full-Bleed Susan Photo Carousel)
     ========================================= */
     .hero {
       padding-top: calc(var(--header-h) + 88px);
-      padding-bottom: 108px;
+      padding-bottom: 120px;
       min-height: clamp(640px, 86vh, 840px);
       display: flex;
       align-items: center;
-      background-color: #02314E;
+      background-color: #1A1410;
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
+      outline: none;
     }
 
-    .hero-bg {
+    .hero-carousel-bg {
       position: absolute;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      pointer-events: none;
     }
 
-    /* Height 125% anchored to top cleanly crops out the bottom-right AI sparkle */
-    .hero-bg img,
-    .hero-bg video {
+    .hero-carousel-track {
+      display: flex;
       width: 100%;
-      height: 125%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .hero-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Scale + top-left anchor cleanly crops out bottom-right AI sparkle while filling full hero */
+    .hero-carousel-slide img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: 78% top;
+      object-position: left top;
+      transform: scale(1.13);
+      transform-origin: 0% 25%;
       display: block;
     }
 
-    .hero-bg::after {
+    /* Light cinematic scrim for crisp white copy without hiding the food photography */
+    .hero-carousel-bg::after {
       content: '';
       position: absolute;
       inset: 0;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 16% 24%, rgba(56, 152, 212, 0.16) 0%, rgba(2, 49, 78, 0) 46%),
         linear-gradient(
           95deg,
-          #01273F 0%,
-          #02314E 43%,
-          rgba(2, 49, 78, 0.90) 49%,
-          rgba(2, 49, 78, 0.24) 61%,
-          rgba(2, 49, 78, 0.04) 74%,
-          rgba(2, 49, 78, 0) 88%
+          rgba(10, 14, 20, 0.72) 0%,
+          rgba(10, 14, 20, 0.48) 38%,
+          rgba(10, 14, 20, 0.16) 68%,
+          rgba(10, 14, 20, 0.10) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(10, 14, 20, 0.18) 0%,
+          rgba(10, 14, 20, 0) 35%,
+          rgba(10, 14, 20, 0.45) 100%
         );
-    }
-
-    .hero-pattern {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.22;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1.2px, transparent 1.2px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 48%);
-      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 48%);
     }
 
     .hero-grid {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: 640px;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(10, 14, 20, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .hero-arrow:hover {
+      background: rgba(2, 49, 78, 0.85);
+      border-color: #FFFFFF;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .hero-arrow-prev {
+      left: 20px;
+    }
+
+    .hero-arrow-next {
+      right: 20px;
+    }
+
+    .hero-carousel-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 26px;
+      z-index: 3;
+    }
+
+    .hero-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-right: 170px;
+    }
+
+    .hero-dots {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-dot-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(10, 14, 20, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .hero-dot-btn:hover {
+      background: rgba(10, 14, 20, 0.72);
+      color: #FFFFFF;
+    }
+
+    .hero-dot-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .hero-slide-counter {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      background: rgba(10, 14, 20, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-slide-counter span {
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
     }
 
     .hero-kicker {
@@ -1562,23 +1671,41 @@
       }
 
       .hero {
-        padding-top: calc(var(--header-h) + 52px);
-        padding-bottom: 68px;
-        min-height: 540px;
+        padding-top: calc(var(--header-h) + 48px);
+        padding-bottom: 104px;
+        min-height: 560px;
       }
 
-      .hero-bg img,
-      .hero-bg video {
-        object-position: 82% top;
+      .hero-carousel-slide img {
+        object-position: 35% top;
+        transform: scale(1.15);
+        transform-origin: 25% 25%;
       }
 
-      .hero-bg::after {
+      .hero-carousel-bg::after {
         background: linear-gradient(
           180deg,
-          rgba(1, 39, 63, 0.88) 0%,
-          rgba(2, 49, 78, 0.74) 52%,
-          rgba(1, 39, 63, 0.84) 100%
+          rgba(10, 14, 20, 0.72) 0%,
+          rgba(10, 14, 20, 0.46) 52%,
+          rgba(10, 14, 20, 0.74) 100%
         );
+      }
+
+      .hero-arrow {
+        display: none;
+      }
+
+      .hero-bar-inner {
+        padding-right: 0;
+      }
+
+      .hero-dot-btn {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+      }
+
+      .hero-slide-counter {
+        display: none;
       }
 
       .hero-actions {
@@ -1726,12 +1853,45 @@
   </nav>
 
   <main>
-    <!-- 1. Hero Section (Full-Bleed Animated Background) -->
-    <section class="hero" id="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <video autoplay loop muted playsinline poster="image/1.jpg" aria-hidden="true"><source src="logo/gif_logo.mp4" type="video/mp4" /></video>
+    <!-- 1. Hero Section (Full-Bleed Susan Photo Carousel) -->
+    <section class="hero" id="hero" tabindex="0" aria-roledescription="carousel" aria-label="sea night 대표 해산물 장류 한상 슬라이드">
+      <div class="hero-carousel-bg" id="heroCarouselBg" aria-hidden="true">
+        <div class="hero-carousel-track" id="heroCarouselTrack">
+          <div class="hero-carousel-slide">
+            <img src="image/susan/soycrab.jpg" alt="유기그릇에 담긴 간장게장 한상차림" fetchpriority="high" />
+          </div>
+          <div class="hero-carousel-slide">
+            <img src="image/susan/yangcrab.jpg" alt="유기그릇에 담긴 양념게장 한상차림" loading="eager" />
+          </div>
+          <div class="hero-carousel-slide">
+            <img src="image/susan/ganjangshrimp.jpg" alt="유기그릇에 담긴 간장새우장 한상차림" loading="lazy" />
+          </div>
+          <div class="hero-carousel-slide">
+            <img src="image/susan/yangshrimp.jpg" alt="유기그릇에 담긴 양념새우장 한상차림" loading="lazy" />
+          </div>
+          <div class="hero-carousel-slide">
+            <img src="image/susan/salmon.jpg" alt="유기그릇에 담긴 연어장 한상차림" loading="lazy" />
+          </div>
+          <div class="hero-carousel-slide">
+            <img src="image/susan/garibi.jpg" alt="유기그릇에 담긴 가리비 한상차림" loading="lazy" />
+          </div>
+          <div class="hero-carousel-slide">
+            <img src="image/susan/kkomak.jpg" alt="유기그릇에 담긴 꼬막장 한상차림" loading="lazy" />
+          </div>
+        </div>
       </div>
-      <div class="hero-pattern" aria-hidden="true"></div>
+
+      <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrevBtn" aria-label="이전 배경 이미지">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" class="hero-arrow hero-arrow-next" id="heroNextBtn" aria-label="다음 배경 이미지">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
       <div class="container">
         <div class="hero-grid">
           <span class="hero-kicker">수산물 위탁판매 B2B</span>
@@ -1758,6 +1918,21 @@
               위탁판매 안내 다운로드
             </a>
           </div>
+        </div>
+      </div>
+
+      <div class="hero-carousel-bar">
+        <div class="container hero-bar-inner">
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="배경 상품 선택">
+            <button type="button" class="hero-dot-btn is-active" data-index="0" role="tab" aria-selected="true">간장게장</button>
+            <button type="button" class="hero-dot-btn" data-index="1" role="tab" aria-selected="false">양념게장</button>
+            <button type="button" class="hero-dot-btn" data-index="2" role="tab" aria-selected="false">간장새우장</button>
+            <button type="button" class="hero-dot-btn" data-index="3" role="tab" aria-selected="false">양념새우장</button>
+            <button type="button" class="hero-dot-btn" data-index="4" role="tab" aria-selected="false">연어장</button>
+            <button type="button" class="hero-dot-btn" data-index="5" role="tab" aria-selected="false">가리비</button>
+            <button type="button" class="hero-dot-btn" data-index="6" role="tab" aria-selected="false">꼬막장</button>
+          </div>
+          <div class="hero-slide-counter" id="heroSlideCounter" aria-live="polite">01 <span>/ 07</span></div>
         </div>
       </div>
     </section>
@@ -2386,6 +2561,94 @@
         }, { passive: true });
         window.addEventListener('resize', updateOceanScroll, { passive: true });
         updateOceanScroll();
+      }
+
+      // Hero Full-Bleed Carousel (image/susan)
+      const heroEl = document.getElementById('hero');
+      const heroTrack = document.getElementById('heroCarouselTrack');
+      const heroCounter = document.getElementById('heroSlideCounter');
+      const heroDots = Array.from(document.querySelectorAll('#heroDots .hero-dot-btn'));
+      const heroTotal = heroDots.length;
+
+      if (heroEl && heroTrack && heroTotal > 0) {
+        let heroSlide = 0;
+        let heroTimer = null;
+
+        function goToHeroSlide(index) {
+          heroSlide = (index + heroTotal) % heroTotal;
+          heroTrack.style.transform = 'translate3d(-' + (heroSlide * 100) + '%, 0, 0)';
+          if (heroCounter) {
+            const num = String(heroSlide + 1).padStart(2, '0');
+            const total = String(heroTotal).padStart(2, '0');
+            heroCounter.innerHTML = num + ' <span>/ ' + total + '</span>';
+          }
+          heroDots.forEach(function (btn, idx) {
+            const active = idx === heroSlide;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+        }
+
+        function stopHeroAuto() {
+          if (heroTimer) {
+            clearInterval(heroTimer);
+            heroTimer = null;
+          }
+        }
+
+        function startHeroAuto() {
+          if (prefersReduced) return;
+          stopHeroAuto();
+          heroTimer = setInterval(function () {
+            goToHeroSlide(heroSlide + 1);
+          }, 4000);
+        }
+
+        const prevBtn = document.getElementById('heroPrevBtn');
+        const nextBtn = document.getElementById('heroNextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', function () { goToHeroSlide(heroSlide - 1); startHeroAuto(); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goToHeroSlide(heroSlide + 1); startHeroAuto(); });
+
+        heroDots.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-index'));
+            if (!Number.isNaN(idx)) {
+              goToHeroSlide(idx);
+              startHeroAuto();
+            }
+          });
+        });
+
+        heroEl.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') {
+            goToHeroSlide(heroSlide - 1);
+            startHeroAuto();
+          } else if (e.key === 'ArrowRight') {
+            goToHeroSlide(heroSlide + 1);
+            startHeroAuto();
+          }
+        });
+
+        heroEl.addEventListener('mouseenter', stopHeroAuto);
+        heroEl.addEventListener('mouseleave', startHeroAuto);
+        heroEl.addEventListener('focusin', stopHeroAuto);
+        heroEl.addEventListener('focusout', startHeroAuto);
+
+        let touchStartX = 0;
+        heroEl.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].screenX;
+          stopHeroAuto();
+        }, { passive: true });
+        heroEl.addEventListener('touchend', function (e) {
+          const delta = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(delta) > 40) {
+            goToHeroSlide(delta < 0 ? heroSlide + 1 : heroSlide - 1);
+          }
+          startHeroAuto();
+        }, { passive: true });
+
+        goToHeroSlide(0);
+        startHeroAuto();
       }
 
       // Active navigation highlight on scroll
