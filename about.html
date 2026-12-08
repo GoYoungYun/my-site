@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>원스톱 공정 | 오제이씨푸드 7단계 직영 시스템</title>
+  <meta name="description" content="단 한 번도 남의 손을 거치지 않는 오제이씨푸드 7단계 원스톱 시스템. 산지 직접 경매부터 1차 선별, 초저온 급냉, 비법 숙성, 맞춤 라벨링, 보냉 당일 직배송까지 직접 책임집니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpeg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <style>
+    /* =========================================
+       Section 1: Scroll-Driven 7-Step Timeline
+    ========================================= */
+    .timeline-section {
+      background: var(--bg-white);
+    }
+
+    .timeline-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 60px;
+    }
+
+    .timeline-wrap {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 8px 0 8px 56px;
+    }
+
+    .timeline-rail {
+      position: absolute;
+      left: 22px;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 999px;
+      background: #E2EAF6;
+      overflow: hidden;
+    }
+
+    .timeline-rail-fill {
+      width: 100%;
+      height: 14%;
+      background: linear-gradient(180deg, #485DAB 0%, #0284C7 55%, #00BCE8 100%);
+      border-radius: 999px;
+      transition: height 0.18s ease-out;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-step {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: 0 6px 20px rgba(30, 43, 92, 0.04);
+      opacity: 0.48;
+      transform: translateY(22px);
+      transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background-color 0.35s ease;
+    }
+
+    .timeline-step.is-seen {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-step.is-active {
+      border-color: var(--brand-blue);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4FAFF 100%);
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.16);
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -56px;
+      top: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #CBD7EB;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .timeline-step.is-seen .timeline-node {
+      border-color: var(--brand-indigo);
+      color: var(--brand-indigo);
+    }
+
+    .timeline-step.is-active .timeline-node {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.2), 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
+
+    .timeline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-tint);
+      color: var(--brand-blue-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-step.is-active .timeline-badge {
+      background: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .timeline-keyword {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+
+    .timeline-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       Section 2: Comparison Table
+    ========================================= */
+    .compare-section {
+      background: var(--bg-gray);
+    }
+
+    .compare-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .compare-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--line-light);
+      box-shadow: 0 16px 40px rgba(30, 43, 92, 0.08);
+      overflow: hidden;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .compare-table thead th {
+      padding: 22px 24px;
+      text-align: left;
+      font-size: 1.04rem;
+      font-weight: 800;
+      border-bottom: 2px solid var(--line-light);
+    }
+
+    .compare-table thead th.col-item {
+      width: 22%;
+      background: #F6F9FD;
+      color: var(--navy-deep);
+    }
+
+    .compare-table thead th.col-vendor {
+      width: 37%;
+      background: #F8FAFC;
+      color: #64748B;
+    }
+
+    .compare-table thead th.col-oj {
+      width: 41%;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .col-oj-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.72rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .compare-table tbody td {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line-light);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody td.col-item {
+      font-weight: 800;
+      color: var(--navy-deep);
+      background: #FAFBFD;
+    }
+
+    .compare-table tbody td.col-vendor {
+      color: #64748B;
+    }
+
+    .compare-table tbody td.col-oj {
+      background: #F2F9FF;
+      color: #0F2544;
+      font-weight: 700;
+    }
+
+    .cmp-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.76rem;
+      font-weight: 900;
+      margin-right: 8px;
+      vertical-align: -1px;
+      flex-shrink: 0;
+    }
+
+    .cmp-mark.is-no {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .cmp-mark.is-yes {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+
+    .cmp-row-flex {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .compare-cta-bar {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-outline-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      background: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 800;
+      transition: all var(--transition);
+    }
+
+    .btn-outline-navy:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-wrap {
+        padding-left: 42px;
+      }
+
+      .timeline-rail {
+        left: 15px;
+      }
+
+      .timeline-node {
+        left: -42px;
+        width: 34px;
+        height: 34px;
+        font-size: 0.76rem;
+        top: 22px;
+      }
+
+      .timeline-step {
+        padding: 20px 18px;
+      }
+
+      .timeline-title {
+        font-size: 1.12rem;
+      }
+
+      .timeline-desc {
+        font-size: 0.92rem;
+      }
+
+      .compare-table,
+      .compare-table thead,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table td {
+        display: block;
+        width: 100% !important;
+      }
+
+      .compare-table thead {
+        display: none;
+      }
+
+      .compare-table tbody tr {
+        border-bottom: 2px solid var(--line-light);
+      }
+
+      .compare-table tbody td {
+        padding: 14px 18px;
+        border-bottom: 1px dashed #E2EAF6;
+      }
+
+      .compare-table tbody td.col-item {
+        background: var(--navy-deep);
+        color: #FFFFFF;
+        font-size: 0.94rem;
+        padding: 11px 18px;
+      }
+
+      .compare-table tbody td.col-vendor::before {
+        content: '일반 위탁 벤더사';
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: #94A3B8;
+        margin-bottom: 5px;
+      }
+
+      .compare-table tbody td.col-oj::before {
+        content: '오제이씨푸드 직영 본사 ★';
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--brand-blue);
+        margin-bottom: 5px;
+      }
+
+      .compare-cta-bar a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Common Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="오제이씨푸드 홈으로 이동">
+        <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
+          <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+          <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+          <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+          <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+          <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+          <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+          <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+          <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+        </svg>
+      </a>
+
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <ul class="nav-links">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="about.html" class="is-active" aria-current="page">원스톱 공정</a></li>
+          <li><a href="products.html">시그니처 6종</a></li>
+          <li><a href="partners.html">셀러 입점 안내</a></li>
+        </ul>
+        <a href="tel:01024024950" class="header-cta" aria-label="전화 문의 010-2402-4950">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          010-2402-4950
+        </a>
+      </nav>
+
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="index.html">홈 <span>→</span></a></li>
+      <li><a href="about.html" class="is-active" aria-current="page">원스톱 공정 <span>→</span></a></li>
+      <li><a href="products.html">시그니처 6종 <span>→</span></a></li>
+      <li><a href="partners.html">셀러 입점 안내 <span>→</span></a></li>
+    </ul>
+    <a href="tel:01024024950" class="mobile-tel">전화 문의하기 (010-2402-4950)</a>
+  </nav>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="subpage-hero">
+      <div class="container subpage-hero-inner">
+        <span class="subpage-kicker">ONE-STOP PROCESS · 7 STEPS</span>
+        <h1 class="subpage-title">단 한 번도 남의 손을 거치지 않는<br />7단계 원스톱 시스템</h1>
+        <p class="subpage-desc">
+          중간 도매상이나 외주 가공 없이 산지 경매부터 선별·급냉·숙성·맞춤 라벨링·당일 직배송까지 오제이씨푸드 본사가 처음부터 끝까지 책임집니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 1: 7-Step Scroll-Driven Timeline -->
+    <section class="section timeline-section" id="processTimeline">
+      <div class="container">
+        <div class="timeline-head reveal">
+          <span class="section-eyebrow">DIRECT VERTICAL SYSTEM</span>
+          <h2 class="section-title">신선도와 마진을 동시에 지키는 7단계 공정</h2>
+          <p class="section-desc">
+            스크롤을 내려 오제이씨푸드 원물이 어떻게 최상의 상태로 고객 식탁까지 전달되는지 확인해 보세요.
+          </p>
+        </div>
+
+        <div class="timeline-wrap" id="timelineWrap">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-rail-fill" id="timelineRailFill"></div>
+          </div>
+
+          <div class="timeline-list">
+            <article class="timeline-step is-seen is-active">
+              <div class="timeline-node">01</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 01 · 경매 직송</span>
+                <span class="timeline-keyword">중간 마진 0%</span>
+              </div>
+              <h3 class="timeline-title">01. 산지 직접 경매</h3>
+              <p class="timeline-desc">중간 도매상 없이 최상급 원물을 직접 낙찰받아 업계 최고 수준 도매가 보장</p>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-node">02</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 02 · 품질 검수</span>
+                <span class="timeline-keyword">클레임 원천 차단</span>
+              </div>
+              <h3 class="timeline-title">02. 깐깐한 1차 선별</h3>
+              <p class="timeline-desc">수율과 선도가 떨어지는 원물을 걸러내 정품만 엄선, 클레임 원천 차단</p>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-node">03</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 03 · 선도 고정</span>
+                <span class="timeline-keyword">제철 탱글 식감</span>
+              </div>
+              <h3 class="timeline-title">03. 초저온 급냉</h3>
+              <p class="timeline-desc">가장 맛있는 제철 시기에 급냉 처리해 신선도와 탱글한 식감 보존</p>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-node">04</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 04 · 물량 인프라</span>
+                <span class="timeline-keyword">연중 안정 공급</span>
+              </div>
+              <h3 class="timeline-title">04. 자체 저온 보관</h3>
+              <p class="timeline-desc">대형 자체 보관 인프라로 시즌과 무관하게 1년 내내 안정적인 단가·물량 공급</p>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-node">05</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 05 · 본사 제조</span>
+                <span class="timeline-keyword">비린 맛 ZERO</span>
+              </div>
+              <h3 class="timeline-title">05. 비법 숙성 제조</h3>
+              <p class="timeline-desc">비린 맛을 잡고 감칠맛을 극대화한 특제 소스로 위생적인 자체 제조</p>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-node">06</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 06 · OEM / PB 지원</span>
+                <span class="timeline-keyword">브랜드 확장 가능</span>
+              </div>
+              <h3 class="timeline-title">06. 셀러 맞춤 라벨링</h3>
+              <p class="timeline-desc">단순 위탁을 넘어 귀사 브랜드 로고·스티커 부착 출고(OEM/PB) 지원</p>
+            </article>
+
+            <article class="timeline-step">
+              <div class="timeline-node">07</div>
+              <div class="timeline-top">
+                <span class="timeline-badge">STEP 07 · 3중 보냉 직배송</span>
+                <span class="timeline-keyword">발주서만으로 출고</span>
+              </div>
+              <h3 class="timeline-title">07. 보냉 포장 &amp; 당일 직배송</h3>
+              <p class="timeline-desc">발주서만 넘기면 아이스팩·보냉 3중 포장으로 고객 문 앞까지 직배송</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Comparison Table -->
+    <section class="section compare-section" id="comparison">
+      <div class="container">
+        <div class="compare-head reveal">
+          <span class="section-eyebrow">WHY DIRECT HQ</span>
+          <h2 class="section-title">일반 위탁 벤더사 vs 오제이씨푸드 직영 본사</h2>
+          <p class="section-desc">
+            같은 해산물 장류를 팔더라도, 누구와 손잡느냐에 따라 셀러님의 마진과 재구매율이 완전히 달라집니다.
+          </p>
+        </div>
+
+        <div class="compare-card reveal">
+          <table class="compare-table" aria-label="일반 위탁 벤더사와 오제이씨푸드 직영 본사 비교">
+            <thead>
+              <tr>
+                <th class="col-item">비교 항목</th>
+                <th class="col-vendor">일반 위탁 벤더사</th>
+                <th class="col-oj">오제이씨푸드 직영 본사 <span class="col-oj-badge">DIRECT HQ</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-item">공급 단가 · 마진</td>
+                <td class="col-vendor">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-no" aria-hidden="true">✕</span>
+                    <span>여러 중간 도매를 거친 높은 중간 마진으로 셀러 순이익 압박</span>
+                  </div>
+                </td>
+                <td class="col-oj">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-yes" aria-hidden="true">✓</span>
+                    <span>산지 직접 경매 · 원물 직영 최저가로 업계 최고 수준 마진 확보</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-item">품질 · CS 대응</td>
+                <td class="col-vendor">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-no" aria-hidden="true">✕</span>
+                    <span>제조사 확인 지연으로 느린 CS 처리, 클레임 책임 떠넘기기</span>
+                  </div>
+                </td>
+                <td class="col-oj">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-yes" aria-hidden="true">✓</span>
+                    <span>자체 선별·제조 기반 파손·변질 100% 본사 책임 즉시 대응</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-item">상세페이지 · 브랜딩</td>
+                <td class="col-vendor">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-no" aria-hidden="true">✕</span>
+                    <span>수백 개 스토어가 똑같은 상세페이지 공유, 출혈 가격 경쟁 불가피</span>
+                  </div>
+                </td>
+                <td class="col-oj">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-yes" aria-hidden="true">✓</span>
+                    <span>고화질 연출컷·GIF 무료 지원 + 귀사 브랜드 맞춤 라벨링(OEM/PB) 가능</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-item">재고 · 출고 안정성</td>
+                <td class="col-vendor">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-no" aria-hidden="true">✕</span>
+                    <span>비수기/성수기 시세 변동에 따른 잦은 품절 및 단가 인상</span>
+                  </div>
+                </td>
+                <td class="col-oj">
+                  <div class="cmp-row-flex">
+                    <span class="cmp-mark is-yes" aria-hidden="true">✓</span>
+                    <span>대형 자체 초저온 보관 인프라로 1년 내내 안정적인 단가·당일 출고</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="compare-cta-bar reveal">
+          <a href="products.html" class="btn-outline-navy">시그니처 6종 라인업 보기</a>
+          <a href="partners.html#applyForm" class="btn-brand">
+            <span>도매 공급가 · 마진표 받기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Common Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-row">
+          <span class="footer-brand">오제이씨푸드 (OJ SEAFOOD)</span>
+        </div>
+        <nav class="footer-nav" aria-label="푸터 메뉴">
+          <a href="index.html">홈</a>
+          <a href="about.html">원스톱 공정</a>
+          <a href="products.html">시그니처 6종</a>
+          <a href="partners.html">셀러 입점 안내</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>대표: 여지수</span>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span>연락처: <a href="tel:01024024950">010-2402-4950</a></span>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span>
+          주소:
+          <a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228" target="_blank" rel="noopener noreferrer">인천 서해구 가좌동 178-228</a>
+        </span>
+      </div>
+      <p class="footer-copy">COPYRIGHT &copy; 오제이씨푸드. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <!-- Common Dual Floating CTA Dock -->
+  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="셀러 빠른 문의 및 도매가 신청">
+    <div class="floating-kakao-wrap">
+      <span class="floating-kakao-tooltip" role="tooltip">카톡 빠른 문의</span>
+      <button type="button" class="floating-kakao-btn" id="kakaoQuickBtn" aria-label="카카오톡 빠른 단가 및 입점 문의">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="floating-seller-cta">
+      <div class="floating-benefit-bubble" aria-hidden="true">
+        <span class="floating-benefit-dot"></span>
+        <span><strong>상세페이지·움짤</strong> 무료제공</span>
+      </div>
+
+      <a href="partners.html#applyForm" class="floating-main-btn" id="floatingMainCtaBtn">
+        <span class="floating-main-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="floating-main-copy">
+          <span class="floating-main-title">도매 공급가 · 마진표 받기</span>
+          <span class="floating-main-sub">사입 0원 · 당일 직배송</span>
+        </span>
+        <span class="floating-main-arrow" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Common Kakao Quick Consultation Modal -->
+  <div class="site-modal-backdrop" id="kakaoModal" role="dialog" aria-modal="true" aria-labelledby="kakaoModalTitle" aria-hidden="true">
+    <div class="site-modal-dialog">
+      <div class="site-modal-header">
+        <span class="site-modal-badge">KAKAO · 빠른 상담</span>
+        <h3 class="site-modal-title" id="kakaoModalTitle">오제이씨푸드 빠른 단가 · 입점 상담</h3>
+        <button type="button" class="site-modal-close" id="closeKakaoModalBtn" aria-label="창 닫기">&times;</button>
+      </div>
+      <div class="site-modal-body">
+        <p style="font-size:0.94rem;color:#5A647B;line-height:1.68;">
+          <strong style="color:#1E2B5C;">24시간 연중무휴 본사 직영 상담</strong><br />
+          도매 공급가표, 예상 마진율, 맞춤 라벨링(OEM/PB) 조건 등 궁금한 점을 편하신 채널로 바로 문의해 주세요.
+        </p>
+        <div class="modal-action-stack">
+          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20B2B%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%20%EA%B3%B5%EA%B8%89%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EB%A7%88%EC%A7%84%ED%91%9C%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
+          <a href="tel:01024024950" class="modal-action-btn is-blue">010-2402-4950 바로 전화 연결</a>
+          <a href="partners.html#applyForm" class="modal-action-btn is-outline">도매 공급가 · 마진표 신청 폼 이동 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/site.js"></script>
+  <script>
+    (function () {
+      const steps = Array.from(document.querySelectorAll('.timeline-step'));
+      const railFill = document.getElementById('timelineRailFill');
+      const timelineWrap = document.getElementById('timelineWrap');
+
+      function updateTimeline() {
+        if (!steps.length || !timelineWrap) return;
+        const focusY = window.innerHeight * 0.48;
+        let activeIdx = 0;
+        let minDist = Infinity;
+
+        steps.forEach(function (step, idx) {
+          const rect = step.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.88) {
+            step.classList.add('is-seen');
+          }
+          const center = rect.top + rect.height * 0.5;
+          const dist = Math.abs(center - focusY);
+          if (dist < minDist) {
+            minDist = dist;
+            activeIdx = idx;
+          }
+        });
+
+        steps.forEach(function (step, idx) {
+          step.classList.toggle('is-active', idx === activeIdx);
+        });
+
+        if (railFill) {
+          const pct = Math.max(12, Math.min(100, ((activeIdx + 1) / steps.length) * 100));
+          railFill.style.height = pct.toFixed(1) + '%';
+        }
+      }
+
+      window.addEventListener('scroll', updateTimeline, { passive: true });
+      window.addEventListener('resize', updateTimeline, { passive: true });
+      updateTimeline();
+    })();
+  </script>
+</body>
+</html>

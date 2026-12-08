@@ -1,0 +1,903 @@
+/* =========================================
+   오제이씨푸드 (OJ SEAFOOD) Shared Design System
+   Brand Palette: #0284C7 / #0369A1 + Official Logo (#485DAB / #01ABE8 / #00BCE8)
+========================================= */
+:root {
+  --bg-white: #FFFFFF;
+  --bg-gray: #F3F6FB;
+  --bg-tint: #EFF6FC;
+  --brand-blue: #0284C7;
+  --brand-blue-dark: #0369A1;
+  --brand-indigo: #485DAB;
+  --brand-sky: #01ABE8;
+  --brand-cyan: #00BCE8;
+  --navy: #394D94;
+  --navy-deep: #1E2B5C;
+  --navy-footer: #121B3D;
+  --text-main: #1A1F33;
+  --text-sub: #5A647B;
+  --line-light: #DCE3F2;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --container: 1120px;
+  --header-h: 74px;
+  --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-x: clip;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(1.72rem, 3.1vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+}
+
+.section-desc {
+  margin-top: 14px;
+  font-size: 1.04rem;
+  color: var(--text-sub);
+  line-height: 1.72;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* =========================================
+   1. Shared Sticky Header & Navigation
+========================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(72, 93, 171, 0.12);
+  transition: box-shadow var(--transition);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(30, 43, 92, 0.1);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.brand-logo-svg {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 24px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.nav-links a {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--text-main);
+  position: relative;
+  padding: 8px 2px;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-cyan) 100%);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: var(--brand-blue);
+  font-weight: 800;
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  width: 100%;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-cta:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(2, 132, 199, 0.36);
+}
+
+/* Mobile Hamburger & Drawer */
+.hamburger-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--navy);
+  transition: background-color var(--transition);
+}
+
+.hamburger-btn:hover {
+  background-color: var(--bg-gray);
+}
+
+.mobile-menu {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: 100%;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line-light);
+  box-shadow: 0 16px 32px rgba(30, 43, 92, 0.14);
+  padding: 16px 24px 24px;
+  z-index: 995;
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.mobile-menu li a.is-active {
+  color: var(--brand-blue);
+}
+
+.mobile-menu .mobile-tel {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+/* =========================================
+   2. Shared Subpage Hero Banner
+========================================= */
+.subpage-hero {
+  position: relative;
+  padding: calc(var(--header-h) + 64px) 0 68px;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(0, 188, 232, 0.26) 0%, rgba(22, 32, 74, 0) 48%),
+    radial-gradient(circle at 12% 88%, rgba(2, 132, 199, 0.28) 0%, rgba(22, 32, 74, 0) 45%),
+    linear-gradient(145deg, #121B3D 0%, #1F3068 52%, #0369A1 100%);
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.subpage-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.subpage-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.subpage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #E0F5FF;
+  margin-bottom: 18px;
+}
+
+.subpage-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+}
+
+.subpage-desc {
+  margin-top: 16px;
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.68;
+}
+
+/* =========================================
+   3. Shared Buttons
+========================================= */
+.btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.32);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  white-space: nowrap;
+}
+
+.btn-brand:hover {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.44);
+}
+
+.btn-brand .btn-arrow {
+  transition: transform var(--transition);
+}
+
+.btn-brand:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  font-size: 0.96rem;
+  font-weight: 700;
+  transition: background-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   4. Shared Footer
+========================================= */
+.site-footer {
+  background-color: var(--navy-footer);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 48px 0 42px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand {
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color var(--transition);
+}
+
+.footer-nav a:hover {
+  color: #00BCE8;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.footer-meta a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-copy {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.46);
+  letter-spacing: 0.02em;
+}
+
+/* =========================================
+   5. Dual Floating CTA Dock (All Pages)
+========================================= */
+.floating-cta-dock {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-intro-active .floating-cta-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+.floating-kakao-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.floating-kakao-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #1E2B5C;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(18, 27, 61, 0.26);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+
+.floating-kakao-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #1E2B5C;
+  transform: translateY(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+
+.floating-kakao-wrap:hover .floating-kakao-tooltip,
+.floating-kakao-wrap:focus-within .floating-kakao-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.floating-kakao-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #FEE500;
+  color: #3C1E1E;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(18, 27, 61, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.floating-kakao-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  background: #FADA0A;
+  box-shadow: 0 12px 26px rgba(18, 27, 61, 0.3);
+}
+
+.floating-seller-cta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.floating-benefit-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #1E2B5C;
+  border: 1.5px solid rgba(2, 132, 199, 0.28);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-benefit-bubble::after {
+  content: '';
+  position: absolute;
+  right: 24px;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background: #FFFFFF;
+  border-right: 1.5px solid rgba(2, 132, 199, 0.28);
+  border-bottom: 1.5px solid rgba(2, 132, 199, 0.28);
+  transform: rotate(45deg);
+}
+
+.floating-benefit-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+  flex-shrink: 0;
+}
+
+.floating-benefit-bubble strong {
+  color: #0284C7;
+  font-weight: 900;
+}
+
+.floating-main-btn {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 18px 12px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.35);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, background 0.26s ease;
+}
+
+.floating-seller-cta:hover .floating-main-btn {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #0396DF 0%, #0284C7 100%);
+  box-shadow: 0 16px 34px rgba(2, 132, 199, 0.48);
+}
+
+.floating-seller-cta:hover .floating-benefit-bubble {
+  transform: translateY(-3px);
+}
+
+.floating-main-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.floating-main-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.22;
+}
+
+.floating-main-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.floating-main-sub {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+}
+
+.floating-main-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.floating-seller-cta:hover .floating-main-arrow {
+  transform: translateX(4px);
+}
+
+/* Kakao Quick Consultation Modal */
+.site-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(12, 20, 44, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.site-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-modal-dialog {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 28px 64px rgba(12, 20, 44, 0.34);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-modal-backdrop.is-open .site-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.site-modal-header {
+  position: relative;
+  padding: 22px 24px 20px;
+  background: linear-gradient(135deg, #FEE500 0%, #F7D400 100%);
+  color: #3C1E1E;
+}
+
+.site-modal-header.is-blue {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+}
+
+.site-modal-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(60, 30, 30, 0.12);
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.site-modal-header.is-blue .site-modal-badge {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.site-modal-title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-right: 34px;
+}
+
+.site-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.site-modal-body {
+  padding: 22px 24px 24px;
+}
+
+.modal-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.modal-action-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s ease;
+}
+
+.modal-action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.modal-action-btn.is-yellow {
+  background: #FEE500;
+  color: #3C1E1E;
+}
+
+.modal-action-btn.is-blue {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+}
+
+.modal-action-btn.is-outline {
+  background: #F3F6FB;
+  color: #1E2B5C;
+  border: 1.5px solid #DCE3F2;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================
+   6. Shared Responsive Rules (<= 768px)
+========================================= */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .brand-logo-svg {
+    height: 46px;
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .subpage-hero {
+    padding: calc(var(--header-h) + 42px) 0 48px;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .floating-cta-dock {
+    right: 16px;
+    bottom: 16px;
+    transform: scale(0.75);
+    transform-origin: bottom right;
+  }
+
+  body.is-intro-active .floating-cta-dock {
+    transform: translateY(16px) scale(0.75);
+  }
+
+  .floating-kakao-tooltip {
+    display: none;
+  }
+}

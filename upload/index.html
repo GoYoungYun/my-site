@@ -3,140 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오제이씨푸드 | 인천 수산물 해산물 장류 위탁판매 B2B</title>
-  <meta name="description" content="재고와 배송 걱정 없는 해산물 장류 위탁판매, 오제이씨푸드. 인천 서해구 가좌동 수산물 위탁판매 파트너로 간장게장, 양념게장, 새우장, 연어장, 가리비 부추무침, 꼬막장 6종 당일 발송을 지원합니다." />
+  <title>오제이씨푸드 | 산지 경매 직송 · B2B 해산물 장류 위탁 제조 본사</title>
+  <meta name="description" content="새벽 경매장 원물부터 고객 문 앞 직배송까지, 오제이씨푸드. 중간 유통 마진 0%, 상세페이지·GIF 무료 지원부터 맞춤 라벨링(OEM/PB)까지 원스톱 B2B 위탁판매 본사입니다." />
   <meta name="keywords" content="오제이씨푸드, OJSEAFOOD, 수산물 위탁판매, 해산물 장류 위탁판매, B2B 수산물 도매, 간장게장 위탁, 양념게장 위탁, 새우장 위탁, 연어장 위탁, 꼬막장 위탁, 인천 가좌동 수산물" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://내사이트.vercel.app/" />
-
-  <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpg" />
   <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpg" />
 
-  <!-- Open Graph (카카오톡 / SNS 공유용) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="오제이씨푸드" />
-  <meta property="og:title" content="오제이씨푸드 | 재고와 배송 걱정 없는 해산물 장류 위탁판매" />
-  <meta property="og:description" content="사입 부담 없이 주문이 들어오면 바로 연결되는 간편한 위탁판매. 간장게장, 양념게장, 새우장, 연어장, 가리비 부추무침, 꼬막장 6종 라인업을 한 번에 제안합니다." />
-  <meta property="og:url" content="https://내사이트.vercel.app/" />
-  <meta property="og:image" content="https://내사이트.vercel.app/image/1.jpg" />
+  <meta property="og:title" content="오제이씨푸드 | 새벽 경매장 원물부터 고객 문 앞 직배송까지" />
+  <meta property="og:description" content="중간 유통 마진 0%. 상세페이지·GIF 무료 지원부터 맞춤 라벨링까지 원스톱으로 함께하는 B2B 해산물 장류 제조 본사." />
+  <meta property="og:image" content="image/susan/soycrab.jpg" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="오제이씨푸드 | 재고와 배송 걱정 없는 해산물 장류 위탁판매" />
-  <meta name="twitter:description" content="게장부터 새우장, 연어장, 꼬막장까지 검증된 6종 해산물 장류 B2B 위탁판매 파트너, 오제이씨푸드." />
-  <meta name="twitter:image" content="https://내사이트.vercel.app/image/1.jpg" />
-
-  <!-- Pretendard Font -->
+  <!-- Pretendard Font & Shared Stylesheet -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "오제이씨푸드",
-    "description": "재고와 배송 걱정 없는 해산물 장류 위탁판매 B2B 전문 파트너",
-    "url": "https://내사이트.vercel.app/",
-    "telephone": "+82-10-2402-4950",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "가좌동 178-228",
-      "addressLocality": "서해구",
-      "addressRegion": "인천",
-      "addressCountry": "KR"
-    },
-    "openingHours": "Mo-Su 00:00-24:00"
-  }
-  </script>
+  <link rel="stylesheet" href="assets/site.css" />
 
   <style>
-    :root {
-      --bg-white: #FFFFFF;
-      --bg-gray: #F3F6FB;
-      --navy: #394D94;
-      --brand-indigo: #485DAB;
-      --brand-sky: #01ABE8;
-      --brand-cyan: #00BCE8;
-      --navy-deep: #1E2B5C;
-      --navy-footer: #121B3D;
-      --accent: #0198D8;
-      --accent-hover: #007DB8;
-      --text-main: #1A1F33;
-      --text-sub: #5A647B;
-      --line-light: #DCE3F2;
-      --line-dark: rgba(255, 255, 255, 0.16);
-      --radius: 8px;
-      --container: 1200px;
-      --header-h: 72px;
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: var(--header-h);
-      overflow-x: clip;
-    }
-
-    body {
-      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-white);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      word-break: keep-all;
-      overflow-x: clip;
-    }
-
+    /* =========================================
+       0. Midnight Ocean OJSEAFOOD Intro Preloader
+    ========================================= */
     body.is-intro-active {
       overflow: hidden;
     }
 
-    /* =========================================
-       0. Midnight Ocean Intro Preloader
-    ========================================= */
     .ocean-intro {
       position: fixed;
       inset: 0;
       z-index: 2000;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(72, 93, 171, 0.34) 0%, rgba(16, 25, 58, 0.56) 44%, rgba(7, 12, 31, 0.99) 76%),
+        linear-gradient(180deg, #070C1F 0%, #0D1636 52%, #091029 100%);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(72, 93, 171, 0.34) 0%, rgba(18, 27, 61, 0.88) 48%, #070C1F 100%),
-        #070C1F;
-      color: #FFFFFF;
-      cursor: pointer;
-      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+      color: #E8F2FF;
+      overflow: visible;
+      transform: translate3d(0, 0, 0);
+      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
       will-change: transform;
-    }
-
-    .ocean-intro::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(1.5px 1.5px at 14% 18%, rgba(210, 236, 255, 0.55) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 28% 28%, rgba(180, 222, 250, 0.42) 50%, transparent 100%),
-        radial-gradient(1.6px 1.6px at 74% 16%, rgba(220, 240, 255, 0.52) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 86% 32%, rgba(170, 214, 244, 0.38) 50%, transparent 100%),
-        radial-gradient(1.4px 1.4px at 42% 12%, rgba(200, 230, 252, 0.44) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 62% 24%, rgba(190, 226, 250, 0.4) 50%, transparent 100%);
-      animation: introStarsTwinkle 4.5s ease-in-out infinite;
-    }
-
-    @keyframes introStarsTwinkle {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 1; }
+      cursor: pointer;
     }
 
     .ocean-intro.is-leaving {
@@ -159,7 +70,7 @@
       position: absolute;
       bottom: -16px;
       border-radius: 50%;
-      background: rgba(110, 184, 224, 0.16);
+      background: rgba(1, 171, 232, 0.18);
       animation: introBubbleRise 5.4s ease-in infinite;
     }
 
@@ -209,38 +120,19 @@
       overflow: visible;
     }
 
-    .intro-oj-wave-back {
-      animation: introOjWaveFlow 3.2s linear infinite;
-    }
-
-    .intro-oj-wave-front {
-      animation: introOjWaveFlowReverse 2.5s linear infinite;
-    }
+    .intro-oj-wave-back { animation: introOjWaveFlow 3.2s linear infinite; }
+    .intro-oj-wave-front { animation: introOjWaveFlowReverse 2.5s linear infinite; }
 
     @keyframes introOjWaveFlow {
       0% { transform: translateX(0); }
       100% { transform: translateX(-240px); }
     }
-
     @keyframes introOjWaveFlowReverse {
       0% { transform: translateX(-240px); }
       100% { transform: translateX(0); }
     }
 
-    @keyframes introWaveFlow {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-80px); }
-    }
-
-    @keyframes introWaveFlowReverse {
-      0% { transform: translateX(-80px); }
-      100% { transform: translateX(0); }
-    }
-
-    .intro-spark {
-      animation: introSparkPulse 2.4s ease-in-out infinite;
-    }
-
+    .intro-spark { animation: introSparkPulse 2.4s ease-in-out infinite; }
     .intro-spark:nth-of-type(2) { animation-delay: 0.7s; }
     .intro-spark:nth-of-type(3) { animation-delay: 1.4s; }
 
@@ -253,44 +145,49 @@
       font-size: clamp(1rem, 1.8vw, 1.16rem);
       font-weight: 500;
       letter-spacing: 0.12em;
-      color: rgba(220, 236, 248, 0.92);
+      color: rgba(235, 244, 255, 0.9);
       margin-bottom: 24px;
     }
 
     .intro-horizon-wrap {
-      width: min(260px, 74vw);
-      position: relative;
-      padding-top: 34px;
+      width: 244px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
     .intro-horizon-track {
       position: relative;
       width: 100%;
-      height: 3px;
+      height: 2px;
+      background: rgba(140, 178, 232, 0.22);
       border-radius: 999px;
-      background: rgba(160, 204, 234, 0.16);
     }
 
     .intro-horizon-fill {
       position: absolute;
       left: 0;
       top: 0;
-      height: 100%;
+      bottom: 0;
       width: 0%;
+      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 52%, #00BCE8 100%);
       border-radius: 999px;
-      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 58%, #00BCE8 100%);
-      box-shadow: 0 0 14px rgba(0, 188, 232, 0.58);
+      box-shadow: 0 0 12px rgba(0, 188, 232, 0.75);
     }
 
     .intro-sail-crab {
       position: absolute;
-      top: -33px;
+      top: -31px;
       left: 0%;
-      transform: translateX(-50%);
       width: 34px;
       height: 34px;
+      transform: translateX(-50%);
       filter: drop-shadow(0 3px 10px rgba(0, 188, 232, 0.42));
-      will-change: left;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
 
     .intro-sail-crab img {
@@ -298,38 +195,34 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      animation: introCrabScuttle 0.34s ease-in-out infinite alternate;
+      animation: crabScuttle 0.42s ease-in-out infinite;
+      transform-origin: center bottom;
     }
 
-    @keyframes introCrabScuttle {
-      0% { transform: translateY(0) rotate(-7deg); }
-      100% { transform: translateY(-2.5px) rotate(7deg); }
+    @keyframes crabScuttle {
+      0%, 100% { transform: translateY(0) rotate(-7deg); }
+      50% { transform: translateY(-3.5px) rotate(7deg); }
     }
 
     .intro-meta-row {
-      margin-top: 12px;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      color: rgba(146, 186, 214, 0.68);
+      letter-spacing: 0.14em;
+      color: rgba(210, 228, 252, 0.76);
       font-variant-numeric: tabular-nums;
-    }
-
-    .intro-percent {
-      font-weight: 700;
-      color: rgba(206, 230, 246, 0.86);
     }
 
     .intro-bottom-wave {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -58px;
-      height: 60px;
-      width: 100%;
+      bottom: -86px;
+      height: 88px;
       pointer-events: none;
+      line-height: 0;
     }
 
     .intro-bottom-wave svg {
@@ -338,316 +231,17 @@
       display: block;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .ocean-intro {
-        display: none;
-      }
-      body.is-intro-active {
-        overflow: visible;
-      }
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
-
     /* =========================================
-       Header (Fixed)
-    ========================================= */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--header-h);
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(72, 93, 171, 0.12);
-      transition: box-shadow var(--transition);
-    }
-
-    .site-header.is-scrolled {
-      box-shadow: 0 6px 24px rgba(30, 43, 92, 0.1);
-    }
-
-    .header-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-      flex-shrink: 0;
-    }
-
-    .brand-logo-svg {
-      height: 54px;
-      width: auto;
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .brand-logo-svg {
-        height: 46px;
-      }
-    }
-
-    .nav-desktop {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-main);
-      position: relative;
-      padding: 6px 0;
-      transition: color var(--transition);
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background-color: var(--navy);
-      transition: width var(--transition);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.is-active {
-      color: var(--navy);
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.is-active::after {
-      width: 100%;
-    }
-
-    .header-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: background-color var(--transition), transform var(--transition);
-      white-space: nowrap;
-    }
-
-    .header-cta:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .hamburger-btn {
-      display: none;
-      width: 44px;
-      height: 44px;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius);
-      color: var(--navy);
-    }
-
-    .hamburger-btn:hover {
-      background: var(--bg-gray);
-    }
-
-    .hamburger-lines {
-      width: 22px;
-      height: 16px;
-      position: relative;
-      display: block;
-    }
-
-    .hamburger-lines span {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 2.2px;
-      background-color: var(--navy);
-      border-radius: 2px;
-      transition: transform var(--transition), opacity var(--transition), top var(--transition);
-    }
-
-    .hamburger-lines span:nth-child(1) { top: 0; }
-    .hamburger-lines span:nth-child(2) { top: 7px; }
-    .hamburger-lines span:nth-child(3) { top: 14px; }
-
-    .hamburger-btn[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
-      top: 7px;
-      transform: rotate(45deg);
-    }
-    .hamburger-btn[aria-expanded="true"] .hamburger-lines span:nth-child(2) {
-      opacity: 0;
-    }
-    .hamburger-btn[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
-      top: 7px;
-      transform: rotate(-45deg);
-    }
-
-    /* Mobile Drawer */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: var(--header-h);
-      left: 0;
-      width: 100%;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--line-light);
-      box-shadow: 0 16px 32px rgba(30, 43, 92, 0.14);
-      z-index: 999;
-      padding: 16px 24px 28px;
-    }
-
-    .mobile-menu.is-open {
-      display: block;
-    }
-
-    .mobile-menu ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 18px;
-    }
-
-    .mobile-menu li a {
-      display: block;
-      padding: 14px 4px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .mobile-menu .mobile-tel {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: var(--radius);
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    /* =========================================
-       Shared Section Styles
-    ========================================= */
-    .section {
-      padding: 96px 0;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.28;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-    }
-
-    .section-desc {
-      margin-top: 16px;
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--text-sub);
-    }
-
-    /* =========================================
-       1. Hero Section (Full-Bleed Susan Photo Carousel)
+       1. Fullscreen Hero Carousel
     ========================================= */
     .hero {
-      padding-top: calc(var(--header-h) + 64px);
-      padding-bottom: 112px;
+      position: relative;
+      padding-top: calc(var(--header-h) + 84px);
+      padding-bottom: 120px;
       min-height: 100vh;
-      min-height: 100svh;
       display: flex;
       align-items: center;
-      background-color: #1A1410;
-      color: #FFFFFF;
-      position: relative;
+      background-color: #0E162B;
       overflow: hidden;
       outline: none;
     }
@@ -657,27 +251,44 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
+      background-color: #0E162B;
+    }
+
+    .hero-carousel-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        102deg,
+        rgba(10, 16, 32, 0.8) 0%,
+        rgba(10, 16, 32, 0.56) 44%,
+        rgba(10, 16, 32, 0.24) 76%,
+        rgba(10, 16, 32, 0.36) 100%
+      );
+      pointer-events: none;
     }
 
     .hero-carousel-track {
-      display: flex;
+      position: relative;
       width: 100%;
       height: 100%;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
     }
 
     .hero-carousel-slide {
-      flex: 0 0 100%;
-      min-width: 100%;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
       overflow: hidden;
-      position: relative;
-      backface-visibility: hidden;
     }
 
-    /* Centered-left framing fills fullscreen cleanly while hiding bottom-right AI sparkle */
+    .hero-carousel-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+    }
+
     .hero-carousel-slide img,
     .hero-carousel-slide video {
       width: 100%;
@@ -686,49 +297,19 @@
       object-position: 36% 56%;
       transform: scale(1.12);
       transform-origin: 20% 42%;
-      display: block;
-    }
-
-    /* Light cinematic scrim for crisp white copy without hiding the food photography */
-    .hero-carousel-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          95deg,
-          rgba(10, 14, 20, 0.72) 0%,
-          rgba(10, 14, 20, 0.48) 38%,
-          rgba(10, 14, 20, 0.16) 68%,
-          rgba(10, 14, 20, 0.10) 100%
-        ),
-        linear-gradient(
-          180deg,
-          rgba(10, 14, 20, 0.18) 0%,
-          rgba(10, 14, 20, 0) 35%,
-          rgba(10, 14, 20, 0.45) 100%
-        );
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 2;
-      max-width: 640px;
     }
 
     .hero-arrow {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 3;
-      width: 48px;
-      height: 48px;
+      z-index: 4;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: rgba(10, 14, 20, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(10, 16, 32, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
@@ -737,24 +318,91 @@
     }
 
     .hero-arrow:hover {
-      background: rgba(57, 77, 148, 0.88);
-      border-color: #00BCE8;
+      background: rgba(2, 132, 199, 0.88);
+      border-color: #FFFFFF;
       transform: translateY(-50%) scale(1.06);
     }
 
-    .hero-arrow-prev {
-      left: 20px;
+    .hero-arrow-prev { left: 22px; }
+    .hero-arrow-next { right: 22px; }
+
+    .hero > .container {
+      position: relative;
+      z-index: 3;
     }
 
-    .hero-arrow-next {
-      right: 20px;
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #E0F5FF;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 188, 232, 0.45);
+      background: rgba(14, 26, 62, 0.56);
+      backdrop-filter: blur(8px);
+      margin-bottom: 22px;
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00BCE8;
+      box-shadow: 0 0 8px #00BCE8;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(0, 16, 36, 0.5);
+    }
+
+    .hero-title .brand-highlight {
+      color: #FFFFFF;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: var(--brand-cyan);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 8px;
+    }
+
+    .hero-desc {
+      margin-top: 20px;
+      font-size: clamp(1rem, 1.3vw, 1.14rem);
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 560px;
+      text-shadow: 0 2px 12px rgba(0, 16, 36, 0.4);
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-cta-primary {
+      padding: 17px 30px;
+      font-size: 1.04rem;
     }
 
     .hero-carousel-bar {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 26px;
+      bottom: 28px;
       z-index: 3;
     }
 
@@ -762,7 +410,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
       padding-right: 290px;
     }
@@ -777,1868 +424,411 @@
     .hero-dot-btn {
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(10, 14, 20, 0.46);
+      background: rgba(10, 16, 32, 0.48);
       border: 1px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.82rem;
       font-weight: 700;
-      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+      transition: all var(--transition);
     }
 
     .hero-dot-btn:hover {
-      background: rgba(10, 14, 20, 0.72);
+      background: rgba(255, 255, 255, 0.2);
       color: #FFFFFF;
     }
 
     .hero-dot-btn.is-active {
-      background: linear-gradient(135deg, #01ABE8 0%, #00BCE8 100%);
+      background: linear-gradient(135deg, #0284C7 0%, #00BCE8 100%);
       border-color: #00BCE8;
       color: #FFFFFF;
     }
 
     .hero-slide-counter {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: #FFFFFF;
-      background: rgba(10, 14, 20, 0.46);
+      background: rgba(10, 16, 32, 0.48);
       border: 1px solid rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(8px);
       padding: 6px 14px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .hero-slide-counter span {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.62);
       font-weight: 600;
     }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.92);
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(0, 32, 64, 0.45);
-      backdrop-filter: blur(6px);
-      margin-bottom: 26px;
-    }
-
-    .hero-title {
-      font-size: clamp(2rem, 3.8vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      text-shadow: 0 4px 24px rgba(0, 18, 38, 0.45);
-    }
-
-    .hero-title .brand-highlight {
-      color: #FFFFFF;
-      white-space: nowrap;
-      text-decoration: underline;
-      text-decoration-color: var(--brand-cyan);
-      text-decoration-thickness: 4px;
-      text-underline-offset: 8px;
-    }
-
-    .hero-desc {
-      margin-top: 24px;
-      font-size: clamp(1rem, 1.3vw, 1.15rem);
-      line-height: 1.75;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 540px;
-      text-shadow: 0 2px 12px rgba(0, 18, 38, 0.35);
-    }
-
-    .hero-actions {
-      margin-top: 38px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 17px 26px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #485DAB 0%, #0198D8 100%);
-      color: #FFFFFF;
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      transition: background var(--transition), transform var(--transition), box-shadow var(--transition), filter var(--transition);
-      box-shadow: 0 10px 24px rgba(1, 152, 216, 0.32);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.07);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(0, 188, 232, 0.4);
-    }
-
-    .btn-outline-hero {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 16px 22px;
-      border-radius: var(--radius);
-      background-color: rgba(0, 32, 64, 0.38);
-      backdrop-filter: blur(6px);
-      border: 2px solid rgba(255, 255, 255, 0.78);
-      color: #FFFFFF;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
-    }
-
-    .btn-outline-hero:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-      border-color: #FFFFFF;
-      transform: translateY(-2px);
-    }
-
     /* =========================================
-       1.5. Ocean Wave-Parting Scroll Reveal ("바다")
+       2. Metrics Section (Count-Up Numbers)
     ========================================= */
-    .ocean-story {
-      position: relative;
-      height: 240vh;
-      background-color: var(--navy-deep);
+    .metrics-section {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--line-light);
     }
 
-    .ocean-stage {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      width: 100%;
-      overflow: hidden;
-      background-color: #F3F6FB;
-    }
-
-    .ocean-photo-wrap {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .ocean-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      transform: scale(1.16);
-      will-change: transform;
-    }
-
-    .ocean-photo-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(
-        180deg,
-        rgba(1, 30, 48, 0.14) 0%,
-        rgba(1, 30, 48, 0.04) 45%,
-        rgba(1, 25, 42, 0.72) 100%
-      );
-      opacity: 0;
-      pointer-events: none;
-      will-change: opacity;
-    }
-
-    /* Sculpted Wave Curtains that part left & right on scroll */
-    .ocean-waves {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .ocean-wave-panel {
-      position: absolute;
-      top: -4%;
-      height: 108%;
-      width: 68%;
-      will-change: transform, opacity;
-    }
-
-    .ocean-wave-left {
-      left: -8%;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .ocean-wave-right {
-      right: -8%;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .ocean-wave-panel svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Giant Masked Typography ("바다") */
-    .ocean-word-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      pointer-events: none;
+    .metrics-header {
       text-align: center;
+      max-width: 960px;
+      margin: 0 auto 54px;
     }
 
-    .ocean-word {
-      font-size: clamp(6.2rem, 19vw, 15.5rem);
+    .metrics-header .section-title {
+      white-space: nowrap;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .metric-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFE 100%);
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: 38px 28px;
+      text-align: center;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #485DAB 0%, #0284C7 55%, #00BCE8 100%);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(2, 132, 199, 0.42);
+      box-shadow: 0 18px 36px rgba(2, 132, 199, 0.12);
+    }
+
+    .metric-value {
+      font-size: clamp(2.6rem, 4.4vw, 3.6rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
-      background-image: url('image/main_scroll.jpg');
-      background-size: cover;
-      background-position: center 45%;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #1E2B5C 0%, #0284C7 62%, #00BCE8 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(57, 77, 148, 0.2));
-      will-change: transform, opacity;
-      user-select: none;
-    }
-
-    .ocean-scroll-cue {
-      margin-top: 28px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: rgba(57, 77, 148, 0.84);
-      letter-spacing: -0.01em;
-      will-change: opacity, transform;
-    }
-
-    .ocean-scroll-arrow {
-      width: 24px;
-      height: 24px;
-      color: var(--navy);
-      animation: oceanCueBounce 1.8s ease-in-out infinite;
-    }
-
-    @keyframes oceanCueBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
-    }
-
-    /* Revealed Scene Caption */
-    .ocean-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 56px;
-      z-index: 5;
-      color: #FFFFFF;
-      opacity: 0;
-      transform: translateY(24px);
-      will-change: opacity, transform;
-      pointer-events: none;
-    }
-
-    .ocean-caption-eyebrow {
-      display: inline-block;
-      font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: rgba(255, 255, 255, 0.85);
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(30, 43, 92, 0.62);
-      border: 1px solid rgba(0, 188, 232, 0.4);
-      backdrop-filter: blur(6px);
+      font-variant-numeric: tabular-nums;
       margin-bottom: 14px;
     }
 
-    .ocean-caption-title {
-      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: -0.03em;
-      text-shadow: 0 4px 20px rgba(0, 18, 34, 0.55);
-    }
-
-    .ocean-caption-sub {
-      margin-top: 10px;
-      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 2px 12px rgba(0, 18, 34, 0.45);
-    }
-
-    @media (max-width: 768px) {
-      .ocean-story {
-        height: 200vh;
-      }
-
-      .ocean-wave-panel {
-        width: 72%;
-      }
-
-      .ocean-wave-left {
-        left: -10%;
-      }
-
-      .ocean-wave-right {
-        right: -10%;
-      }
-
-      .ocean-caption {
-        bottom: 36px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ocean-story {
-        height: 76vh;
-      }
-
-      .ocean-stage {
-        position: relative;
-        height: 76vh;
-      }
-
-      .ocean-waves,
-      .ocean-word-layer {
-        display: none;
-      }
-
-      .ocean-photo {
-        transform: scale(1.06);
-      }
-
-      .ocean-photo-vignette,
-      .ocean-caption {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* =========================================
-       2. Process Section (Pure White #FFFFFF)
-       Open 3-column flow without boxed cards
-    ========================================= */
-    .process-section {
-      background-color: var(--bg-white);
-    }
-
-    .process-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      align-items: end;
-      gap: 32px;
-      padding-bottom: 52px;
-      border-bottom: 2px solid var(--navy);
-    }
-
-    .process-header .section-desc {
-      margin-top: 0;
-    }
-
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      margin-top: 0;
-    }
-
-    .step-item {
-      padding: 44px 36px 24px;
-      position: relative;
-      border-right: 1px solid var(--line-light);
-    }
-
-    .step-item:first-child {
-      padding-left: 0;
-    }
-
-    .step-item:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 28px;
-    }
-
-    .step-badge {
-      font-size: 0.88rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .step-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background-color: rgba(72, 93, 171, 0.1);
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .step-title {
-      font-size: 1.4rem;
+    .metric-label {
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text-main);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
-    .step-desc {
-      font-size: 1rem;
-      line-height: 1.72;
+    .metric-sub {
+      font-size: 0.92rem;
       color: var(--text-sub);
+      line-height: 1.6;
     }
 
     /* =========================================
-       3. Lineup 6 Products (Light Gray #F8F9FA)
-       Photo-forward editorial 3x2 grid
+       3. 3-Column Page Shortcut Cards
     ========================================= */
-    .lineup-section {
-      background-color: var(--bg-gray);
+    .shortcuts-section {
+      background: var(--bg-gray);
     }
 
-    .lineup-header {
-      max-width: 720px;
-      margin-bottom: 56px;
+    .shortcuts-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 44px;
     }
 
-    .lineup-note {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .product-grid {
+    .shortcuts-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 44px 28px;
+      gap: 26px;
     }
 
-    .product-item {
+    .shortcut-card {
       display: flex;
       flex-direction: column;
-    }
-
-    .product-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: var(--radius);
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background-color: #E9ECEF;
-      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(30, 43, 92, 0.05);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
-    .product-thumb img {
+    .shortcut-card:hover {
+      transform: translateY(-9px);
+      border-color: var(--brand-blue);
+      box-shadow: 0 22px 42px rgba(2, 132, 199, 0.18);
+    }
+
+    .shortcut-visual {
+      position: relative;
+      height: 196px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #16204A 0%, #0369A1 100%);
+    }
+
+    .shortcut-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      transform: scale(1.04);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      object-position: 36% 52%;
+      transform: scale(1.08);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .product-item:hover .product-thumb img {
-      transform: scale(1.1);
+    .shortcut-card:hover .shortcut-visual img {
+      transform: scale(1.16);
     }
 
-    .product-heading {
+    .shortcut-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 26, 62, 0.14) 0%, rgba(16, 26, 62, 0.58) 100%);
+    }
+
+    .shortcut-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--brand-blue-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .shortcut-body {
+      padding: 26px 24px 28px;
       display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
+      flex-direction: column;
+      flex: 1;
     }
 
-    .product-name {
+    .shortcut-title {
       font-size: 1.32rem;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.02em;
-    }
-
-    .product-en {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      letter-spacing: 0.01em;
-    }
-
-    .product-desc {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-      flex-grow: 1;
-    }
-
-    .product-price-hint {
-      padding-top: 12px;
-      border-top: 1px solid var(--line-light);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: color var(--transition);
-    }
-
-    .product-price-hint:hover {
-      color: var(--accent);
-    }
-
-    /* =========================================
-       4. Features 3 Points (Deep Sea Navy Motif)
-    ========================================= */
-    .features-section {
-      background:
-        radial-gradient(circle at 86% 18%, rgba(0, 188, 232, 0.24) 0%, rgba(30, 43, 92, 0) 46%),
-        radial-gradient(circle at 12% 88%, rgba(72, 93, 171, 0.32) 0%, rgba(30, 43, 92, 0) 44%),
-        linear-gradient(155deg, #16204A 0%, #263670 55%, #374B92 100%);
-      color: #FFFFFF;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .features-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
-      background-size: 38px 38px;
-      opacity: 0.16;
-      pointer-events: none;
-    }
-
-    .features-section .container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .features-section .section-eyebrow {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .features-section .section-title {
-      color: #FFFFFF;
-      max-width: 680px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px;
-      margin-top: 56px;
-    }
-
-    .feature-col {
-      padding-top: 28px;
-      border-top: 2px solid var(--line-dark);
-      position: relative;
-    }
-
-    .feature-col::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 0;
-      width: 48px;
-      height: 3px;
-      background-color: var(--brand-cyan);
-    }
-
-    .feature-num {
-      font-size: 2.4rem;
-      font-weight: 800;
-      line-height: 1;
-      color: rgba(255, 255, 255, 0.28);
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-
-    .feature-title {
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-
-    .feature-desc {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* =========================================
-       5. FAQ Section (Pure White #FFFFFF)
-       2-column split with clean accordion
-    ========================================= */
-    .faq-section {
-      background-color: var(--bg-white);
-    }
-
-    .faq-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-      gap: 56px;
-      align-items: start;
-    }
-
-    .faq-list {
-      border-top: 2px solid var(--navy);
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .faq-question {
-      width: 100%;
-      padding: 26px 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      text-align: left;
-      color: var(--text-main);
-      font-size: 1.14rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      transition: color var(--transition);
-    }
-
-    .faq-question:hover {
-      color: var(--navy);
-    }
-
-    .faq-q-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-    }
-
-    .faq-q-label {
-      font-weight: 800;
-      color: var(--navy);
-      flex-shrink: 0;
-    }
-
-    .faq-toggle {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-    }
-
-    .faq-toggle::before,
-    .faq-toggle::after {
-      content: '';
-      position: absolute;
-      background-color: currentColor;
-      border-radius: 2px;
-      transition: transform var(--transition), opacity var(--transition);
-    }
-
-    .faq-toggle::before {
-      width: 16px;
-      height: 2px;
-    }
-
-    .faq-toggle::after {
-      width: 2px;
-      height: 16px;
-    }
-
-    .faq-item.is-open .faq-toggle::after {
-      transform: rotate(90deg);
-      opacity: 0;
-    }
-
-    .faq-answer-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .faq-item.is-open .faq-answer-wrap {
-      grid-template-rows: 1fr;
-    }
-
-    .faq-answer-inner {
-      overflow: hidden;
-    }
-
-    .faq-answer {
-      padding: 0 4px 26px 34px;
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--text-sub);
-    }
-
-    /* =========================================
-       6. Contact & Location (Light Gray #F8F9FA)
-       Structured table + Naver Map Visual Panel
-    ========================================= */
-    .contact-section {
-      background-color: var(--bg-gray);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 56px;
-      align-items: stretch;
-    }
-
-    .contact-info-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 36px;
-      margin-bottom: 36px;
-      border-top: 2px solid var(--navy);
-    }
-
-    .info-table th,
-    .info-table td {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line-light);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .info-table th {
-      width: 112px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--navy);
-      padding-right: 16px;
-      white-space: nowrap;
-    }
-
-    .info-table td {
-      font-size: 1.02rem;
-      color: var(--text-main);
-      line-height: 1.65;
-    }
-
-    .info-phone-link {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      transition: color var(--transition);
-    }
-
-    .info-phone-link:hover {
-      color: var(--accent);
-    }
-
-    .info-sub {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.92rem;
-      color: var(--text-sub);
-    }
-
-    .info-map-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: var(--text-main);
-      border-bottom: 1px solid var(--navy);
-      padding-bottom: 2px;
-      transition: color var(--transition), border-color var(--transition);
-    }
-
-    .info-map-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .contact-cta-btn {
-      width: 100%;
-      padding: 20px 28px;
-      font-size: 1.125rem;
-    }
-
-    /* Location / Map Card */
-    .map-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-radius: 12px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(0, 188, 232, 0.28) 0%, rgba(30, 43, 92, 0) 52%),
-        linear-gradient(155deg, #1A2552 0%, #374B92 100%);
-      color: #FFFFFF;
-      position: relative;
-      min-height: 380px;
-      padding: 36px;
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-
-    .map-panel:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 44px rgba(30, 43, 92, 0.24);
-    }
-
-    .map-grid-bg {
-      position: absolute;
-      inset: 0;
-      opacity: 0.16;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.5) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
-      background-size: 36px 36px;
-      pointer-events: none;
-    }
-
-    .map-roads-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .map-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .map-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .map-center {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin: 32px 0;
-    }
-
-    .map-pin-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #01ABE8 0%, #00BCE8 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 14px rgba(0, 188, 232, 0.22), 0 12px 24px rgba(0, 0, 0, 0.28);
-      margin-bottom: 20px;
-    }
-
-    .map-place-name {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .map-address-text {
-      font-size: 1.05rem;
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .map-bottom {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .map-open-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background-color: #FFFFFF;
-      color: var(--navy);
-      font-size: 0.9rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* =========================================
-       7. Footer (Dark Navy #001B36)
-    ========================================= */
-    .site-footer {
-      background-color: var(--navy-footer);
-      color: rgba(255, 255, 255, 0.72);
-      padding: 40px 0;
-      font-size: 0.9rem;
-      line-height: 1.8;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-    }
-
-    .footer-brand {
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .footer-sep {
-      color: rgba(255, 255, 255, 0.28);
-    }
-
-    .footer-meta a:hover {
-      color: #FFFFFF;
-      text-decoration: underline;
-    }
-
-    .footer-copy {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.48);
-      letter-spacing: 0.02em;
-    }
-
-    /* =========================================
-       Dual Floating B2B Seller CTA Dock
-    ========================================= */
-    .floating-cta-dock {
-      position: fixed;
-      right: 28px;
-      bottom: 28px;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.is-intro-active .floating-cta-dock {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(16px);
-    }
-
-    /* (1) Top Auxiliary Button: KakaoTalk Quick Inquiry */
-    .floating-kakao-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .floating-kakao-tooltip {
-      position: absolute;
-      right: calc(100% + 12px);
-      top: 50%;
-      transform: translateY(-50%) translateX(8px);
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: #1E2B5C;
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(18, 27, 61, 0.26);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
-    }
-
-    .floating-kakao-tooltip::after {
-      content: '';
-      position: absolute;
-      right: -5px;
-      top: 50%;
-      width: 10px;
-      height: 10px;
-      background: #1E2B5C;
-      transform: translateY(-50%) rotate(45deg);
-      border-radius: 1px;
-    }
-
-    .floating-kakao-wrap:hover .floating-kakao-tooltip,
-    .floating-kakao-wrap:focus-within .floating-kakao-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    .floating-kakao-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #FEE500;
-      color: #3C1E1E;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 8px 20px rgba(18, 27, 61, 0.22);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
-    }
-
-    .floating-kakao-btn:hover {
-      transform: translateY(-3px) scale(1.06);
-      background: #FADA0A;
-      box-shadow: 0 12px 26px rgba(18, 27, 61, 0.3);
-    }
-
-    .floating-kakao-btn:focus-visible {
-      outline: 3px solid #0284C7;
-      outline-offset: 3px;
-    }
-
-    /* (2) Bottom Signature CTA: Net Illustration + Benefit Bubble + Main Pill */
-    .floating-seller-cta {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .floating-net-stage {
-      position: relative;
-      display: inline-flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      margin-right: 16px;
-      margin-bottom: -14px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .floating-benefit-bubble {
-      position: absolute;
-      right: calc(100% + 4px);
-      bottom: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: #1E2B5C;
-      border: 1.5px solid rgba(2, 132, 199, 0.28);
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .floating-benefit-bubble::after {
-      content: '';
-      position: absolute;
-      right: -5px;
-      top: 50%;
-      width: 9px;
-      height: 9px;
-      background: #FFFFFF;
-      border-top: 1.5px solid rgba(2, 132, 199, 0.28);
-      border-right: 1.5px solid rgba(2, 132, 199, 0.28);
-      transform: translateY(-50%) rotate(45deg);
-    }
-
-    .floating-benefit-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #0284C7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
-      flex-shrink: 0;
-    }
-
-    .floating-benefit-bubble strong {
-      color: #0284C7;
-      font-weight: 900;
-    }
-
-    .floating-net-img {
-      width: 82px;
-      height: auto;
-      display: block;
-      transform-origin: 50% 0%;
-      filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.92)) drop-shadow(0 10px 18px rgba(2, 132, 199, 0.26));
-      animation: float 2.2s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0) rotate(-1.2deg);
-      }
-      50% {
-        transform: translateY(-7px) rotate(1.4deg);
-      }
-    }
-
-    .floating-main-btn {
-      position: relative;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      padding: 12px 18px 12px 13px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.36);
-      color: #FFFFFF;
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.35);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, background 0.26s ease;
-    }
-
-    .floating-seller-cta:hover .floating-main-btn {
-      transform: translateY(-4px);
-      background: linear-gradient(135deg, #0396DF 0%, #0284C7 100%);
-      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.48);
-    }
-
-    .floating-seller-cta:hover .floating-benefit-bubble {
-      transform: translateY(-3px);
-    }
-
-    .floating-main-btn:focus-visible {
-      outline: 3px solid #FFFFFF;
-      outline-offset: 4px;
-    }
-
-    .floating-main-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .floating-main-copy {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .floating-main-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .floating-main-sub {
-      margin-top: 2px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .floating-main-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 2px;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      flex-shrink: 0;
-    }
-
-    .floating-seller-cta:hover .floating-main-arrow {
-      transform: translateX(4px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .floating-net-img {
-        animation: none;
-      }
-    }
-
-    /* =========================================
-       Quick Seller Onboarding Modal
-    ========================================= */
-    .seller-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1200;
-      background: rgba(12, 20, 44, 0.62);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.24s ease, visibility 0.24s ease;
-    }
-
-    .seller-modal-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .seller-modal-dialog {
-      width: 100%;
-      max-width: 470px;
-      max-height: calc(100vh - 40px);
-      overflow-y: auto;
-      background: #FFFFFF;
-      border-radius: 18px;
-      box-shadow: 0 28px 64px rgba(12, 20, 44, 0.34);
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .seller-modal-backdrop.is-open .seller-modal-dialog {
-      transform: translateY(0) scale(1);
-    }
-
-    .seller-modal-header {
-      position: relative;
-      padding: 24px 26px 22px;
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      color: #FFFFFF;
-    }
-
-    .seller-modal-header.is-kakao {
-      background: linear-gradient(135deg, #FEE500 0%, #F7D400 100%);
-      color: #3C1E1E;
-    }
-
-    .seller-modal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
       margin-bottom: 10px;
     }
 
-    .seller-modal-header.is-kakao .seller-modal-badge {
-      background: rgba(60, 30, 30, 0.12);
+    .shortcut-desc {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      line-height: 1.66;
+      margin-bottom: 22px;
+      flex: 1;
     }
 
-    .seller-modal-title {
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      padding-right: 32px;
-    }
-
-    .seller-modal-desc {
-      margin-top: 6px;
-      font-size: 0.88rem;
-      opacity: 0.9;
-      line-height: 1.5;
-    }
-
-    .seller-modal-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      color: inherit;
+    .shortcut-link {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      line-height: 1;
-      transition: background-color 0.2s ease;
-    }
-
-    .seller-modal-close:hover {
-      background: rgba(255, 255, 255, 0.32);
-    }
-
-    .seller-modal-header.is-kakao .seller-modal-close {
-      background: rgba(60, 30, 30, 0.1);
-    }
-
-    .seller-modal-body {
-      padding: 24px 26px 26px;
-    }
-
-    .modal-field + .modal-field {
-      margin-top: 16px;
-    }
-
-    .modal-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #1E2B5C;
-      margin-bottom: 7px;
-    }
-
-    .modal-req {
-      color: #0284C7;
-      margin-left: 2px;
-    }
-
-    .modal-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #DCE3F2;
-      font: inherit;
-      font-size: 0.96rem;
-      color: #1A1F33;
-      background: #FFFFFF;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .modal-input:focus {
-      outline: none;
-      border-color: #0284C7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
-    }
-
-    .modal-channel-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .modal-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1.5px solid #CBD5E8;
-      background: #F1F5FB;
-      color: #1E2B5C;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .modal-chip input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .modal-chip.is-checked {
-      background: #0284C7;
-      border-color: #0284C7;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.26);
-    }
-
-    .modal-error {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: #FFF2F2;
-      border: 1px solid #F5B5B5;
-      color: #B42323;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .modal-error.is-visible {
-      display: block;
-    }
-
-    .modal-submit-btn {
-      width: 100%;
-      margin-top: 20px;
-      padding: 15px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      color: #FFFFFF;
-      font-size: 1rem;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .modal-submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.4);
-    }
-
-    .modal-submit-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-      transform: none;
-    }
-
-    .modal-alt-link {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #E8EEF8;
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: #5A647B;
-    }
-
-    .modal-alt-link a {
-      color: #0284C7;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .modal-alt-link a:hover {
-      text-decoration: underline;
-    }
-
-    .modal-done-box {
-      text-align: center;
-      padding: 10px 4px 6px;
-    }
-
-    .modal-done-icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: rgba(2, 132, 199, 0.12);
-      color: #0284C7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-done-box h4 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #1A1F33;
-      margin-bottom: 8px;
-    }
-
-    .modal-done-box p {
-      font-size: 0.92rem;
-      color: #5A647B;
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-
-    .modal-kakao-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-kakao-btn {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .modal-kakao-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .modal-kakao-btn.is-yellow {
-      background: #FEE500;
-      color: #3C1E1E;
-      box-shadow: 0 8px 18px rgba(254, 229, 0, 0.35);
-    }
-
-    .modal-kakao-btn.is-blue {
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
-    }
-
-    .modal-kakao-btn.is-outline {
-      background: #F3F6FB;
-      color: #1E2B5C;
-      border: 1.5px solid #DCE3F2;
-    }
-
-    .is-hidden {
-      display: none !important;
-    }
-
-    /* Toast Notice */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(20px);
-      background-color: var(--navy-deep);
-      color: #FFFFFF;
-      padding: 14px 22px;
-      border-radius: 999px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-light);
+      color: var(--brand-blue);
       font-size: 0.94rem;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      z-index: 1200;
-      max-width: calc(100vw - 32px);
-      text-align: center;
+      font-weight: 800;
     }
 
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .shortcut-link span:last-child {
+      transition: transform var(--transition);
+    }
+
+    .shortcut-card:hover .shortcut-link span:last-child {
+      transform: translateX(5px);
     }
 
     /* =========================================
-       Responsive (Tablet & Mobile)
+       4. Contact & Headquarters Trust Strip
     ========================================= */
-    @media (max-width: 1024px) {
-      .hero-grid {
+    .hq-strip {
+      background: var(--bg-white);
+      padding: 72px 0;
+    }
+
+    .hq-card {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(0, 188, 232, 0.25) 0%, rgba(22, 32, 74, 0) 46%),
+        linear-gradient(135deg, #16204A 0%, #243875 56%, #0369A1 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 42px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+      box-shadow: 0 20px 44px rgba(22, 32, 74, 0.18);
+    }
+
+    .hq-info h3 {
+      font-size: clamp(1.42rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hq-info p {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.65;
+    }
+
+    .hq-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================
+       Responsive Rules (Home)
+    ========================================= */
+    @media (max-width: 960px) {
+      .metrics-grid,
+      .shortcuts-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
       }
 
-      .hero-desc {
-        max-width: 100%;
-      }
-
-      .process-header {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding-bottom: 36px;
-      }
-
-      .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px 24px;
-      }
-
-      .features-grid {
-        gap: 28px;
-      }
-
-      .faq-layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
+      .hq-card {
+        padding: 32px 24px;
       }
     }
 
     @media (max-width: 768px) {
-      :root {
-        --header-h: 64px;
-      }
-
-      .section {
-        padding: 72px 0;
-      }
-
-      .container {
-        padding: 0 20px;
-      }
-
-      .nav-desktop {
-        display: none;
-      }
-
-      .hamburger-btn {
-        display: inline-flex;
-      }
-
       .hero {
-        padding-top: calc(var(--header-h) + 48px);
-        padding-bottom: 104px;
-        min-height: 560px;
+        padding-top: calc(var(--header-h) + 34px);
+        padding-bottom: 78px;
+        min-height: 500px;
       }
 
       .hero-carousel-slide img,
       .hero-carousel-slide video {
-        object-position: 35% top;
-        transform: scale(1.15);
-        transform-origin: 25% 25%;
+        object-position: 42% 45%;
+        transform: scale(1.12);
+        transform-origin: 28% 36%;
       }
 
       .hero-carousel-bg::after {
         background: linear-gradient(
           180deg,
-          rgba(10, 14, 20, 0.72) 0%,
-          rgba(10, 14, 20, 0.46) 52%,
-          rgba(10, 14, 20, 0.74) 100%
+          rgba(10, 16, 32, 0.62) 0%,
+          rgba(10, 16, 32, 0.34) 48%,
+          rgba(10, 16, 32, 0.72) 100%
         );
       }
 
-      .hero-arrow {
-        display: none;
+      .hero-kicker {
+        font-size: 0.76rem;
+        padding: 5px 12px;
+        margin-bottom: 14px;
       }
 
-      .hero-bar-inner {
-        padding-right: 0;
+      .hero-title {
+        font-size: clamp(1.48rem, 6vw, 1.88rem);
+        line-height: 1.28;
       }
 
-      .hero-dot-btn {
-        padding: 6px 10px;
-        font-size: 0.74rem;
+      .hero-title .brand-highlight {
+        text-decoration-thickness: 3px;
+        text-underline-offset: 5px;
       }
 
+      .hero-desc {
+        margin-top: 12px;
+        font-size: 0.89rem;
+        line-height: 1.56;
+        max-width: 340px;
+      }
+
+      .hero-actions {
+        margin-top: 20px;
+      }
+
+      .hero-cta-primary {
+        padding: 13px 22px;
+        font-size: 0.92rem;
+      }
+
+      .hero-arrow,
       .hero-slide-counter {
         display: none;
       }
 
-      .hero-actions {
-        flex-direction: column;
+      .hero-carousel-bar {
+        bottom: 18px;
       }
 
-      .btn-primary,
-      .btn-outline-hero {
+      .hero-bar-inner {
+        padding-right: 0;
+        flex-wrap: nowrap;
+      }
+
+      .hero-dots {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 7px;
+        padding: 2px 0;
+      }
+
+      .hero-dots::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero-dot-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 6px 12px;
+        font-size: 0.76rem;
+      }
+
+      .metrics-header .section-title {
+        white-space: normal;
+      }
+
+      .metric-card {
+        padding: 28px 20px;
+      }
+
+      .hq-actions {
         width: 100%;
       }
 
-      .process-steps {
-        grid-template-columns: 1fr;
-      }
-
-      .step-item {
-        padding: 32px 0;
-        border-right: none;
-        border-bottom: 1px solid var(--line-light);
-      }
-
-      .step-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
-      .product-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        margin-top: 40px;
-      }
-
-      .faq-question {
-        font-size: 1.04rem;
-        padding: 22px 0;
-      }
-
-      .faq-answer {
-        padding: 0 0 22px 26px;
-        font-size: 0.96rem;
-      }
-
-      .info-table th {
-        width: 88px;
-        font-size: 0.88rem;
-      }
-
-      .info-table td {
-        font-size: 0.96rem;
-      }
-
-      .map-panel {
-        padding: 28px 22px;
-        min-height: 320px;
-      }
-
-      .map-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .footer-sep {
-        display: none;
-      }
-
-      .footer-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
-
-      .floating-cta-dock {
-        right: 14px;
-        bottom: 16px;
-        gap: 8px;
-      }
-
-      .floating-kakao-btn {
-        width: 44px;
-        height: 44px;
-      }
-
-      .floating-kakao-btn svg {
-        width: 22px;
-        height: 22px;
-      }
-
-      .floating-kakao-tooltip {
-        display: none;
-      }
-
-      .floating-net-stage {
-        margin-right: 10px;
-        margin-bottom: -11px;
-      }
-
-      .floating-net-img {
-        width: 62px;
-      }
-
-      .floating-benefit-bubble {
-        bottom: 16px;
-        padding: 4px 9px;
-        font-size: 0.68rem;
-      }
-
-      .floating-main-btn {
-        padding: 9px 13px 9px 10px;
-        gap: 8px;
-      }
-
-      .floating-main-icon {
-        width: 30px;
-        height: 30px;
-      }
-
-      .floating-main-icon svg {
-        width: 16px;
-        height: 16px;
-      }
-
-      .floating-main-title {
-        font-size: 0.82rem;
-      }
-
-      .floating-main-sub {
-        font-size: 0.66rem;
-      }
-
-      .seller-modal-header {
-        padding: 20px 20px 18px;
-      }
-
-      .seller-modal-body {
-        padding: 20px;
-      }
-
-      .modal-alt-link {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+      .hq-actions a {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body class="is-intro-active">
-  <!-- 0. Midnight Ocean Intro Preloader -->
+  <!-- 0. Midnight Ocean OJSEAFOOD Intro Preloader -->
   <div class="ocean-intro" id="oceanIntro" role="status" aria-label="바다의 신선함을 담는 중" title="클릭하면 바로 시작합니다">
     <div class="intro-ambient-bubbles" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span>
@@ -2648,36 +838,21 @@
       <div class="intro-droplet-wrap" aria-hidden="true">
         <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
           <defs>
-            <!-- 100% Pure Crisp Vector Official OJSEAFOOD Logo (1:1 proportions & exact official colors) -->
             <g id="ojVectorBrand">
-              <!-- Top 3-Piece Droplet Mark (cx=372, cy=198, r=178; exact 50.7% ratio to wordmark) -->
               <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
               <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
               <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
-
-              <!-- O (#00BCE8, exact official bold geometric ring) -->
               <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
-              <!-- J (#00BCE8, exact sweeping hook under O) -->
               <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
-
-              <!-- SEAFOOD (#485DAB, exact official bold geometric typography) -->
-              <!-- S -->
               <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
-              <!-- E -->
               <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
-              <!-- A -->
               <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
-              <!-- F -->
               <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
-              <!-- O1 -->
               <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
-              <!-- O2 -->
               <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
-              <!-- D -->
               <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
             </g>
 
-            <!-- Rising Ocean Wave Mask sweeping from bottom of OJSEAFOOD up to top of droplet -->
             <mask id="ojLogoWaveMask" maskUnits="userSpaceOnUse" x="-20" y="0" width="784" height="564">
               <rect x="-20" y="0" width="784" height="564" fill="#000000" />
               <g id="introLogoWaveLevel" transform="translate(0, 560)">
@@ -2687,13 +862,8 @@
             </mask>
           </defs>
 
-          <!-- Faint midnight-glass silhouette -->
           <use href="#ojVectorBrand" opacity="0.18" />
-
-          <!-- Full sharp vector OJSEAFOOD logo revealed by rising ocean wave -->
           <use href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
-
-          <!-- Subtle night sparkles around logo -->
           <circle class="intro-spark" cx="158" cy="96" r="4.2" fill="#00BCE8" />
           <circle class="intro-spark" cx="596" cy="244" r="3.6" fill="#D6EEFF" />
           <circle class="intro-spark" cx="578" cy="36" r="3.2" fill="#01ABE8" />
@@ -2702,7 +872,6 @@
 
       <p class="intro-text">바다의 신선함을 담는 중</p>
 
-      <!-- Ocean Horizon Crab Scuttle Progress (0 -> 100%) -->
       <div class="intro-horizon-wrap">
         <div class="intro-horizon-track">
           <div class="intro-horizon-fill" id="introHorizonFill"></div>
@@ -2711,23 +880,22 @@
           </span>
         </div>
         <div class="intro-meta-row">
-          <span class="intro-percent" id="introPercent">0%</span>
+          <span id="introPercent">0%</span>
         </div>
       </div>
     </div>
 
-    <!-- Curved Ocean Wave Bottom Hem for Curtain Lift -->
     <div class="intro-bottom-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 0 H1440 V18 C1220 62, 980 2, 720 30 C460 58, 220 6, 0 26 Z" fill="#070C1F" />
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1440,0 L1440,56 C1220,126 1020,14 720,76 C420,136 220,18 0,68 Z" fill="#070C1F" />
       </svg>
     </div>
   </div>
 
-  <!-- Fixed Header -->
+  <!-- Common Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#hero" class="brand" aria-label="오제이씨푸드 홈으로 이동">
+      <a href="index.html" class="brand" aria-label="오제이씨푸드 홈으로 이동">
         <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
           <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
           <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
@@ -2744,59 +912,49 @@
         </svg>
       </a>
 
-      <nav class="nav-desktop" aria-label="주요 메뉴">
+      <nav class="nav-desktop" aria-label="주 메뉴">
         <ul class="nav-links">
-          <li><a href="#process">위탁 프로세스</a></li>
-          <li><a href="#lineup">인기 장류 6종</a></li>
-          <li><a href="#features">안심 포인트</a></li>
-          <li><a href="#faq">자주 묻는 질문</a></li>
-          <li><a href="#contact">문의·오시는 길</a></li>
+          <li><a href="index.html" class="is-active" aria-current="page">홈</a></li>
+          <li><a href="about.html">원스톱 공정</a></li>
+          <li><a href="products.html">시그니처 6종</a></li>
+          <li><a href="partners.html">셀러 입점 안내</a></li>
         </ul>
-        <a href="tel:01024024950" class="header-cta">
+        <a href="tel:01024024950" class="header-cta" aria-label="전화 문의 010-2402-4950">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           010-2402-4950
         </a>
       </nav>
 
       <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
-        <span class="hamburger-lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
   <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
     <ul>
-      <li><a href="#process">위탁 프로세스</a></li>
-      <li><a href="#lineup">인기 장류 6종</a></li>
-      <li><a href="#features">안심 포인트</a></li>
-      <li><a href="#faq">자주 묻는 질문</a></li>
-      <li><a href="#contact">문의·오시는 길</a></li>
+      <li><a href="index.html" class="is-active" aria-current="page">홈 <span>→</span></a></li>
+      <li><a href="about.html">원스톱 공정 <span>→</span></a></li>
+      <li><a href="products.html">시그니처 6종 <span>→</span></a></li>
+      <li><a href="partners.html">셀러 입점 안내 <span>→</span></a></li>
     </ul>
-    <a href="tel:01024024950" class="mobile-tel">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      전화 문의하기 (010-2402-4950)
-    </a>
+    <a href="tel:01024024950" class="mobile-tel">전화 문의하기 (010-2402-4950)</a>
   </nav>
 
   <main>
-    <!-- 1. Hero Section (Full-Bleed Susan Photo Carousel) -->
+    <!-- 1. Hero Section (Fullscreen Carousel) -->
     <section class="hero" id="hero" tabindex="0" aria-roledescription="carousel" aria-label="오제이씨푸드 대표 해산물 장류 한상 슬라이드">
-      <div class="hero-carousel-bg" id="heroCarouselBg" aria-hidden="true">
+      <div class="hero-carousel-bg" aria-hidden="true">
         <div class="hero-carousel-track" id="heroCarouselTrack">
-          <div class="hero-carousel-slide">
+          <div class="hero-carousel-slide is-active">
             <video autoplay loop muted playsinline poster="image/susan/soycrab.jpg" aria-hidden="true"><source src="image/susan/soycrab.mp4" type="video/mp4" /></video>
           </div>
           <div class="hero-carousel-slide">
-            <img src="image/susan/yangcrab.jpg" alt="유기그릇에 담긴 양념게장 한상차림" loading="eager" />
+            <img src="image/susan/yangcrab.jpg" alt="유기그릇에 담긴 양념게장 한상차림" loading="lazy" />
           </div>
           <div class="hero-carousel-slide">
             <img src="image/susan/ganjangshrimp.jpg" alt="유기그릇에 담긴 간장새우장 한상차림" loading="lazy" />
@@ -2808,7 +966,7 @@
             <img src="image/susan/salmon.jpg" alt="유기그릇에 담긴 연어장 한상차림" loading="lazy" />
           </div>
           <div class="hero-carousel-slide">
-            <img src="image/susan/garibi.jpg" alt="유기그릇에 담긴 가리비 한상차림" loading="lazy" />
+            <img src="image/susan/garibi.jpg" alt="유기그릇에 담긴 가리비 부추무침 한상차림" loading="lazy" />
           </div>
           <div class="hero-carousel-slide">
             <img src="image/susan/kkomak.jpg" alt="유기그릇에 담긴 꼬막장 한상차림" loading="lazy" />
@@ -2828,29 +986,23 @@
       </button>
 
       <div class="container">
-        <div class="hero-grid">
-          <span class="hero-kicker">수산물 위탁판매 B2B</span>
+        <div class="hero-content">
+          <span class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            산지 경매 직송 · B2B 위탁 제조 본사
+          </span>
           <h1 class="hero-title">
-            재고와 배송 걱정 없는<br />
-            해산물 장류 위탁판매, <span class="brand-highlight">오제이씨푸드</span>
+            새벽 경매장 원물부터<br />
+            고객 문 앞 직배송까지, <span class="brand-highlight">오제이씨푸드</span>
           </h1>
           <p class="hero-desc">
-            사입 부담 없이 주문이 들어오면 바로 연결되는 간편한 위탁판매를 시작해보세요.<br />
-            게장부터 새우장, 연어장, 꼬막장까지 검증된 6종 라인업을 한 번에 제안합니다.
+            중간 유통 마진 0%.<br />
+            상세페이지·GIF 지원부터 맞춤 라벨링까지 원스톱으로 함께합니다.
           </p>
           <div class="hero-actions">
-            <a href="tel:01024024950" class="btn-primary">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              전화 문의하기 (010-2402-4950)
-            </a>
-            <!-- 추후 안내서 파일 준비 시 href를 파일 경로로 교체하고 download 속성을 추가하세요 -->
-            <a href="#contact" class="btn-outline-hero" id="guideDownloadBtn">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              위탁판매 안내 다운로드
+            <a href="partners.html#applyForm" class="btn-brand hero-cta-primary">
+              <span>도매 공급가 · 마진표 받기</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -2872,681 +1024,228 @@
       </div>
     </section>
 
-    <!-- 1.5. Ocean Wave-Parting Scroll Reveal ("바다") -->
-    <section class="ocean-story" id="oceanStory" aria-label="서해 바다 꽃게 조업 현장">
-      <div class="ocean-stage">
-        <div class="ocean-photo-wrap">
-          <img src="image/main_scroll.jpg" alt="서해 바다에서 꽃게 그물을 끌어올리는 신선한 조업 현장" class="ocean-photo" id="oceanPhoto" loading="lazy" />
-        </div>
-        <div class="ocean-photo-vignette" id="oceanVignette" aria-hidden="true"></div>
-
-        <!-- Parting Wave Curtains -->
-        <div class="ocean-waves" aria-hidden="true">
-          <div class="ocean-wave-panel ocean-wave-left" id="oceanWaveLeft">
-            <svg viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Outer sea spray glow -->
-              <path d="M0 0 H572 C610 170, 520 330, 582 510 C618 655, 525 815, 578 1000 H0 Z" fill="rgba(1, 171, 232, 0.2)" />
-              <!-- Main misty wave body -->
-              <path d="M0 0 H555 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000 H0 Z" fill="rgba(243, 246, 251, 0.93)" />
-              <!-- Foaming wave crest -->
-              <path d="M555 0 C592 170, 502 330, 564 510 C600 655, 508 815, 560 1000" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" />
-              <path d="M540 0 C577 170, 487 330, 549 510 C585 655, 493 815, 545 1000" stroke="rgba(72, 93, 171, 0.18)" stroke-width="3" fill="none" />
-            </svg>
-          </div>
-          <div class="ocean-wave-panel ocean-wave-right" id="oceanWaveRight">
-            <svg viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Outer sea spray glow -->
-              <path d="M600 0 H28 C-10 170, 80 330, 18 510 C-18 655, 75 815, 22 1000 H600 Z" fill="rgba(1, 171, 232, 0.2)" />
-              <!-- Main misty wave body -->
-              <path d="M600 0 H45 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000 H600 Z" fill="rgba(243, 246, 251, 0.93)" />
-              <!-- Foaming wave crest -->
-              <path d="M45 0 C8 170, 98 330, 36 510 C0 655, 92 815, 40 1000" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" />
-              <path d="M60 0 C23 170, 113 330, 51 510 C15 655, 107 815, 55 1000" stroke="rgba(72, 93, 171, 0.18)" stroke-width="3" fill="none" />
-            </svg>
-          </div>
+    <!-- 2. 숫자로 보는 오제이씨푸드 (Count-Up Animation) -->
+    <section class="section metrics-section" id="metrics">
+      <div class="container">
+        <div class="metrics-header reveal">
+          <span class="section-eyebrow">BY THE NUMBERS</span>
+          <h2 class="section-title">숫자로 증명하는 오제이씨푸드 본사 직영 경쟁력</h2>
+          <p class="section-desc">
+            불필요한 중간 벤더를 없애고, 셀러님이 온전히 마진과 판매에만 집중할 수 있는 구조를 만들었습니다.
+          </p>
         </div>
 
-        <!-- Masked Typography Portal -->
-        <div class="ocean-word-layer" aria-hidden="true">
-          <div class="ocean-word" id="oceanWord">바다</div>
-          <div class="ocean-scroll-cue" id="oceanCue">
-            <span>스크롤하여 바다 현장 속으로 들어가 보세요</span>
-            <svg class="ocean-scroll-arrow" viewBox="0 0 24 24" fill="none">
-              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
+        <div class="metrics-grid">
+          <article class="metric-card reveal">
+            <div class="metric-value">
+              <span class="count-num" data-start="30" data-target="0" data-suffix="%">0%</span>
+            </div>
+            <h3 class="metric-label">중간 유통 마진 / 본사 직공급</h3>
+            <p class="metric-sub">산지 새벽 경매에서 직접 낙찰받은 최상급 원물로 업계 최저 수준 도매 공급가를 실현합니다.</p>
+          </article>
 
-        <!-- Revealed Caption -->
-        <div class="ocean-caption" id="oceanCaption">
-          <div class="container">
-            <span class="ocean-caption-eyebrow">FRESH FROM THE SEA</span>
-            <h2 class="ocean-caption-title">바다에서 갓 올린 신선함 그대로</h2>
-            <p class="ocean-caption-sub">오제이씨푸드는 산지의 생생한 신선함을 고객 식탁까지 그대로 직송합니다.</p>
-          </div>
+          <article class="metric-card reveal">
+            <div class="metric-value">
+              <span class="count-num" data-start="0" data-target="7" data-suffix="단계">7단계</span>
+            </div>
+            <h3 class="metric-label">경매·선별·급냉·제조·라벨링·배송 원스톱</h3>
+            <p class="metric-sub">단 한 번도 외주를 거치지 않는 자체 수직계열화 공정으로 클레임과 품절 변수를 차단합니다.</p>
+          </article>
+
+          <article class="metric-card reveal">
+            <div class="metric-value">
+              <span class="count-num" data-start="0" data-target="6" data-suffix="종">6종</span>
+            </div>
+            <h3 class="metric-label">재구매율 검증된 시그니처 장류 라인업</h3>
+            <p class="metric-sub">게장·새우장·연어장·가리비·꼬막장까지 사계절 수요가 꾸준한 대표 품목을 한 번에 제안합니다.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 2. Process Section -->
-    <section class="section process-section" id="process">
+    <!-- 3. 핵심 페이지 바로가기 3단 카드 -->
+    <section class="section shortcuts-section" id="explore">
       <div class="container">
-        <div class="process-header reveal">
+        <div class="shortcuts-header reveal">
           <div>
-            <span class="section-eyebrow">PROCESS</span>
-            <h2 class="section-title">
-              셀러는 판매에만 집중하세요<br />
-              출고와 배송은 오제이씨푸드가 책임집니다
-            </h2>
+            <span class="section-eyebrow">EXPLORE OJ SEAFOOD</span>
+            <h2 class="section-title">셀러님께 필요한 모든 정보를 한눈에 확인하세요</h2>
           </div>
-          <p class="section-desc">
-            복잡한 포장, 재고 확보, 신선도 유지 걱정은 전부 오제이씨푸드가 가져갑니다.<br />
-            주문서 접수 시 당일 발송 원칙으로 고객의 식탁까지 안전하게 전달합니다.
+          <p class="section-desc" style="margin-top:0;max-width:440px;">
+            원물 직영 7단계 공정부터 무료 제공 리소스, 도매 공급가 신청까지 각 전용 페이지에서 자세히 안내해 드립니다.
           </p>
         </div>
 
-        <div class="process-steps">
-          <article class="step-item reveal">
-            <div class="step-top">
-              <span class="step-badge">STEP 01</span>
-              <span class="step-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
-                  <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </span>
+        <div class="shortcuts-grid">
+          <a href="about.html" class="shortcut-card reveal">
+            <div class="shortcut-visual">
+              <span class="shortcut-tag">01 · ONE-STOP PROCESS</span>
+              <img src="image/main_scroll.jpg" alt="산지 직영 7단계 원스톱 공정" loading="lazy" />
             </div>
-            <h3 class="step-title">상품 등록</h3>
-            <p class="step-desc">제공해 드리는 고화질 이미지와 정보를 셀러님 상점에 등록합니다.</p>
-          </article>
-
-          <article class="step-item reveal">
-            <div class="step-top">
-              <span class="step-badge">STEP 02</span>
-              <span class="step-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="step-title">주문 전달</h3>
-            <p class="step-desc">고객 주문이 들어오면 오제이씨푸드에 발주 정보를 접수합니다.</p>
-          </article>
-
-          <article class="step-item reveal">
-            <div class="step-top">
-              <span class="step-badge">STEP 03</span>
-              <span class="step-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M1 4h14v11H1V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M15 8h4l4 4v3h-8V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <circle cx="5.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="18.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="step-title">당일 발송</h3>
-            <p class="step-desc">신선 포장된 장류가 고객에게 오제이씨푸드 이름(또는 위탁 약정 정보)으로 직송됩니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Lineup 6 Products -->
-    <section class="section lineup-section" id="lineup">
-      <div class="container">
-        <div class="lineup-header reveal">
-          <span class="section-eyebrow">LINEUP 06</span>
-          <h2 class="section-title">인기 장류 6종 라인업</h2>
-          <p class="section-desc">
-            밥반찬과 안주로 사계절 내내 수요가 꾸준한 오제이씨푸드의 대표 해산물 장류입니다.
-          </p>
-          <span class="lineup-note">※ 위탁 공급 단가는 전화/상담을 통해 상세히 안내해 드립니다.</span>
-        </div>
-
-        <div class="product-grid">
-          <article class="product-item reveal">
-            <div class="product-thumb">
-              <img src="image/2.jpg" alt="간장게장" loading="lazy" />
-            </div>
-            <div class="product-heading">
-              <h3 class="product-name">간장게장</h3>
-              <span class="product-en">Ganjang-gejang</span>
-            </div>
-            <p class="product-desc">알이 꽉 찬 국산 꽃게를 특제 간장으로 절여 깊고 짜지 않은 감칠맛.</p>
-            <a href="#contact" class="product-price-hint">
-              <span>공급가: 위탁 셀러 전용가 적용 (상담 문의)</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-
-          <article class="product-item reveal">
-            <div class="product-thumb">
-              <img src="image/3.jpg" alt="양념게장" loading="lazy" />
-            </div>
-            <div class="product-heading">
-              <h3 class="product-name">양념게장</h3>
-              <span class="product-en">Yangnyeom-gejang</span>
-            </div>
-            <p class="product-desc">매콤달콤한 비법 양념에 버무려 중독성 있는 매운맛의 밥도둑.</p>
-            <a href="#contact" class="product-price-hint">
-              <span>공급가: 위탁 셀러 전용가 적용 (상담 문의)</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-
-          <article class="product-item reveal">
-            <div class="product-thumb">
-              <img src="image/4.jpg" alt="새우장" loading="lazy" />
-            </div>
-            <div class="product-heading">
-              <h3 class="product-name">새우장</h3>
-              <span class="product-en">Saeu-jang</span>
-            </div>
-            <p class="product-desc">탱글탱글한 새우살에 배어든 달조름한 간장 배합, 비린 맛 제로.</p>
-            <a href="#contact" class="product-price-hint">
-              <span>공급가: 위탁 셀러 전용가 적용 (상담 문의)</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-
-          <article class="product-item reveal">
-            <div class="product-thumb">
-              <img src="image/5.jpg" alt="연어장" loading="lazy" />
-            </div>
-            <div class="product-heading">
-              <h3 class="product-name">연어장</h3>
-              <span class="product-en">Yeoneo-jang</span>
-            </div>
-            <p class="product-desc">부드럽고 기름진 연어를 두툼하게 썰어 간장 소스에 숙성한 별미.</p>
-            <a href="#contact" class="product-price-hint">
-              <span>공급가: 위탁 셀러 전용가 적용 (상담 문의)</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-
-          <article class="product-item reveal">
-            <div class="product-thumb">
-              <img src="image/6.jpg" alt="가리비 부추무침" loading="lazy" />
-            </div>
-            <div class="product-heading">
-              <h3 class="product-name">가리비 부추무침</h3>
-              <span class="product-en">Garibi Buchu-muchim</span>
-            </div>
-            <p class="product-desc">쫄깃한 가리비 살과 향긋한 부추를 새콤하게 무쳐내 입맛 돋우는 맛.</p>
-            <a href="#contact" class="product-price-hint">
-              <span>공급가: 위탁 셀러 전용가 적용 (상담 문의)</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-
-          <article class="product-item reveal">
-            <div class="product-thumb">
-              <img src="image/7.jpg" alt="꼬막장" loading="lazy" />
-            </div>
-            <div class="product-heading">
-              <h3 class="product-name">꼬막장</h3>
-              <span class="product-en">Kkomak-jang</span>
-            </div>
-            <p class="product-desc">알알이 쫄깃한 꼬막을 특제 간장 양념에 듬뿍 무쳐낸 밑반찬의 강자.</p>
-            <a href="#contact" class="product-price-hint">
-              <span>공급가: 위탁 셀러 전용가 적용 (상담 문의)</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Features 3 Points (Navy Band) -->
-    <section class="section features-section" id="features">
-      <div class="container">
-        <div class="reveal">
-          <span class="section-eyebrow">WHY 오제이씨푸드</span>
-          <h2 class="section-title">위탁판매 셀러를 위한 3가지 안심 포인트</h2>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-col reveal">
-            <div class="feature-num">01</div>
-            <h3 class="feature-title">재고 부담 ZERO</h3>
-            <p class="feature-desc">
-              초기 사입 비용이나 선매입 계약 없이, 주문이 들어온 수량만큼만 발주하여 리스크가 전혀 없습니다.
-            </p>
-          </article>
-
-          <article class="feature-col reveal">
-            <div class="feature-num">02</div>
-            <h3 class="feature-title">신선 안심 당일 발송</h3>
-            <p class="feature-desc">
-              꼼꼼한 아이스팩+아이스박스 포장으로 신선함을 유지하여 고객 만족도와 재구매율을 높입니다.
-            </p>
-          </article>
-
-          <article class="feature-col reveal">
-            <div class="feature-num">03</div>
-            <h3 class="feature-title">고품질 6종 묶음 제안</h3>
-            <p class="feature-desc">
-              단일 품목이 아닌 게장, 새우장, 연어장 등 다양한 라인업을 한 번에 제안하여 객단가를 높이기 유리합니다.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FAQ Section -->
-    <section class="section faq-section" id="faq">
-      <div class="container faq-layout">
-        <div class="reveal">
-          <span class="section-eyebrow">FAQ</span>
-          <h2 class="section-title">자주 묻는 질문</h2>
-          <p class="section-desc">
-            위탁판매 승인부터 배송 일정, 상세페이지 자료 지원까지 셀러님들이 자주 문의하시는 내용을 모았습니다.
-          </p>
-        </div>
-
-        <div class="faq-list reveal">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-a1">
-              <span class="faq-q-wrap">
-                <span class="faq-q-label">Q.</span>
-                <span>위탁 판매 승인은 어떻게 받나요?</span>
-              </span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer-wrap" id="faq-a1">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">
-                  하단의 대표 번호로 연락 주시면 간단한 확인 후 판매용 이미지 자료와 공급가 표를 공유해 드립니다.
-                </p>
+            <div class="shortcut-body">
+              <h3 class="shortcut-title">원스톱 공정</h3>
+              <p class="shortcut-desc">
+                산지 직접 경매부터 1차 선별, 초저온 급냉, 비법 숙성, 셀러 맞춤 라벨링과 당일 직배송까지 7단계 공정을 투명하게 공개합니다.
+              </p>
+              <div class="shortcut-link">
+                <span>7단계 공정 · 본사 비교표 보기</span>
+                <span aria-hidden="true">→</span>
               </div>
             </div>
-          </div>
+          </a>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a2">
-              <span class="faq-q-wrap">
-                <span class="faq-q-label">Q.</span>
-                <span>배송은 주문 후 얼마나 걸리나요?</span>
-              </span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer-wrap" id="faq-a2">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">
-                  평일 오전 발주 건은 당일 출고를 원칙으로 하며, 익일 배송 완료율 95% 이상을 자랑합니다.
-                </p>
+          <a href="products.html" class="shortcut-card reveal">
+            <div class="shortcut-visual">
+              <span class="shortcut-tag">02 · SIGNATURE 6 LINEUP</span>
+              <img src="image/susan/soycrab.jpg" alt="오제이씨푸드 시그니처 해산물 장류 6종" loading="lazy" />
+            </div>
+            <div class="shortcut-body">
+              <h3 class="shortcut-title">시그니처 6종</h3>
+              <p class="shortcut-desc">
+                고화질 유기그릇 한상 연출컷, 상세페이지 원본, 모락모락 김이 나는 GIF까지 다 차려놨습니다. 품목별 상세 스펙을 바로 확인하세요.
+              </p>
+              <div class="shortcut-link">
+                <span>라인업 · 셀러 지원 리소스 보기</span>
+                <span aria-hidden="true">→</span>
               </div>
             </div>
-          </div>
+          </a>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a3">
-              <span class="faq-q-wrap">
-                <span class="faq-q-label">Q.</span>
-                <span>상세페이지 제작용 사진을 제공하나요?</span>
-              </span>
-              <span class="faq-toggle" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer-wrap" id="faq-a3">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">
-                  네, 위 품목들의 고화질 원본 사진과 바로 사용 가능한 기본 상세페이지 템플릿을 무상 지원합니다.
-                </p>
+          <a href="partners.html" class="shortcut-card reveal">
+            <div class="shortcut-visual">
+              <span class="shortcut-tag">03 · SELLER PARTNERSHIP</span>
+              <img src="image/susan/yangcrab.jpg" alt="무재고 위탁 셀러 입점 안내" loading="lazy" />
+            </div>
+            <div class="shortcut-body">
+              <h3 class="shortcut-title">셀러 입점 안내</h3>
+              <p class="shortcut-desc">
+                사입 0원, 당일 직배송, 파손·변질 100% 본사 책임 보상. 자주 묻는 질문 확인 후 1분 만에 도매 공급가표와 마진표를 받아보세요.
+              </p>
+              <div class="shortcut-link">
+                <span>셀러 3대 특전 · 도매가 신청하기</span>
+                <span aria-hidden="true">→</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Contact & Location -->
-    <section class="section contact-section" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info-col reveal">
-          <div>
-            <span class="section-eyebrow">PARTNER CONTACT</span>
-            <h2 class="section-title">
-              지금 오제이씨푸드의<br />
-              성공 파트너가 되어보세요!
-            </h2>
-
-            <table class="info-table" aria-label="위탁 상담 및 오시는 길 정보">
-              <tbody>
-                <tr>
-                  <th scope="row">상담 문의</th>
-                  <td>
-                    <a href="tel:01024024950" class="info-phone-link">010-2402-4950</a>
-                    <span class="info-sub">상담 시간: 24시간 연중무휴</span>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">소재지</th>
-                  <td>
-                    <a
-                      href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="info-map-link"
-                    >
-                      인천 서해구 가좌동 178-228
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </a>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">위탁 대상</th>
-                  <td>네이버 스마트스토어, 쿠팡, 공동구매 진행 인플루언서, 개인 쇼핑몰 등 제한 없음.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <a href="tel:01024024950" class="btn-primary contact-cta-btn">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            010-2402-4950 바로 전화하기
           </a>
         </div>
+      </div>
+    </section>
 
-        <a
-          href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="map-panel reveal"
-          aria-label="인천 서해구 가좌동 178-228 네이버 지도로 열기"
-        >
-          <div class="map-grid-bg" aria-hidden="true"></div>
-          <svg class="map-roads-svg" viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-20 90 Q 160 130, 320 70 T 520 120" stroke="#FFFFFF" stroke-width="5" fill="none"/>
-            <path d="M70 -10 Q 130 190, 240 230 T 460 410" stroke="#FFFFFF" stroke-width="4" fill="none"/>
-            <path d="M-10 310 Q 210 250, 380 320 T 520 270" stroke="#FFFFFF" stroke-width="3" fill="none"/>
-          </svg>
-
-          <div class="map-top">
-            <span class="map-badge">오시는 길 · LOCATION</span>
-            <span class="map-badge">NAVER 지도 연결</span>
+    <!-- 4. Quick Headquarters & Direct Call Strip -->
+    <section class="hq-strip">
+      <div class="container">
+        <div class="hq-card reveal">
+          <div class="hq-info">
+            <h3>빠른 전화 상담이 필요하신가요?</h3>
+            <p>
+              오제이씨푸드 직영 제조 본사 · 인천 서해구 가좌동 178-228<br />
+              스마트스토어·쿠팡·공동구매·인플루언서·개인 쇼핑몰 셀러 누구나 환영합니다. (24시간 연중무휴)
+            </p>
           </div>
-
-          <div class="map-center">
-            <div class="map-pin-circle" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-                <circle cx="12" cy="9" r="2.6" fill="#FFFFFF"/>
-              </svg>
-            </div>
-            <p class="map-place-name">오제이씨푸드</p>
-            <p class="map-address-text">인천 서해구 가좌동 178-228</p>
+          <div class="hq-actions">
+            <a href="partners.html#applyForm" class="btn-brand">
+              <span>도매 공급가 · 마진표 신청</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="tel:01024024950" class="btn-outline-light">010-2402-4950 전화 연결</a>
           </div>
-
-          <div class="map-bottom">
-            <span>지번 위치 확인 및 길찾기</span>
-            <span class="map-open-pill">
-              네이버 지도 열기
-              <span aria-hidden="true">→</span>
-            </span>
-          </div>
-        </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- 7. Footer -->
+  <!-- Common Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-row">
+          <span class="footer-brand">오제이씨푸드 (OJ SEAFOOD)</span>
+        </div>
+        <nav class="footer-nav" aria-label="푸터 메뉴">
+          <a href="index.html">홈</a>
+          <a href="about.html">원스톱 공정</a>
+          <a href="products.html">시그니처 6종</a>
+          <a href="partners.html">셀러 입점 안내</a>
+        </nav>
+      </div>
       <div class="footer-meta">
-        <span class="footer-brand">오제이씨푸드</span>
-        <span class="footer-sep" aria-hidden="true">|</span>
         <span>대표: 여지수</span>
         <span class="footer-sep" aria-hidden="true">|</span>
         <span>연락처: <a href="tel:01024024950">010-2402-4950</a></span>
         <span class="footer-sep" aria-hidden="true">|</span>
         <span>
           주소:
-          <a
-            href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228"
-            target="_blank"
-            rel="noopener noreferrer"
-          >인천 서해구 가좌동 178-228</a>
+          <a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228" target="_blank" rel="noopener noreferrer">인천 서해구 가좌동 178-228</a>
         </span>
       </div>
       <p class="footer-copy">COPYRIGHT &copy; 오제이씨푸드. ALL RIGHTS RESERVED.</p>
     </div>
   </footer>
 
-  <!-- Dual Floating B2B Seller CTA Dock -->
-  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="셀러 빠른 문의 및 입점 신청">
-    <!-- (1) Top Auxiliary Button: KakaoTalk Quick Inquiry -->
+  <!-- Common Dual Floating CTA Dock -->
+  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="셀러 빠른 문의 및 도매가 신청">
     <div class="floating-kakao-wrap">
       <span class="floating-kakao-tooltip" role="tooltip">카톡 빠른 문의</span>
-      <button
-        type="button"
-        class="floating-kakao-btn"
-        id="kakaoQuickBtn"
-        aria-label="카카오톡 빠른 단가 및 입점 문의"
-      >
+      <button type="button" class="floating-kakao-btn" id="kakaoQuickBtn" aria-label="카카오톡 빠른 단가 및 입점 문의">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
         </svg>
       </button>
     </div>
 
-    <!-- (2) Bottom Signature CTA: Full-Catch Net + Benefit Bubble + Main Pill Button -->
     <div class="floating-seller-cta">
-      <div class="floating-net-stage" aria-hidden="true">
-        <div class="floating-benefit-bubble">
-          <span class="floating-benefit-dot"></span>
-          <span>사입 <strong>0원</strong> · 당일출고</span>
-        </div>
-        <img src="image/main/floating2_trans.png" alt="" class="floating-net-img" />
+      <div class="floating-benefit-bubble" aria-hidden="true">
+        <span class="floating-benefit-dot"></span>
+        <span><strong>상세페이지·움짤</strong> 무료제공</span>
       </div>
 
-      <button
-        type="button"
-        class="floating-main-btn"
-        id="openSellerModalBtn"
-        aria-haspopup="dialog"
-        aria-controls="sellerModal"
-      >
+      <a href="partners.html#applyForm" class="floating-main-btn" id="floatingMainCtaBtn">
         <span class="floating-main-icon" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
             <path d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="floating-main-copy">
-          <span class="floating-main-title">무재고 셀러 입점 신청</span>
-          <span class="floating-main-sub">공급단가표 즉시 확인</span>
+          <span class="floating-main-title">도매 공급가 · 마진표 받기</span>
+          <span class="floating-main-sub">사입 0원 · 당일 직배송</span>
         </span>
         <span class="floating-main-arrow" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
             <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-      </button>
+      </a>
     </div>
   </div>
 
-  <!-- Quick Seller Onboarding / Kakao Consultation Modal -->
-  <div class="seller-modal-backdrop" id="sellerModal" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle" aria-hidden="true">
-    <div class="seller-modal-dialog">
-      <div class="seller-modal-header" id="sellerModalHeader">
-        <span class="seller-modal-badge" id="sellerModalBadge">B2B 무재고 위탁판매</span>
-        <h3 class="seller-modal-title" id="sellerModalTitle">간편 위탁 셀러 입점 신청</h3>
-        <p class="seller-modal-desc" id="sellerModalDesc">연락처를 남겨주시면 6종 공급단가표와 상세페이지 이미지를 빠르게 안내해 드립니다.</p>
-        <button type="button" class="seller-modal-close" id="closeSellerModalBtn" aria-label="창 닫기">&times;</button>
+  <!-- Common Kakao Quick Consultation Modal -->
+  <div class="site-modal-backdrop" id="kakaoModal" role="dialog" aria-modal="true" aria-labelledby="kakaoModalTitle" aria-hidden="true">
+    <div class="site-modal-dialog">
+      <div class="site-modal-header">
+        <span class="site-modal-badge">KAKAO · 빠른 상담</span>
+        <h3 class="site-modal-title" id="kakaoModalTitle">오제이씨푸드 빠른 단가 · 입점 상담</h3>
+        <button type="button" class="site-modal-close" id="closeKakaoModalBtn" aria-label="창 닫기">&times;</button>
       </div>
-
-      <div class="seller-modal-body">
-        <!-- Quick Seller Application Form View -->
-        <form id="quickSellerForm" novalidate>
-          <div class="modal-field">
-            <label for="modalSellerName" class="modal-label">이름 / 업체명<span class="modal-req">*</span></label>
-            <input type="text" id="modalSellerName" class="modal-input" placeholder="예: 홍길동 / 바다마켓" required />
-          </div>
-
-          <div class="modal-field">
-            <label for="modalSellerPhone" class="modal-label">연락처<span class="modal-req">*</span></label>
-            <input type="tel" id="modalSellerPhone" class="modal-input" placeholder="예: 010-1234-5678" required />
-          </div>
-
-          <div class="modal-field">
-            <span class="modal-label">판매 채널 (복수 선택 가능)</span>
-            <div class="modal-channel-chips" id="modalChannelChips">
-              <label class="modal-chip"><input type="checkbox" value="스마트스토어" />스마트스토어</label>
-              <label class="modal-chip"><input type="checkbox" value="쿠팡" />쿠팡</label>
-              <label class="modal-chip"><input type="checkbox" value="공동구매·인플루언서" />공동구매·인플루언서</label>
-              <label class="modal-chip"><input type="checkbox" value="자사몰·오픈마켓" />자사몰·오픈마켓</label>
-              <label class="modal-chip"><input type="checkbox" value="오프라인·기타" />오프라인·기타</label>
-            </div>
-          </div>
-
-          <div class="modal-error" id="modalFormError" role="alert"></div>
-
-          <button type="submit" class="modal-submit-btn" id="modalSubmitBtn">
-            <span>공급단가표 · 입점 안내 신청하기</span>
-            <span aria-hidden="true">→</span>
-          </button>
-
-          <div class="modal-alt-link">
-            <span>취급할 장류 6종을 직접 골라 신청하고 싶다면?</span>
-            <a href="seller.html">6종 상품 선택하기 →</a>
-          </div>
-        </form>
-
-        <!-- Form Submission Complete View -->
-        <div class="modal-done-box is-hidden" id="modalDoneView">
-          <div class="modal-done-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h4>셀러 입점 신청이 접수되었습니다!</h4>
-          <p id="modalDoneText">
-            담당자가 확인 후 공급단가표와 판매용 이미지 자료를 빠르게 안내해 드리겠습니다.
-          </p>
-          <div class="modal-kakao-actions">
-            <a href="tel:01024024950" class="modal-kakao-btn is-blue">010-2402-4950 바로 전화 상담</a>
-            <button type="button" class="modal-kakao-btn is-outline" id="modalDoneCloseBtn">닫기</button>
-          </div>
-        </div>
-
-        <!-- Kakao Quick Consultation View -->
-        <div class="is-hidden" id="modalKakaoView">
-          <p style="font-size:0.93rem;color:#5A647B;line-height:1.65;margin-bottom:18px;">
-            <strong style="color:#1E2B5C;">오제이씨푸드 24시간 연중무휴 빠른 상담</strong><br />
-            공급단가표, 최소 발주, 당일 출고 마감 시간 등 궁금하신 점을 편하신 방법으로 바로 문의해 주세요.
-          </p>
-          <div class="modal-kakao-actions">
-            <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20%EC%9C%84%ED%83%81%EC%85%80%EB%9F%AC%20%EB%AC%B8%EC%9D%98%5D%20%EA%B3%B5%EA%B8%89%EB%8B%A8%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EC%9E%85%EC%A0%90%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-kakao-btn is-yellow">
-              문자(SMS)로 빠른 단가 문의
-            </a>
-            <a href="tel:01024024950" class="modal-kakao-btn is-blue">
-              010-2402-4950 바로 전화 연결
-            </a>
-            <button type="button" class="modal-kakao-btn is-outline" id="switchToApplyBtn">
-              간편 위탁 셀러 입점 신청서 작성하기 →
-            </button>
-          </div>
+      <div class="site-modal-body">
+        <p style="font-size:0.94rem;color:#5A647B;line-height:1.68;">
+          <strong style="color:#1E2B5C;">24시간 연중무휴 본사 직영 상담</strong><br />
+          도매 공급가표, 예상 마진율, 맞춤 라벨링(OEM/PB) 조건 등 궁금한 점을 편하신 채널로 바로 문의해 주세요.
+        </p>
+        <div class="modal-action-stack">
+          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20B2B%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%20%EA%B3%B5%EA%B8%89%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EB%A7%88%EC%A7%84%ED%91%9C%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
+          <a href="tel:01024024950" class="modal-action-btn is-blue">010-2402-4950 바로 전화 연결</a>
+          <a href="partners.html#applyForm" class="modal-action-btn is-outline">도매 공급가 · 마진표 신청 폼 이동 →</a>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toastNotice" role="status" aria-live="polite"></div>
-
+  <script src="assets/site.js"></script>
   <script>
     (function () {
-      const header = document.getElementById('siteHeader');
-      const hamburgerBtn = document.getElementById('hamburgerBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      const toast = document.getElementById('toastNotice');
-      const guideBtn = document.getElementById('guideDownloadBtn');
-
-      // Header shadow on scroll
-      function onScrollHeader() {
-        if (window.scrollY > 12) {
-          header.classList.add('is-scrolled');
-        } else {
-          header.classList.remove('is-scrolled');
-        }
-      }
-      window.addEventListener('scroll', onScrollHeader, { passive: true });
-      onScrollHeader();
-
-      // Mobile menu toggle
-      function closeMobileMenu() {
-        mobileMenu.classList.remove('is-open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
-        hamburgerBtn.setAttribute('aria-label', '메뉴 열기');
-      }
-
-      hamburgerBtn.addEventListener('click', function () {
-        const isOpen = mobileMenu.classList.toggle('is-open');
-        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-        hamburgerBtn.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
-      });
-
-      mobileMenu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', closeMobileMenu);
-      });
-
-      window.addEventListener('resize', function () {
-        if (window.innerWidth > 768) {
-          closeMobileMenu();
-        }
-      });
-
-      // Toast helper for guide button (until guide file is attached)
-      let toastTimer = null;
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 3200);
-      }
-
-      if (guideBtn) {
-        guideBtn.addEventListener('click', function () {
-          showToast('위탁판매 안내 자료는 상담 문의 시 바로 공유해 드립니다.');
-        });
-      }
-
-      // FAQ Accordion
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach(function (item) {
-        const btn = item.querySelector('.faq-question');
-        btn.addEventListener('click', function () {
-          const isOpen = item.classList.contains('is-open');
-          faqItems.forEach(function (other) {
-            other.classList.remove('is-open');
-            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-          });
-          if (!isOpen) {
-            item.classList.add('is-open');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-      });
-
-      // Ocean Wave-Parting Scroll Animation ("바다")
-      const oceanStory = document.getElementById('oceanStory');
-      const oceanWaveLeft = document.getElementById('oceanWaveLeft');
-      const oceanWaveRight = document.getElementById('oceanWaveRight');
-      const oceanWord = document.getElementById('oceanWord');
-      const oceanCue = document.getElementById('oceanCue');
-      const oceanPhoto = document.getElementById('oceanPhoto');
-      const oceanVignette = document.getElementById('oceanVignette');
-      const oceanCaption = document.getElementById('oceanCaption');
-
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 0. Midnight Ocean Intro Preloader (full OJSEAFOOD logo wave fill bottom -> top)
+      // 1. Midnight Ocean Intro Preloader
       const oceanIntro = document.getElementById('oceanIntro');
       const introLogoWaveLevel = document.getElementById('introLogoWaveLevel');
       const introHorizonFill = document.getElementById('introHorizonFill');
@@ -3555,491 +1254,176 @@
 
       if (oceanIntro) {
         let introFinished = false;
-
         function finishIntro() {
           if (introFinished) return;
           introFinished = true;
           oceanIntro.classList.add('is-leaving');
           document.body.classList.remove('is-intro-active');
-          window.dispatchEvent(new Event('seanight:introDone'));
-          setTimeout(function () {
-            oceanIntro.classList.add('is-done');
-          }, 1080);
+          window.dispatchEvent(new Event('ojseafood:introDone'));
+          setTimeout(function () { oceanIntro.classList.add('is-done'); }, 1080);
         }
 
         if (prefersReduced) {
           oceanIntro.classList.add('is-done');
           document.body.classList.remove('is-intro-active');
-          window.dispatchEvent(new Event('seanight:introDone'));
+          window.dispatchEvent(new Event('ojseafood:introDone'));
         } else {
-          const duration = 3200;
+          const duration = 3000;
           let elapsed = 0;
           let lastTick = Date.now();
 
-          function renderIntroProgress(p) {
+          function renderProgress(p) {
             const pct = Math.round(p * 100);
-            // Ocean wave rises continuously from below OJSEAFOOD (y=560) to above droplet top (y=-48)
             const waveY = 560 - p * 608;
-            if (introLogoWaveLevel) {
-              introLogoWaveLevel.setAttribute('transform', 'translate(0, ' + waveY.toFixed(1) + ')');
-            }
-            if (introHorizonFill) {
-              introHorizonFill.style.width = (p * 100).toFixed(1) + '%';
-            }
-            if (introSailCrab) {
-              introSailCrab.style.left = (p * 100).toFixed(1) + '%';
-            }
-            if (introPercent) {
-              introPercent.textContent = pct + '%';
-            }
+            if (introLogoWaveLevel) introLogoWaveLevel.setAttribute('transform', 'translate(0, ' + waveY.toFixed(1) + ')');
+            if (introHorizonFill) introHorizonFill.style.width = (p * 100).toFixed(1) + '%';
+            if (introSailCrab) introSailCrab.style.left = (p * 100).toFixed(1) + '%';
+            if (introPercent) introPercent.textContent = pct + '%';
           }
 
-          renderIntroProgress(0.02);
-
+          renderProgress(0.02);
           const tickTimer = setInterval(function () {
-            if (introFinished) {
-              clearInterval(tickTimer);
-              return;
-            }
+            if (introFinished) { clearInterval(tickTimer); return; }
             const now = Date.now();
             const dt = Math.min(64, Math.max(16, now - lastTick));
             lastTick = now;
             elapsed += dt;
             const raw = Math.min(1, elapsed / duration);
-            const eased = raw < 0.5
-              ? 4 * raw * raw * raw
-              : 1 - Math.pow(-2 * raw + 2, 3) / 2;
-
-            renderIntroProgress(eased);
-
+            const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+            renderProgress(eased);
             if (raw >= 1) {
               clearInterval(tickTimer);
               oceanIntro.classList.add('is-full');
-              setTimeout(finishIntro, 520);
+              setTimeout(finishIntro, 480);
             }
           }, 16);
 
           oceanIntro.addEventListener('click', function () {
             clearInterval(tickTimer);
-            renderIntroProgress(1);
+            renderProgress(1);
             oceanIntro.classList.add('is-full');
             finishIntro();
           });
         }
       }
 
-      let oceanTicking = false;
-
-      function clamp01(v) {
-        return Math.max(0, Math.min(1, v));
-      }
-
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      function updateOceanScroll() {
-        oceanTicking = false;
-        if (!oceanStory || prefersReduced) return;
-
-        const rect = oceanStory.getBoundingClientRect();
-        const scrollable = oceanStory.offsetHeight - window.innerHeight;
-        if (scrollable <= 0) return;
-
-        const p = clamp01(-rect.top / scrollable);
-
-        // Waves part smoothly left & right (0.04 -> 0.78)
-        const waveT = easeInOutCubic(clamp01((p - 0.04) / 0.74));
-        const shiftX = waveT * 116;
-        const shiftY = waveT * -2.5;
-        oceanWaveLeft.style.transform = 'translate3d(' + (-shiftX).toFixed(2) + '%, ' + shiftY.toFixed(2) + '%, 0)';
-        oceanWaveRight.style.transform = 'translate3d(' + shiftX.toFixed(2) + '%, ' + (-shiftY).toFixed(2) + '%, 0)';
-        const waveOpacity = clamp01(1 - (p - 0.64) / 0.18);
-        oceanWaveLeft.style.opacity = waveOpacity.toFixed(3);
-        oceanWaveRight.style.opacity = waveOpacity.toFixed(3);
-
-        // Giant "바다" text zooms forward & dissolves as waves open
-        const wordT = clamp01(p / 0.60);
-        const wordScale = 1 + easeInOutCubic(wordT) * 1.9;
-        const wordOpacity = clamp01(1 - wordT * 1.15);
-        oceanWord.style.transform = 'scale(' + wordScale.toFixed(3) + ')';
-        oceanWord.style.opacity = wordOpacity.toFixed(3);
-
-        // Scroll hint fades out immediately on scroll
-        const cueOpacity = clamp01(1 - p / 0.18);
-        oceanCue.style.opacity = cueOpacity.toFixed(3);
-        oceanCue.style.transform = 'translateY(' + (p * 30).toFixed(1) + 'px)';
-
-        // Background ocean photo subtle cinematic parallax zoom-out (stays >= 1.05 to keep edges clean)
-        const photoScale = 1.16 - easeOutCubic(p) * 0.11;
-        oceanPhoto.style.transform = 'scale(' + photoScale.toFixed(3) + ')';
-
-        // Vignette & caption fade in once waves have parted (0.62 -> 0.88)
-        const capT = easeOutCubic(clamp01((p - 0.62) / 0.26));
-        oceanVignette.style.opacity = capT.toFixed(3);
-        oceanCaption.style.opacity = capT.toFixed(3);
-        oceanCaption.style.transform = 'translateY(' + ((1 - capT) * 24).toFixed(1) + 'px)';
-      }
-
-      if (oceanStory && !prefersReduced) {
-        window.addEventListener('scroll', function () {
-          if (!oceanTicking) {
-            oceanTicking = true;
-            window.requestAnimationFrame(updateOceanScroll);
-          }
-        }, { passive: true });
-        window.addEventListener('resize', updateOceanScroll, { passive: true });
-        updateOceanScroll();
-      }
-
-      // Hero Full-Bleed Carousel (image/susan)
-      const heroEl = document.getElementById('hero');
-      const heroTrack = document.getElementById('heroCarouselTrack');
+      // 2. Hero 7-Slide Carousel (Auto + Dots + Arrows + Keyboard + Swipe)
+      const heroSection = document.getElementById('hero');
+      const heroSlides = Array.from(document.querySelectorAll('#heroCarouselTrack .hero-carousel-slide'));
+      const heroDotBtns = Array.from(document.querySelectorAll('#heroDots .hero-dot-btn'));
+      const heroPrevBtn = document.getElementById('heroPrevBtn');
+      const heroNextBtn = document.getElementById('heroNextBtn');
       const heroCounter = document.getElementById('heroSlideCounter');
-      const heroDots = Array.from(document.querySelectorAll('#heroDots .hero-dot-btn'));
-      const heroTotal = heroDots.length;
 
-      if (heroEl && heroTrack && heroTotal > 0) {
-        let heroSlide = 0;
+      if (heroSlides.length > 1) {
+        let heroIndex = 0;
         let heroTimer = null;
 
-        function goToHeroSlide(index) {
-          heroSlide = (index + heroTotal) % heroTotal;
-          heroTrack.style.transform = 'translate3d(-' + (heroSlide * 100) + '%, 0, 0)';
-          if (heroCounter) {
-            const num = String(heroSlide + 1).padStart(2, '0');
-            const total = String(heroTotal).padStart(2, '0');
-            heroCounter.innerHTML = num + ' <span>/ ' + total + '</span>';
-          }
-          heroDots.forEach(function (btn, idx) {
-            const active = idx === heroSlide;
+        function goToSlide(nextIdx) {
+          heroIndex = (nextIdx + heroSlides.length) % heroSlides.length;
+          heroSlides.forEach(function (slide, idx) {
+            slide.classList.toggle('is-active', idx === heroIndex);
+          });
+          heroDotBtns.forEach(function (btn, idx) {
+            const active = idx === heroIndex;
             btn.classList.toggle('is-active', active);
             btn.setAttribute('aria-selected', String(active));
           });
-        }
-
-        function stopHeroAuto() {
-          if (heroTimer) {
-            clearInterval(heroTimer);
-            heroTimer = null;
+          if (heroCounter) {
+            heroCounter.innerHTML = '0' + (heroIndex + 1) + ' <span>/ 0' + heroSlides.length + '</span>';
           }
         }
 
-        function startHeroAuto() {
+        function startAuto() {
           if (prefersReduced) return;
-          stopHeroAuto();
-          heroTimer = setInterval(function () {
-            goToHeroSlide(heroSlide + 1);
-          }, 4000);
+          stopAuto();
+          heroTimer = setInterval(function () { goToSlide(heroIndex + 1); }, 4500);
         }
 
-        const prevBtn = document.getElementById('heroPrevBtn');
-        const nextBtn = document.getElementById('heroNextBtn');
-        if (prevBtn) prevBtn.addEventListener('click', function () { goToHeroSlide(heroSlide - 1); startHeroAuto(); });
-        if (nextBtn) nextBtn.addEventListener('click', function () { goToHeroSlide(heroSlide + 1); startHeroAuto(); });
+        function stopAuto() {
+          if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+        }
 
-        heroDots.forEach(function (btn) {
+        if (heroPrevBtn) heroPrevBtn.addEventListener('click', function () { goToSlide(heroIndex - 1); startAuto(); });
+        if (heroNextBtn) heroNextBtn.addEventListener('click', function () { goToSlide(heroIndex + 1); startAuto(); });
+
+        heroDotBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            const idx = Number(btn.getAttribute('data-index'));
-            if (!Number.isNaN(idx)) {
-              goToHeroSlide(idx);
-              startHeroAuto();
+            const idx = parseInt(btn.getAttribute('data-index'), 10);
+            if (!Number.isNaN(idx)) { goToSlide(idx); startAuto(); }
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          if (document.body.classList.contains('is-intro-active')) return;
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          const rect = heroSection.getBoundingClientRect();
+          if (rect.bottom < 120 || rect.top > window.innerHeight * 0.8) return;
+          e.preventDefault();
+          goToSlide(e.key === 'ArrowRight' ? heroIndex + 1 : heroIndex - 1);
+          startAuto();
+        });
+
+        let touchStartX = null;
+        heroSection.addEventListener('touchstart', function (e) {
+          if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        heroSection.addEventListener('touchend', function (e) {
+          if (touchStartX === null || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 45) {
+            goToSlide(dx < 0 ? heroIndex + 1 : heroIndex - 1);
+            startAuto();
+          }
+        }, { passive: true });
+
+        heroSection.addEventListener('mouseenter', stopAuto);
+        heroSection.addEventListener('mouseleave', startAuto);
+
+        if (document.body.classList.contains('is-intro-active')) {
+          window.addEventListener('ojseafood:introDone', startAuto, { once: true });
+        } else {
+          startAuto();
+        }
+      }
+
+      // 3. Scroll-Triggered Number Count-Up Animation
+      const countEls = document.querySelectorAll('.count-num');
+      function runCountUp(el) {
+        if (el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
+        const startVal = parseFloat(el.dataset.start || '0');
+        const targetVal = parseFloat(el.dataset.target || '0');
+        const suffix = el.dataset.suffix || '';
+        if (prefersReduced) {
+          el.textContent = targetVal + suffix;
+          return;
+        }
+        const duration = 1150;
+        const t0 = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = Math.round(startVal + (targetVal - startVal) * eased);
+          el.textContent = cur + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      if ('IntersectionObserver' in window && countEls.length) {
+        const countObs = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              runCountUp(entry.target);
+              obs.unobserve(entry.target);
             }
           });
-        });
-
-        window.addEventListener('keydown', function (e) {
-          if (e.metaKey || e.ctrlKey || e.altKey) return;
-          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-          if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
-          if (document.body.classList.contains('is-intro-active')) return;
-          const rect = heroEl.getBoundingClientRect();
-          const heroVisible = rect.bottom > 120 && rect.top < window.innerHeight;
-          if (!heroVisible) return;
-
-          if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            goToHeroSlide(heroSlide - 1);
-            startHeroAuto();
-          } else if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            goToHeroSlide(heroSlide + 1);
-            startHeroAuto();
-          }
-        });
-
-        heroEl.addEventListener('mouseenter', stopHeroAuto);
-        heroEl.addEventListener('mouseleave', startHeroAuto);
-        heroEl.addEventListener('focusin', stopHeroAuto);
-        heroEl.addEventListener('focusout', startHeroAuto);
-
-        let touchStartX = 0;
-        heroEl.addEventListener('touchstart', function (e) {
-          touchStartX = e.changedTouches[0].screenX;
-          stopHeroAuto();
-        }, { passive: true });
-        heroEl.addEventListener('touchend', function (e) {
-          const delta = e.changedTouches[0].screenX - touchStartX;
-          if (Math.abs(delta) > 40) {
-            goToHeroSlide(delta < 0 ? heroSlide + 1 : heroSlide - 1);
-          }
-          startHeroAuto();
-        }, { passive: true });
-
-        goToHeroSlide(0);
-        if (oceanIntro && !prefersReduced) {
-          window.addEventListener('seanight:introDone', startHeroAuto, { once: true });
-        } else {
-          startHeroAuto();
-        }
-      }
-
-      // Active navigation highlight on scroll
-      const navLinks = document.querySelectorAll('.nav-links a');
-      const trackedSections = Array.from(navLinks)
-        .map(function (a) {
-          const id = a.getAttribute('href').slice(1);
-          return document.getElementById(id);
-        })
-        .filter(Boolean);
-
-      if ('IntersectionObserver' in window) {
-        const navObserver = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                navLinks.forEach(function (link) {
-                  link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
-                });
-              }
-            });
-          },
-          { rootMargin: '-35% 0px -55% 0px' }
-        );
-        trackedSections.forEach(function (sec) {
-          navObserver.observe(sec);
-        });
-
-        // Subtle scroll reveal
-        const revealEls = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver(
-          function (entries, obs) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-        );
-        revealEls.forEach(function (el) {
-          revealObserver.observe(el);
-        });
-      } else {
-        document.querySelectorAll('.reveal').forEach(function (el) {
-          el.classList.add('is-visible');
-        });
-      }
-
-      // =========================================
-      // Dual Floating B2B Seller CTA & Quick Modal
-      // =========================================
-      // 카카오 오픈채팅 URL을 아래에 입력하면 카톡 버튼 클릭 시 바로 새 창으로 연결됩니다.
-      const KAKAO_OPENCHAT_URL = '';
-
-      const sellerModal = document.getElementById('sellerModal');
-      const sellerModalHeader = document.getElementById('sellerModalHeader');
-      const sellerModalBadge = document.getElementById('sellerModalBadge');
-      const sellerModalTitle = document.getElementById('sellerModalTitle');
-      const sellerModalDesc = document.getElementById('sellerModalDesc');
-      const openSellerModalBtn = document.getElementById('openSellerModalBtn');
-      const kakaoQuickBtn = document.getElementById('kakaoQuickBtn');
-      const closeSellerModalBtn = document.getElementById('closeSellerModalBtn');
-      const quickSellerForm = document.getElementById('quickSellerForm');
-      const modalDoneView = document.getElementById('modalDoneView');
-      const modalKakaoView = document.getElementById('modalKakaoView');
-      const modalDoneCloseBtn = document.getElementById('modalDoneCloseBtn');
-      const switchToApplyBtn = document.getElementById('switchToApplyBtn');
-      const modalFormError = document.getElementById('modalFormError');
-      const modalSubmitBtn = document.getElementById('modalSubmitBtn');
-      const modalSellerName = document.getElementById('modalSellerName');
-      const modalSellerPhone = document.getElementById('modalSellerPhone');
-      const modalChannelChips = document.querySelectorAll('#modalChannelChips .modal-chip');
-      let lastTriggerEl = null;
-
-      function setModalMode(mode) {
-        if (!sellerModal) return;
-        quickSellerForm.classList.add('is-hidden');
-        modalDoneView.classList.add('is-hidden');
-        modalKakaoView.classList.add('is-hidden');
-        modalFormError.classList.remove('is-visible');
-        sellerModalHeader.classList.remove('is-kakao');
-
-        if (mode === 'kakao') {
-          sellerModalHeader.classList.add('is-kakao');
-          sellerModalBadge.textContent = 'KAKAO · 빠른 상담';
-          sellerModalTitle.textContent = '빠른 단가 · 입점 상담 안내';
-          sellerModalDesc.textContent = '오픈채팅 연결 전에도 문자·전화·간편신청으로 즉시 상담받으실 수 있습니다.';
-          modalKakaoView.classList.remove('is-hidden');
-        } else if (mode === 'done') {
-          sellerModalBadge.textContent = '신청 접수 완료';
-          sellerModalTitle.textContent = '입점 신청이 완료되었습니다';
-          sellerModalDesc.textContent = '남겨주신 연락처로 담당자가 빠르게 회신드리겠습니다.';
-          modalDoneView.classList.remove('is-hidden');
-        } else {
-          sellerModalBadge.textContent = 'B2B 무재고 위탁판매';
-          sellerModalTitle.textContent = '간편 위탁 셀러 입점 신청';
-          sellerModalDesc.textContent = '연락처를 남겨주시면 6종 공급단가표와 상세페이지 이미지를 빠르게 안내해 드립니다.';
-          quickSellerForm.classList.remove('is-hidden');
-        }
-      }
-
-      function openSellerModal(mode, triggerEl) {
-        if (!sellerModal) return;
-        lastTriggerEl = triggerEl || document.activeElement;
-        setModalMode(mode);
-        sellerModal.classList.add('is-open');
-        sellerModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        if (mode === 'form' && modalSellerName) {
-          setTimeout(function () { modalSellerName.focus(); }, 180);
-        }
-      }
-
-      function closeSellerModal() {
-        if (!sellerModal) return;
-        sellerModal.classList.remove('is-open');
-        sellerModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-          lastTriggerEl.focus();
-        }
-      }
-
-      if (openSellerModalBtn) {
-        openSellerModalBtn.addEventListener('click', function () {
-          openSellerModal('form', openSellerModalBtn);
-        });
-      }
-
-      if (kakaoQuickBtn) {
-        kakaoQuickBtn.addEventListener('click', function () {
-          if (KAKAO_OPENCHAT_URL) {
-            window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener,noreferrer');
-          } else {
-            openSellerModal('kakao', kakaoQuickBtn);
-          }
-        });
-      }
-
-      if (closeSellerModalBtn) {
-        closeSellerModalBtn.addEventListener('click', closeSellerModal);
-      }
-
-      if (modalDoneCloseBtn) {
-        modalDoneCloseBtn.addEventListener('click', closeSellerModal);
-      }
-
-      if (switchToApplyBtn) {
-        switchToApplyBtn.addEventListener('click', function () {
-          setModalMode('form');
-          if (modalSellerName) modalSellerName.focus();
-        });
-      }
-
-      if (sellerModal) {
-        sellerModal.addEventListener('click', function (e) {
-          if (e.target === sellerModal) closeSellerModal();
-        });
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && sellerModal && sellerModal.classList.contains('is-open')) {
-          closeSellerModal();
-        }
-      });
-
-      modalChannelChips.forEach(function (chip) {
-        const input = chip.querySelector('input');
-        if (!input) return;
-        input.addEventListener('change', function () {
-          chip.classList.toggle('is-checked', input.checked);
-        });
-      });
-
-      if (quickSellerForm) {
-        quickSellerForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const nameVal = (modalSellerName.value || '').trim();
-          const phoneVal = (modalSellerPhone.value || '').trim();
-          const channels = Array.from(document.querySelectorAll('#modalChannelChips input:checked')).map(function (el) {
-            return el.value;
-          });
-
-          if (!nameVal) {
-            modalFormError.textContent = '이름 또는 업체명을 입력해 주세요.';
-            modalFormError.classList.add('is-visible');
-            modalSellerName.focus();
-            return;
-          }
-          if (!phoneVal || phoneVal.replace(/[^0-9]/g, '').length < 8) {
-            modalFormError.textContent = '연락 가능한 휴대폰 또는 대표 번호를 입력해 주세요.';
-            modalFormError.classList.add('is-visible');
-            modalSellerPhone.focus();
-            return;
-          }
-
-          modalFormError.classList.remove('is-visible');
-          modalSubmitBtn.disabled = true;
-          modalSubmitBtn.textContent = '신청 내용 전송 중...';
-
-          const payload = {
-            _subject: '[오제이씨푸드 간편 셀러 입점 신청] ' + nameVal + '님',
-            _template: 'table',
-            _captcha: 'false',
-            '신청 경로': '메인 플로팅 간편 입점 신청 모달',
-            '이름 / 업체명': nameVal,
-            '연락처': phoneVal,
-            '판매 채널': channels.length ? channels.join(', ') : '미선택',
-            '요청 내용': '무재고 셀러 입점 신청 및 6종 공급단가표 요청'
-          };
-
-          const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-          if (isHttp && window.fetch) {
-            fetch('https://formsubmit.co/ajax/kyy9212@naver.com', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(payload)
-            })
-              .then(function () {
-                quickSellerForm.reset();
-                modalChannelChips.forEach(function (c) { c.classList.remove('is-checked'); });
-                setModalMode('done');
-              })
-              .catch(function () {
-                modalFormError.textContent = '전송 중 일시적인 오류가 발생했습니다. 010-2402-4950으로 바로 전화 문의해 주세요.';
-                modalFormError.classList.add('is-visible');
-              })
-              .finally(function () {
-                modalSubmitBtn.disabled = false;
-                modalSubmitBtn.innerHTML = '<span>공급단가표 · 입점 안내 신청하기</span><span aria-hidden="true">→</span>';
-              });
-          } else {
-            setTimeout(function () {
-              quickSellerForm.reset();
-              modalChannelChips.forEach(function (c) { c.classList.remove('is-checked'); });
-              modalSubmitBtn.disabled = false;
-              modalSubmitBtn.innerHTML = '<span>공급단가표 · 입점 안내 신청하기</span><span aria-hidden="true">→</span>';
-              setModalMode('done');
-            }, 350);
-          }
-        });
+        }, { threshold: 0.35 });
+        countEls.forEach(function (el) { countObs.observe(el); });
       }
     })();
   </script>
