@@ -351,6 +351,23 @@
       box-shadow: 0 6px 14px rgba(2, 132, 199, 0.26);
     }
 
+    .oem-autofill-banner {
+      display: none;
+      margin-bottom: 22px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #EFF7FE;
+      border: 1.5px solid rgba(2, 132, 199, 0.32);
+      color: #0369A1;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .oem-autofill-banner.is-visible {
+      display: block;
+    }
+
     .form-error {
       display: none;
       margin-top: 18px;
@@ -527,6 +544,7 @@
           <li><a href="index.html">홈</a></li>
           <li><a href="about.html">원스톱 공정</a></li>
           <li><a href="products.html">시그니처 6종</a></li>
+          <li><a href="oem.html">맞춤 라벨링</a></li>
           <li><a href="partners.html" class="is-active" aria-current="page">셀러 입점 안내</a></li>
         </ul>
         <a href="tel:01024024950" class="header-cta" aria-label="전화 문의 010-2402-4950">
@@ -550,6 +568,7 @@
       <li><a href="index.html">홈 <span>→</span></a></li>
       <li><a href="about.html">원스톱 공정 <span>→</span></a></li>
       <li><a href="products.html">시그니처 6종 <span>→</span></a></li>
+      <li><a href="oem.html">맞춤 라벨링 <span>→</span></a></li>
       <li><a href="partners.html" class="is-active" aria-current="page">셀러 입점 안내 <span>→</span></a></li>
     </ul>
     <a href="tel:01024024950" class="mobile-tel">전화 문의하기 (010-2402-4950)</a>
@@ -724,13 +743,14 @@
     <!-- Section 3: Wholesale Application Form -->
     <section class="section apply-section" id="applyForm">
       <div class="container">
-        <div class="apply-card reveal">
+        <div class="apply-card">
           <div class="apply-card-head">
             <h2>간편 위탁 셀러 입점 및 도매단가표 요청</h2>
             <p>1분 만에 신청서를 남겨주시면 담당자가 6종 직영 도매 공급가표, 예상 마진표, 무료 상세페이지 키트를 안내해 드립니다.</p>
           </div>
 
           <div class="apply-card-body">
+            <div class="oem-autofill-banner" id="oemAutofillBanner" role="status"></div>
             <form id="partnerApplyForm" novalidate>
               <div class="form-grid">
                 <div class="field-group">
@@ -828,6 +848,7 @@
           <a href="index.html">홈</a>
           <a href="about.html">원스톱 공정</a>
           <a href="products.html">시그니처 6종</a>
+          <a href="oem.html">맞춤 라벨링</a>
           <a href="partners.html">셀러 입점 안내</a>
         </nav>
       </div>
@@ -948,9 +969,18 @@
         });
       }
 
-      // Auto-check product if navigated from products.html?item=...
+      // Auto-fill from products.html (?item=...) or oem.html (?pkg=...&brand=...&style=...&item=...)
       const params = new URLSearchParams(window.location.search);
-      const preItem = params.get('item');
+      const prePkg = (params.get('pkg') || '').trim();
+      const preBrand = (params.get('brand') || '').trim();
+      const preStyle = (params.get('style') || '').trim();
+      const preItem = (params.get('item') || '').trim();
+
+      if (preBrand) {
+        const companyInput = document.getElementById('companyName');
+        if (companyInput) companyInput.value = preBrand;
+      }
+
       if (preItem) {
         productInputs.forEach(function (el) {
           if (el.value === preItem) {
@@ -958,6 +988,24 @@
             el.closest('.select-chip').classList.add('is-checked');
           }
         });
+      }
+
+      if (preStyle) {
+        const noteInput = document.getElementById('inquiryNote');
+        const banner = document.getElementById('oemAutofillBanner');
+        const labelSummary = [prePkg || '라운드 용기', preBrand || '미입력 브랜드명', preStyle, preItem || '간장게장'].join(' · ');
+        if (noteInput && !noteInput.value) {
+          noteInput.value =
+            '[맞춤 라벨링(OEM/PB) 견적 요청]\n' +
+            '- 희망 용기: ' + (prePkg || '라운드 용기') + '\n' +
+            '- 희망 브랜드명: ' + (preBrand || '협의') + '\n' +
+            '- 라벨 디자인 무드: ' + preStyle + '\n' +
+            '- 체험 품목: ' + (preItem || '간장게장') + '\n';
+        }
+        if (banner) {
+          banner.textContent = '✓ 맞춤 라벨링 체험 설정(' + labelSummary + ')이 자동으로 입력되었습니다.';
+          banner.classList.add('is-visible');
+        }
       }
 
       // 3. Application Form Validation & Submission

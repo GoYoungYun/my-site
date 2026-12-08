@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>맞춤 라벨링(OEM/PB) 체험 | 오제이씨푸드</title>
+  <meta name="description" content="위탁으로 시작해, 사장님만의 단독 브랜드로 키우세요. 스토어 이름만 입력하면 오제이씨푸드 해산물 장류 패키지에 귀사 브랜드 라벨을 실시간으로 미리 체험해볼 수 있습니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpg" />
+  <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <style>
+    /* =========================================
+       Interactive OEM/PB Custom Labeling Studio
+    ========================================= */
+    .oem-studio-section {
+      background: linear-gradient(180deg, #F4F8FD 0%, #FFFFFF 100%);
+      padding: 76px 0 96px;
+    }
+
+    .studio-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    /* Left: Real-Time Product Package Mockup */
+    .mockup-stage {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-light);
+      border-radius: 24px;
+      padding: 46px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 44px rgba(30, 43, 92, 0.08);
+      overflow: hidden;
+    }
+
+    .mockup-stage-top {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .mockup-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F4F9FE;
+      border: 1px solid rgba(2, 132, 199, 0.24);
+      color: var(--brand-blue-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .mockup-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284C7;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.8);
+    }
+
+    .mockup-dish-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(30, 43, 92, 0.88);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Real Seafood Container Photo + 3D Label Canvas */
+    .package-photo-wrap {
+      position: relative;
+      width: min(450px, 88vw);
+      aspect-ratio: 1 / 1;
+      margin: -22px auto -12px;
+      overflow: hidden;
+      border-radius: 16px;
+      user-select: none;
+    }
+
+    .package-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .package-photo-wrap.is-rect-mode .package-photo-img,
+    .package-photo-wrap.is-rect-mode .label-wrap-canvas {
+      transform: scale(1.07);
+      transform-origin: 48% 50%;
+    }
+
+    .package-photo-wrap.is-rect-mode::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: inset 0 0 42px 26px #FFFFFF;
+    }
+
+    .label-wrap-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: 50% 66%;
+    }
+
+    .label-wrap-canvas.is-popping {
+      animation: stickerPop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .package-photo-wrap.is-rect-mode .label-wrap-canvas.is-popping {
+      animation: stickerPopRect 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(0.94); }
+      55% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes stickerPopRect {
+      0% { transform: scale(1.03); }
+      55% { transform: scale(1.095); }
+      100% { transform: scale(1.07); }
+    }
+
+    .mockup-spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mockup-spec-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #F6F9FD;
+      border: 1px solid var(--line-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    /* Right: Interactive Control Panel */
+    .control-panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-light);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 44px rgba(30, 43, 92, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .control-step {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-tint);
+      color: var(--brand-blue-dark);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .step-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .brand-input {
+      width: 100%;
+      padding: 15px 18px;
+      border: 2px solid var(--line-light);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #F9FBFE;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .brand-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-right: 2px;
+    }
+
+    .preset-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #F2F6FC;
+      border: 1px solid #D3DFEF;
+      color: var(--navy-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .preset-chip:hover {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Step 1: Container Type Selector (Round vs Rect) */
+    .pkg-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pkg-type-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--line-light);
+      background: #FFFFFF;
+      text-align: left;
+      transition: all 0.22s ease;
+    }
+
+    .pkg-type-btn:hover {
+      border-color: rgba(2, 132, 199, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .pkg-type-btn.is-active {
+      border-color: var(--brand-blue);
+      background: #F2F9FF;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
+    }
+
+    .pkg-type-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #F1F6FC;
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.22s ease;
+    }
+
+    .pkg-type-btn.is-active .pkg-type-icon {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+    }
+
+    .pkg-type-name {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .pkg-type-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* Step 2: 3 Label Mood Selector Cards */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mood-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--line-light);
+      background: #FFFFFF;
+      text-align: center;
+      transition: all 0.22s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: rgba(2, 132, 199, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .mood-btn.is-active {
+      border-color: var(--brand-blue);
+      background: #F2F9FF;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
+    }
+
+    .mood-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .mood-swatch.sw-black {
+      background: radial-gradient(circle at 30% 30%, #2D303A 0%, #101115 100%);
+      border: 2.5px solid #D8B162;
+    }
+
+    .mood-swatch.sw-blue {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E6F4FD 100%);
+      border: 2.5px solid #0284C7;
+    }
+
+    .mood-swatch.sw-beige {
+      background: linear-gradient(135deg, #FAF3E5 0%, #E4D2B2 100%);
+      border: 2.5px solid #8A6B4F;
+    }
+
+    .mood-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .mood-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* Step 4: All 7 Dish Toggle Buttons */
+    .dish-toggle-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dish-toggle-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-light);
+      background: #F8FAFD;
+      color: var(--navy-deep);
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .dish-toggle-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .dish-toggle-btn.is-active {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    /* Bottom Conversion CTA Bar */
+    .studio-cta-bar {
+      margin-top: 32px;
+      padding: 28px 34px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(0, 188, 232, 0.26) 0%, rgba(22, 32, 74, 0) 48%),
+        linear-gradient(135deg, #15204B 0%, #243875 56%, #0369A1 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 20px 44px rgba(18, 27, 61, 0.18);
+    }
+
+    .studio-cta-copy strong {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .studio-cta-copy span {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .studio-quote-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 16px 28px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--brand-blue-dark);
+      font-size: 1rem;
+      font-weight: 900;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      transition: transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .studio-quote-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 960px) {
+      .studio-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .oem-studio-section {
+        padding: 44px 0 72px;
+      }
+
+      .mockup-stage {
+        padding: 52px 14px 22px;
+      }
+
+      .package-photo-wrap {
+        width: min(350px, 88vw);
+        margin: -18px auto -10px;
+      }
+
+      .control-panel {
+        padding: 24px 18px;
+        gap: 22px;
+      }
+
+      .mood-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mood-btn {
+        flex-direction: row;
+        text-align: left;
+        padding: 12px 14px;
+      }
+
+      .dish-toggle-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+
+      .studio-cta-bar {
+        padding: 24px 20px;
+      }
+
+      .studio-quote-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Common Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="오제이씨푸드 홈으로 이동">
+        <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
+          <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+          <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+          <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+          <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+          <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+          <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+          <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+          <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+        </svg>
+      </a>
+
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <ul class="nav-links">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="about.html">원스톱 공정</a></li>
+          <li><a href="products.html">시그니처 6종</a></li>
+          <li><a href="oem.html" class="is-active" aria-current="page">맞춤 라벨링</a></li>
+          <li><a href="partners.html">셀러 입점 안내</a></li>
+        </ul>
+        <a href="tel:01024024950" class="header-cta" aria-label="전화 문의 010-2402-4950">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          010-2402-4950
+        </a>
+      </nav>
+
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="index.html">홈 <span>→</span></a></li>
+      <li><a href="about.html">원스톱 공정 <span>→</span></a></li>
+      <li><a href="products.html">시그니처 6종 <span>→</span></a></li>
+      <li><a href="oem.html" class="is-active" aria-current="page">맞춤 라벨링 <span>→</span></a></li>
+      <li><a href="partners.html">셀러 입점 안내 <span>→</span></a></li>
+    </ul>
+    <a href="tel:01024024950" class="mobile-tel">전화 문의하기 (010-2402-4950)</a>
+  </nav>
+
+  <main>
+    <!-- 1. Section Header Copy -->
+    <section class="subpage-hero">
+      <div class="container subpage-hero-inner">
+        <span class="subpage-kicker">소량 OEM · 맞춤 라벨링 지원</span>
+        <h1 class="subpage-title">위탁으로 시작해,<br />사장님만의 ‘단독 브랜드’로 키우세요.</h1>
+        <p class="subpage-desc">
+          스토어 이름만 입력해보세요. 경매부터 제조·포장까지 다 해드리는 오제이씨푸드 상품에 귀사의 브랜드 라벨을 콕! 붙여 출고해 드립니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Interactive OEM/PB Label Simulator -->
+    <section class="oem-studio-section" id="labelSimulator">
+      <div class="container">
+        <div class="studio-shell">
+          <!-- Left: Real-Time Product Mockup -->
+          <div class="mockup-stage">
+            <div class="mockup-stage-top">
+              <span class="mockup-live-pill">
+                <span class="mockup-live-dot" aria-hidden="true"></span>
+                실시간 라벨 미리보기
+              </span>
+              <span class="mockup-dish-pill" id="mockupStyleBadge">프리미엄 블랙&amp;골드</span>
+            </div>
+
+            <div class="package-photo-wrap" id="packagePhotoWrap" aria-label="브랜드 라벨 적용 패키지 미리보기">
+              <img src="simul/package.jpg" alt="오제이씨푸드 프리미엄 해산물 장류 용기" class="package-photo-img" id="packagePhotoImg" />
+
+              <!-- Real-time 3D Cylindrical / Rectangular Perspective Label Canvas -->
+              <canvas
+                id="labelWrapCanvas"
+                class="label-wrap-canvas"
+                width="1024"
+                height="1024"
+                aria-label="용기에 적용된 맞춤형 브랜드 라벨 미리보기"
+              ></canvas>
+            </div>
+
+            <div class="mockup-spec-strip" id="mockupSpecStrip">
+              <span class="mockup-spec-chip">✓ 방수 고급 유포지 스티커</span>
+              <span class="mockup-spec-chip">✓ 냉동·냉장 결로 번짐 ZERO</span>
+              <span class="mockup-spec-chip">✓ 귀사 로고·디자인 파일 인쇄 가능</span>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Control Panel -->
+          <div class="control-panel">
+            <!-- Step 1: Container Type Selector -->
+            <div class="control-step">
+              <div class="control-step-head">
+                <span class="step-tag">1단계</span>
+                <h2 class="step-heading">용기 타입 선택</h2>
+              </div>
+              <div class="pkg-type-grid" id="pkgTypeGrid" role="radiogroup" aria-label="용기 타입 선택">
+                <button type="button" class="pkg-type-btn is-active" data-pkg="round" data-pkg-name="라운드 용기" role="radio" aria-checked="true">
+                  <span class="pkg-type-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <ellipse cx="12" cy="7" rx="8" ry="3.2" stroke="currentColor" stroke-width="2"/>
+                      <path d="M4 7v9c0 2.2 3.6 4 8 4s8-1.8 8-4V7" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="pkg-type-name">라운드 용기</span>
+                    <span class="pkg-type-sub">투명 원형 · 방수 곡면 라벨</span>
+                  </span>
+                </button>
+
+                <button type="button" class="pkg-type-btn" data-pkg="rect" data-pkg-name="사각 용기" role="radio" aria-checked="false">
+                  <span class="pkg-type-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="6" width="18" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                      <path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="pkg-type-name">사각 용기</span>
+                    <span class="pkg-type-sub">블랙 실링 트레이 · 고급 띠지</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Store Name Input -->
+            <div class="control-step">
+              <div class="control-step-head">
+                <span class="step-tag">2단계</span>
+                <h2 class="step-heading">내 스토어명 입력</h2>
+              </div>
+              <input
+                type="text"
+                id="brandNameInput"
+                class="brand-input"
+                maxlength="16"
+                placeholder="예: 송도댁 밥도둑, 바다식탁 등 입력"
+                autocomplete="off"
+                aria-label="내 스토어명 입력"
+              />
+              <div class="preset-row">
+                <span class="preset-label">추천 예시:</span>
+                <button type="button" class="preset-chip" data-brand="연수댁 밥도둑">연수댁 밥도둑</button>
+                <button type="button" class="preset-chip" data-brand="서해안 만선장">서해안 만선장</button>
+                <button type="button" class="preset-chip" data-brand="프레시 마켓">프레시 마켓</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Label Design Mood -->
+            <div class="control-step">
+              <div class="control-step-head">
+                <span class="step-tag">3단계</span>
+                <h2 class="step-heading">라벨 디자인 무드 선택</h2>
+              </div>
+              <div class="mood-grid" id="moodGrid" role="radiogroup" aria-label="라벨 디자인 무드 선택">
+                <button type="button" class="mood-btn is-active" data-style="style-black-gold" data-style-name="프리미엄 블랙&골드" data-kicker="PREMIUM SEAFOOD" data-meta="산지직송 · 프리미엄 에디션" role="radio" aria-checked="true">
+                  <span class="mood-swatch sw-black" aria-hidden="true"></span>
+                  <span>
+                    <span class="mood-name">프리미엄 블랙&amp;골드</span><br />
+                    <span class="mood-sub">고급 선물세트 느낌</span>
+                  </span>
+                </button>
+
+                <button type="button" class="mood-btn" data-style="style-white-blue" data-style-name="깔끔한 화이트&블루" data-kicker="FRESH DIRECT" data-meta="초저온 급냉 · 위생 본사제조" role="radio" aria-checked="false">
+                  <span class="mood-swatch sw-blue" aria-hidden="true"></span>
+                  <span>
+                    <span class="mood-name">깔끔한 화이트&amp;블루</span><br />
+                    <span class="mood-sub">신선·위생 강조 느낌</span>
+                  </span>
+                </button>
+
+                <button type="button" class="mood-btn" data-style="style-hanji-beige" data-style-name="전통 한지 베이지" data-kicker="ARTISAN RECIPE" data-meta="비법 간장 숙성 · 수제 정성" role="radio" aria-checked="false">
+                  <span class="mood-swatch sw-beige" aria-hidden="true"></span>
+                  <span>
+                    <span class="mood-name">전통 한지 베이지</span><br />
+                    <span class="mood-sub">수제 장인 느낌</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Dish Toggle -->
+            <div class="control-step">
+              <div class="control-step-head">
+                <span class="step-tag">4단계</span>
+                <h2 class="step-heading">품목 선택</h2>
+              </div>
+              <div class="dish-toggle-grid" id="dishToggleGrid" role="radiogroup" aria-label="품목 선택">
+                <button type="button" class="dish-toggle-btn is-active" data-dish="간장게장" data-pac="simul/package/pac_soycrab.jpg" role="radio" aria-checked="true">간장게장</button>
+                <button type="button" class="dish-toggle-btn" data-dish="양념게장" data-pac="simul/package/pac_saucecrab.jpg" role="radio" aria-checked="false">양념게장</button>
+                <button type="button" class="dish-toggle-btn" data-dish="간장새우장" data-pac="simul/package/pac_shrimp.jpg" role="radio" aria-checked="false">간장새우장</button>
+                <button type="button" class="dish-toggle-btn" data-dish="양념새우장" data-pac="simul/package/pac_sauceshrimp.jpg" role="radio" aria-checked="false">양념새우장</button>
+                <button type="button" class="dish-toggle-btn" data-dish="연어장" data-pac="simul/package/pac_salmon.jpg" role="radio" aria-checked="false">연어장</button>
+                <button type="button" class="dish-toggle-btn" data-dish="가리비 부추무침" data-pac="simul/package/pac_garibi.jpg" role="radio" aria-checked="false">가리비 부추무침</button>
+                <button type="button" class="dish-toggle-btn" data-dish="꼬막장" data-pac="simul/package/pac_kkoma.jpg" role="radio" aria-checked="false">꼬막장</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Bottom Conversion CTA Bar -->
+        <div class="studio-cta-bar">
+          <div class="studio-cta-copy">
+            <strong>소량 라벨링부터 전용 패키지 제작까지, 1:1 전담 매니저가 안내해 드립니다.</strong>
+            <span id="studioCtaPreview">현재 설정: 귀사의 브랜드명 · 프리미엄 블랙&amp;골드 · 간장게장</span>
+          </div>
+          <a href="partners.html#applyForm" class="studio-quote-btn" id="oemQuoteCtaBtn">
+            <span>이 라벨 그대로 도매·OEM 견적 받기</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Common Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-row">
+          <span class="footer-brand">오제이씨푸드 (OJ SEAFOOD)</span>
+        </div>
+        <nav class="footer-nav" aria-label="푸터 메뉴">
+          <a href="index.html">홈</a>
+          <a href="about.html">원스톱 공정</a>
+          <a href="products.html">시그니처 6종</a>
+          <a href="oem.html">맞춤 라벨링</a>
+          <a href="partners.html">셀러 입점 안내</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>대표: 여지수</span>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span>연락처: <a href="tel:01024024950">010-2402-4950</a></span>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span>
+          주소:
+          <a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228" target="_blank" rel="noopener noreferrer">인천 서해구 가좌동 178-228</a>
+        </span>
+      </div>
+      <p class="footer-copy">COPYRIGHT &copy; 오제이씨푸드. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <!-- Common Dual Floating CTA Dock -->
+  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="셀러 빠른 문의 및 도매가 신청">
+    <div class="floating-kakao-wrap">
+      <span class="floating-kakao-tooltip" role="tooltip">카톡 빠른 문의</span>
+      <button type="button" class="floating-kakao-btn" id="kakaoQuickBtn" aria-label="카카오톡 빠른 단가 및 입점 문의">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="floating-seller-cta">
+      <div class="floating-benefit-bubble" aria-hidden="true">
+        <span class="floating-benefit-dot"></span>
+        <span><strong>상세페이지·움짤</strong> 무료제공</span>
+      </div>
+
+      <a href="partners.html#applyForm" class="floating-main-btn" id="floatingMainCtaBtn">
+        <span class="floating-main-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="floating-main-copy">
+          <span class="floating-main-title">도매 공급가 · 마진표 받기</span>
+          <span class="floating-main-sub">사입 0원 · 당일 직배송</span>
+        </span>
+        <span class="floating-main-arrow" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Common Kakao Quick Consultation Modal -->
+  <div class="site-modal-backdrop" id="kakaoModal" role="dialog" aria-modal="true" aria-labelledby="kakaoModalTitle" aria-hidden="true">
+    <div class="site-modal-dialog">
+      <div class="site-modal-header">
+        <span class="site-modal-badge">KAKAO · 빠른 상담</span>
+        <h3 class="site-modal-title" id="kakaoModalTitle">오제이씨푸드 빠른 단가 · 입점 상담</h3>
+        <button type="button" class="site-modal-close" id="closeKakaoModalBtn" aria-label="창 닫기">&times;</button>
+      </div>
+      <div class="site-modal-body">
+        <p style="font-size:0.94rem;color:#5A647B;line-height:1.68;">
+          <strong style="color:#1E2B5C;">24시간 연중무휴 본사 직영 상담</strong><br />
+          도매 공급가표, 예상 마진율, 맞춤 라벨링(OEM/PB) 조건 등 궁금한 점을 편하신 채널로 바로 문의해 주세요.
+        </p>
+        <div class="modal-action-stack">
+          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20OEM%20%EB%AC%B8%EC%9D%98%5D%20%EB%A7%9E%EC%B6%A4%20%EB%9D%BC%EB%B2%A8%EB%A7%81%20%EB%B0%8F%20%EB%8F%84%EB%A7%A4%EA%B0%80%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
+          <a href="tel:01024024950" class="modal-action-btn is-blue">010-2402-4950 바로 전화 연결</a>
+          <a href="partners.html#applyForm" class="modal-action-btn is-outline">도매 공급가 · 마진표 신청 폼 이동 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/site.js"></script>
+  <script>
+    (function () {
+      const pkgBtns = Array.from(document.querySelectorAll('#pkgTypeGrid .pkg-type-btn'));
+      const brandInput = document.getElementById('brandNameInput');
+      const presetBtns = Array.from(document.querySelectorAll('.preset-chip'));
+      const moodBtns = Array.from(document.querySelectorAll('#moodGrid .mood-btn'));
+      const dishBtns = Array.from(document.querySelectorAll('#dishToggleGrid .dish-toggle-btn'));
+
+      const packagePhotoWrap = document.getElementById('packagePhotoWrap');
+      const packagePhotoImg = document.getElementById('packagePhotoImg');
+      const canvas = document.getElementById('labelWrapCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const mockupStyleBadge = document.getElementById('mockupStyleBadge');
+      const mockupSpecStrip = document.getElementById('mockupSpecStrip');
+      const studioCtaPreview = document.getElementById('studioCtaPreview');
+      const oemQuoteCtaBtn = document.getElementById('oemQuoteCtaBtn');
+
+      const ROUND_BASE_SRC = 'simul/package.jpg';
+
+      // High-res offscreen flat canvases
+      const flatCanvas = document.createElement('canvas');
+      flatCanvas.width = 1120;
+      flatCanvas.height = 420;
+      const fctx = flatCanvas.getContext('2d');
+
+      const rectTopCanvas = document.createElement('canvas');
+      rectTopCanvas.width = 640;
+      rectTopCanvas.height = 900;
+      const rtctx = rectTopCanvas.getContext('2d');
+
+      const rectFrontCanvas = document.createElement('canvas');
+      rectFrontCanvas.width = 640;
+      rectFrontCanvas.height = 280;
+      const rfctx = rectFrontCanvas.getContext('2d');
+
+      const state = {
+        pkgType: 'round',
+        pkgName: '라운드 용기',
+        brand: '',
+        styleClass: 'style-black-gold',
+        styleName: '프리미엄 블랙&골드',
+        kicker: 'PREMIUM SEAFOOD',
+        meta: '산지직송 · 프리미엄 에디션',
+        dish: '간장게장',
+        pacSrc: 'simul/package/pac_soycrab.jpg'
+      };
+
+      // Preload all 7 real packaged food images from simul/package/
+      const pacImages = {};
+      dishBtns.forEach(function (btn) {
+        const src = btn.getAttribute('data-pac');
+        if (!src) return;
+        const img = new Image();
+        img.onload = function () {
+          if (state.pacSrc === src) renderCurrentMockup();
+        };
+        img.src = src;
+        pacImages[src] = img;
+      });
+
+      // Extract clean center seafood texture from simul/package/pac_*.png (no black tray walls)
+      function drawPacFoodCore(targetCtx, img, dx, dy, dw, dh, zoom) {
+        if (!img || !img.complete || !img.naturalWidth) return;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        // Center food area inside the isometric tray sits around x=50%, y=49%
+        const z = zoom || 1.0;
+        const cropW = iw * (0.42 / z);
+        const cropH = ih * (0.30 / z);
+        const sx = iw * 0.50 - cropW * 0.5;
+        const sy = ih * 0.49 - cropH * 0.5;
+        targetCtx.drawImage(img, sx, sy, cropW, cropH, dx, dy, dw, dh);
+      }
+
+      function roundRectPath(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      // Draw crisp flat waterproof label artwork
+      function drawFlatLabel() {
+        const W = flatCanvas.width;
+        const H = flatCanvas.height;
+        const brandText = state.brand || '귀사의 브랜드명';
+
+        fctx.clearRect(0, 0, W, H);
+        fctx.save();
+        roundRectPath(fctx, 4, 4, W - 8, H - 8, 22);
+        fctx.clip();
+
+        if (state.styleClass === 'style-black-gold') {
+          const bg = fctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#23252D');
+          bg.addColorStop(0.5, '#15161B');
+          bg.addColorStop(1, '#0C0D11');
+          fctx.fillStyle = bg;
+          fctx.fillRect(0, 0, W, H);
+
+          // Metallic gold outer & inner frames
+          fctx.strokeStyle = '#C9A152';
+          fctx.lineWidth = 6;
+          roundRectPath(fctx, 7, 7, W - 14, H - 14, 20);
+          fctx.stroke();
+
+          fctx.strokeStyle = 'rgba(231, 197, 122, 0.42)';
+          fctx.lineWidth = 2.2;
+          roundRectPath(fctx, 22, 22, W - 44, H - 44, 14);
+          fctx.stroke();
+
+          // Subtle ornamental side lines (looks ultra-authentic when wrapping around sides!)
+          fctx.strokeStyle = 'rgba(231, 197, 122, 0.25)';
+          fctx.lineWidth = 1.6;
+          fctx.beginPath();
+          fctx.moveTo(64, H * 0.5); fctx.lineTo(195, H * 0.5);
+          fctx.moveTo(W - 195, H * 0.5); fctx.lineTo(W - 64, H * 0.5);
+          fctx.stroke();
+
+          // Side vertical origin marks (wrap cleanly onto curved tub edges)
+          fctx.fillStyle = 'rgba(231, 197, 122, 0.62)';
+          fctx.font = '700 18px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.textAlign = 'center';
+          fctx.fillText('100% 산지직송', 128, H * 0.44);
+          fctx.fillText('HACCP 제조', 128, H * 0.59);
+          fctx.fillText('냉동 -18℃ 보관', W - 128, H * 0.44);
+          fctx.fillText('당일 보냉출고', W - 128, H * 0.59);
+
+          // Top kicker
+          fctx.fillStyle = '#E0BB6E';
+          fctx.font = '800 22px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.fillText(state.kicker, W / 2, 84);
+
+          // Brand Name
+          const fontSize = brandText.length > 11 ? 64 : (brandText.length > 8 ? 74 : 84);
+          fctx.fillStyle = '#F8E0A6';
+          fctx.font = '900 ' + fontSize + 'px Georgia, "AppleMyungjo", "Batang", serif';
+          fctx.fillText(brandText, W / 2, 186);
+
+          // Divider
+          fctx.fillStyle = 'rgba(231, 197, 122, 0.52)';
+          fctx.fillRect(W / 2 - 48, 214, 96, 2.5);
+
+          // Product Pill
+          fctx.font = '800 34px "Pretendard Variable", Pretendard, sans-serif';
+          const pw = Math.max(196, fctx.measureText(state.dish).width + 64);
+          const ph = 56;
+          roundRectPath(fctx, W / 2 - pw / 2, 240, pw, ph, 28);
+          fctx.fillStyle = 'rgba(216, 177, 98, 0.18)';
+          fctx.fill();
+          fctx.strokeStyle = 'rgba(231, 197, 122, 0.65)';
+          fctx.lineWidth = 2.4;
+          fctx.stroke();
+          fctx.fillStyle = '#FCECC0';
+          fctx.textBaseline = 'middle';
+          fctx.fillText(state.dish, W / 2, 240 + ph / 2 + 1);
+          fctx.textBaseline = 'alphabetic';
+
+          // Bottom Meta
+          fctx.fillStyle = 'rgba(231, 197, 122, 0.72)';
+          fctx.font = '700 21px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.fillText(state.meta, W / 2, 350);
+
+        } else if (state.styleClass === 'style-white-blue') {
+          const bg = fctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#FFFFFF');
+          bg.addColorStop(1, '#F1F8FE');
+          fctx.fillStyle = bg;
+          fctx.fillRect(0, 0, W, H);
+
+          // Clean brand-blue top & bottom accent bands
+          const barGrad = fctx.createLinearGradient(0, 0, W, 0);
+          barGrad.addColorStop(0, '#485DAB');
+          barGrad.addColorStop(0.5, '#0284C7');
+          barGrad.addColorStop(1, '#00BCE8');
+          fctx.fillStyle = barGrad;
+          fctx.fillRect(0, 0, W, 16);
+          fctx.fillRect(0, H - 16, W, 16);
+
+          // Inner blue hairline border
+          fctx.strokeStyle = 'rgba(2, 132, 199, 0.28)';
+          fctx.lineWidth = 2.4;
+          roundRectPath(fctx, 20, 28, W - 40, H - 56, 14);
+          fctx.stroke();
+
+          // Side hygiene badges
+          fctx.fillStyle = '#5A76A8';
+          fctx.font = '800 18px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.textAlign = 'center';
+          fctx.fillText('FRESH SEAFOOD', 132, H * 0.44);
+          fctx.fillText('초저온 급냉선도', 132, H * 0.58);
+          fctx.fillText('SANITARY PACK', W - 132, H * 0.44);
+          fctx.fillText('보냉 3중 직배송', W - 132, H * 0.58);
+
+          // Top Kicker
+          fctx.fillStyle = '#0284C7';
+          fctx.font = '800 22px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.fillText(state.kicker, W / 2, 86);
+
+          // Brand Name
+          const fontSize = brandText.length > 11 ? 66 : (brandText.length > 8 ? 76 : 86);
+          fctx.fillStyle = '#162452';
+          fctx.font = '900 ' + fontSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.fillText(brandText, W / 2, 188);
+
+          // Blue pill for dish
+          fctx.font = '800 34px "Pretendard Variable", Pretendard, sans-serif';
+          const pw = Math.max(200, fctx.measureText(state.dish).width + 68);
+          const ph = 56;
+          roundRectPath(fctx, W / 2 - pw / 2, 224, pw, ph, 28);
+          fctx.fillStyle = barGrad;
+          fctx.fill();
+          fctx.fillStyle = '#FFFFFF';
+          fctx.textBaseline = 'middle';
+          fctx.fillText(state.dish, W / 2, 224 + ph / 2 + 1);
+          fctx.textBaseline = 'alphabetic';
+
+          // Meta
+          fctx.fillStyle = '#485DAB';
+          fctx.font = '700 22px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.fillText(state.meta, W / 2, 342);
+
+        } else {
+          // 전통 한지 베이지
+          const bg = fctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#FBF6EC');
+          bg.addColorStop(0.55, '#F1E6D2');
+          bg.addColorStop(1, '#E5D5B8');
+          fctx.fillStyle = bg;
+          fctx.fillRect(0, 0, W, H);
+
+          // Subtle hanji fiber lines
+          fctx.strokeStyle = 'rgba(122, 92, 62, 0.06)';
+          fctx.lineWidth = 2;
+          for (let i = -H; i < W + H; i += 18) {
+            fctx.beginPath();
+            fctx.moveTo(i, 0);
+            fctx.lineTo(i + H * 0.45, H);
+            fctx.stroke();
+          }
+
+          // Traditional double brown border
+          fctx.strokeStyle = '#7E5E42';
+          fctx.lineWidth = 6;
+          roundRectPath(fctx, 8, 8, W - 16, H - 16, 18);
+          fctx.stroke();
+
+          fctx.strokeStyle = 'rgba(92, 66, 44, 0.42)';
+          fctx.lineWidth = 2.2;
+          roundRectPath(fctx, 24, 24, W - 48, H - 48, 12);
+          fctx.stroke();
+
+          // Side artisanal notes
+          fctx.fillStyle = 'rgba(74, 53, 37, 0.68)';
+          fctx.font = '700 18px Georgia, "AppleMyungjo", serif';
+          fctx.textAlign = 'center';
+          fctx.fillText('수제 비법숙성', 132, H * 0.45);
+          fctx.fillText('정성 한 상', 132, H * 0.59);
+          fctx.fillText('산지 엄선원물', W - 132, H * 0.45);
+          fctx.fillText('전통 장맛', W - 132, H * 0.59);
+
+          // Vermilion traditional stamp (特)
+          roundRectPath(fctx, W / 2 - 22, 46, 44, 44, 7);
+          fctx.strokeStyle = '#B8372C';
+          fctx.lineWidth = 3;
+          fctx.stroke();
+          fctx.fillStyle = '#B8372C';
+          fctx.font = '900 24px Georgia, "AppleMyungjo", serif';
+          fctx.textBaseline = 'middle';
+          fctx.fillText('特', W / 2, 69);
+          fctx.textBaseline = 'alphabetic';
+
+          // Brand Name
+          const fontSize = brandText.length > 11 ? 64 : (brandText.length > 8 ? 74 : 84);
+          fctx.fillStyle = '#2C1D12';
+          fctx.font = '900 ' + fontSize + 'px Georgia, "AppleMyungjo", "Batang", serif';
+          fctx.fillText(brandText, W / 2, 188);
+
+          // Divider
+          fctx.fillStyle = 'rgba(74, 53, 37, 0.42)';
+          fctx.fillRect(W / 2 - 48, 214, 96, 2.5);
+
+          // Dish pill
+          fctx.font = '800 34px "Pretendard Variable", Pretendard, sans-serif';
+          const pw = Math.max(196, fctx.measureText(state.dish).width + 64);
+          const ph = 56;
+          roundRectPath(fctx, W / 2 - pw / 2, 238, pw, ph, 28);
+          fctx.fillStyle = 'rgba(74, 53, 37, 0.11)';
+          fctx.fill();
+          fctx.strokeStyle = 'rgba(74, 53, 37, 0.42)';
+          fctx.lineWidth = 2.2;
+          fctx.stroke();
+          fctx.fillStyle = '#362316';
+          fctx.textBaseline = 'middle';
+          fctx.fillText(state.dish, W / 2, 238 + ph / 2 + 1);
+          fctx.textBaseline = 'alphabetic';
+
+          // Bottom Meta
+          fctx.fillStyle = 'rgba(74, 53, 37, 0.74)';
+          fctx.font = '700 21px "Pretendard Variable", Pretendard, sans-serif';
+          fctx.fillText(state.meta, W / 2, 350);
+        }
+
+        fctx.restore();
+      }
+
+      // Draw selected pac_* seafood cleanly recessed inside the translucent round tub (tasteful headroom, not overstuffed)
+      function drawRoundTubContents(CW, CH) {
+        // Keep the original studio soy-crab photo untouched when 간장게장 is selected
+        if (state.dish === '간장게장') return;
+        const foodImg = pacImages[state.pacSrc];
+        if (!foodImg || !foodImg.complete || !foodImg.naturalWidth) return;
+
+        // 1. Lower translucent tub body (softly tinted marinade & seafood depth behind smoky plastic)
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0.186 * CW, 0.480 * CH);
+        ctx.lineTo(0.214 * CW, 0.725 * CH);
+        ctx.quadraticCurveTo(0.245 * CW, 0.852 * CH, 0.502 * CW, 0.858 * CH);
+        ctx.quadraticCurveTo(0.758 * CW, 0.852 * CH, 0.788 * CW, 0.725 * CH);
+        ctx.lineTo(0.816 * CW, 0.480 * CH);
+        ctx.quadraticCurveTo(0.502 * CW, 0.585 * CH, 0.186 * CW, 0.480 * CH);
+        ctx.closePath();
+        ctx.clip();
+
+        // Dark marinade base first so no stray original crab shows through
+        ctx.fillStyle = '#241811';
+        ctx.fillRect(0.16 * CW, 0.44 * CH, 0.68 * CW, 0.44 * CH);
+
+        ctx.globalAlpha = 0.82;
+        drawPacFoodCore(ctx, foodImg, 0.17 * CW, 0.46 * CH, 0.66 * CW, 0.40 * CH, 0.96);
+        ctx.globalAlpha = 1.0;
+
+        // Translucent plastic wall depth + curved rim speculars
+        const bodyShade = ctx.createLinearGradient(0.18 * CW, 0, 0.82 * CW, 0);
+        bodyShade.addColorStop(0.0, 'rgba(18, 12, 8, 0.58)');
+        bodyShade.addColorStop(0.12, 'rgba(255, 255, 255, 0.15)');
+        bodyShade.addColorStop(0.28, 'rgba(18, 12, 8, 0.24)');
+        bodyShade.addColorStop(0.50, 'rgba(24, 16, 10, 0.30)');
+        bodyShade.addColorStop(0.76, 'rgba(255, 255, 255, 0.11)');
+        bodyShade.addColorStop(0.90, 'rgba(18, 12, 8, 0.40)');
+        bodyShade.addColorStop(1.0, 'rgba(12, 8, 6, 0.64)');
+        ctx.fillStyle = bodyShade;
+        ctx.fillRect(0.16 * CW, 0.44 * CH, 0.68 * CW, 0.44 * CH);
+
+        const botOccl = ctx.createLinearGradient(0, 0.48 * CH, 0, 0.86 * CH);
+        botOccl.addColorStop(0.0, 'rgba(255, 255, 255, 0.22)');
+        botOccl.addColorStop(0.16, 'rgba(0, 0, 0, 0.08)');
+        botOccl.addColorStop(0.76, 'rgba(0, 0, 0, 0.28)');
+        botOccl.addColorStop(1.0, 'rgba(0, 0, 0, 0.54)');
+        ctx.fillStyle = botOccl;
+        ctx.fillRect(0.16 * CW, 0.44 * CH, 0.68 * CW, 0.44 * CH);
+        ctx.restore();
+
+        // 2. Upper mouth opening — seamless food surface with realistic subtle frosted plastic rim (no awkward empty gap)
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(0.502 * CW, 0.380 * CH, 0.314 * CW, 0.114 * CH, 0, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        // Soft milky-white frosted back inner wall (matches the exact translucent plastic of simul/package.jpg)
+        const backWall = ctx.createLinearGradient(0, 0.264 * CH, 0, 0.345 * CH);
+        backWall.addColorStop(0.0, 'rgba(242, 244, 246, 0.96)');
+        backWall.addColorStop(0.45, 'rgba(230, 232, 235, 0.92)');
+        backWall.addColorStop(0.85, 'rgba(182, 168, 158, 0.78)');
+        backWall.addColorStop(1.0, 'rgba(72, 46, 32, 0.92)');
+        ctx.fillStyle = backWall;
+        ctx.fillRect(0.17 * CW, 0.26 * CH, 0.66 * CW, 0.24 * CH);
+
+        // Draw food into an offscreen buffer with a soft feathered top edge so there is ZERO harsh cut line
+        const mouthBuf = document.createElement('canvas');
+        mouthBuf.width = CW;
+        mouthBuf.height = CH;
+        const mctx = mouthBuf.getContext('2d');
+        mctx.save();
+        mctx.beginPath();
+        mctx.ellipse(0.502 * CW, 0.392 * CH, 0.310 * CW, 0.105 * CH, 0, 0, Math.PI * 2);
+        mctx.closePath();
+        mctx.clip();
+        drawPacFoodCore(mctx, foodImg, 0.18 * CW, 0.275 * CH, 0.64 * CW, 0.24 * CH, 0.96);
+
+        // Soft warm depth shading along the outer edge where seafood meets the clear container wall
+        const poolShade = mctx.createRadialGradient(
+          0.502 * CW, 0.398 * CH, 0.15 * CW,
+          0.502 * CW, 0.392 * CH, 0.315 * CW
+        );
+        poolShade.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+        poolShade.addColorStop(0.70, 'rgba(0, 0, 0, 0.05)');
+        poolShade.addColorStop(0.92, 'rgba(38, 22, 14, 0.34)');
+        poolShade.addColorStop(1.0, 'rgba(220, 224, 228, 0.45)');
+        mctx.fillStyle = poolShade;
+        mctx.fillRect(0.17 * CW, 0.27 * CH, 0.66 * CW, 0.25 * CH);
+        mctx.restore();
+
+        // Feather only the very top back meniscus softly into the frosted plastic rim
+        mctx.save();
+        mctx.globalCompositeOperation = 'destination-in';
+        const featherMask = mctx.createLinearGradient(0, 0.280 * CH, 0, 0.312 * CH);
+        featherMask.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+        featherMask.addColorStop(0.45, 'rgba(0, 0, 0, 0.72)');
+        featherMask.addColorStop(1.0, 'rgba(0, 0, 0, 1)');
+        mctx.fillStyle = featherMask;
+        mctx.fillRect(0, 0, CW, CH);
+        mctx.restore();
+
+        ctx.drawImage(mouthBuf, 0, 0);
+
+        // Translucent plastic lid gloss & soft rim condensation sheen across the whole opening
+        const lidGloss = ctx.createLinearGradient(0.20 * CW, 0.26 * CH, 0.80 * CW, 0.49 * CH);
+        lidGloss.addColorStop(0.0, 'rgba(255, 255, 255, 0.32)');
+        lidGloss.addColorStop(0.24, 'rgba(255, 255, 255, 0.10)');
+        lidGloss.addColorStop(0.58, 'rgba(255, 255, 255, 0.02)');
+        lidGloss.addColorStop(0.86, 'rgba(255, 255, 255, 0.08)');
+        lidGloss.addColorStop(1.0, 'rgba(255, 255, 255, 0.24)');
+        ctx.fillStyle = lidGloss;
+        ctx.fillRect(0.17 * CW, 0.25 * CH, 0.66 * CW, 0.26 * CH);
+
+        // Subtle curved translucent inner rim highlight
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(0.502 * CW, 0.380 * CH, 0.312 * CW, 0.112 * CH, 0, 0.12, Math.PI - 0.12);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Project flat label onto the exact tapered cylindrical front wall of simul/package.jpg
+      function renderWrappedLabel() {
+        if (!ctx) return;
+        drawFlatLabel();
+
+        const CW = canvas.width;
+        const CH = canvas.height;
+        const FW = flatCanvas.width;
+        const FH = flatCanvas.height;
+
+        ctx.clearRect(0, 0, CW, CH);
+
+        // Composite live dish contents inside the round tub first
+        drawRoundTubContents(CW, CH);
+
+        // Exact calibrated tapered-cylinder parameters matching simul/package.jpg (2048x2048)
+        const cx = 0.502 * CW;
+        const rTop = 0.312 * CW;     // container wall radius at label top
+        const rBot = 0.281 * CW;     // inward tapered radius at label bottom
+        const yTopBase = 0.440 * CH; // ellipse center Y at label top
+        const yBotBase = 0.680 * CH; // ellipse center Y at label bottom
+        const ryTop = 0.132 * CH;    // elliptical smile-curve drop at label top
+        const ryBot = 0.120 * CH;    // elliptical smile-curve drop at label bottom
+        const maxAngle = 1.18;       // +-67.6 deg wrap around front curved body
+
+        function ptTop(theta) {
+          return {
+            x: cx + rTop * Math.sin(theta),
+            y: yTopBase + ryTop * Math.cos(theta)
+          };
+        }
+
+        function ptBot(theta) {
+          return {
+            x: cx + rBot * Math.sin(theta),
+            y: yBotBase + ryBot * Math.cos(theta)
+          };
+        }
+
+        // First render subtle curved drop shadow under the wrapped sticker
+        ctx.save();
+        ctx.beginPath();
+        const shadowSegs = 48;
+        for (let i = 0; i <= shadowSegs; i++) {
+          const th = -maxAngle + (2 * maxAngle * i) / shadowSegs;
+          const p = ptTop(th);
+          if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        }
+        for (let i = shadowSegs; i >= 0; i--) {
+          const th = -maxAngle + (2 * maxAngle * i) / shadowSegs;
+          const p = ptBot(th);
+          ctx.lineTo(p.x, p.y);
+        }
+        ctx.closePath();
+        ctx.shadowColor = 'rgba(10, 14, 24, 0.34)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        ctx.fill();
+        ctx.restore();
+
+        // Render 160 tapered, curved vertical slices with true sin(theta) foreshortening
+        const N = 160;
+        const offscreenWrap = document.createElement('canvas');
+        offscreenWrap.width = CW;
+        offscreenWrap.height = CH;
+        const wctx = offscreenWrap.getContext('2d');
+        wctx.imageSmoothingEnabled = true;
+        wctx.imageSmoothingQuality = 'high';
+
+        for (let i = 0; i < N; i++) {
+          const u0 = i / N;
+          const u1 = (i + 1) / N;
+          const th0 = -maxAngle + 2 * maxAngle * u0;
+          const th1 = -maxAngle + 2 * maxAngle * u1;
+
+          const tl = ptTop(th0);
+          const tr = ptTop(th1);
+          const bl = ptBot(th0);
+          const br = ptBot(th1);
+
+          // Tiny horizontal pad (+0.7px) prevents sub-pixel hairline seams between slices
+          const dxTop = tr.x - tl.x;
+          const dyTop = tr.y - tl.y;
+          const dxBot = br.x - bl.x;
+          const dyBot = br.y - bl.y;
+          const pad = i < N - 1 ? 0.12 : 0;
+
+          wctx.save();
+          wctx.beginPath();
+          wctx.moveTo(tl.x, tl.y);
+          wctx.lineTo(tr.x + dxTop * pad, tr.y + dyTop * pad);
+          wctx.lineTo(br.x + dxBot * pad, br.y + dyBot * pad);
+          wctx.lineTo(bl.x, bl.y);
+          wctx.closePath();
+          wctx.clip();
+
+          // Exact affine warp of slice [u0*FW .. u1*FW, 0..FH] onto tapered quad
+          const sx = u0 * FW;
+          const sw = (u1 - u0) * FW;
+          wctx.setTransform(
+            (dxTop * (1 + pad)),
+            (dyTop * (1 + pad)),
+            (bl.x - tl.x),
+            (bl.y - tl.y),
+            tl.x,
+            tl.y
+          );
+          wctx.drawImage(flatCanvas, sx, 0, sw, FH, 0, 0, 1, 1);
+          wctx.restore();
+        }
+
+        // Apply realistic 3D cylindrical studio lighting & glossy plastic wrap highlight
+        wctx.save();
+        wctx.globalCompositeOperation = 'source-atop';
+        const leftX = cx - rTop * Math.sin(maxAngle);
+        const rightX = cx + rTop * Math.sin(maxAngle);
+        const shade = wctx.createLinearGradient(leftX, 0, rightX, 0);
+        shade.addColorStop(0.0, 'rgba(8, 12, 22, 0.42)');
+        shade.addColorStop(0.14, 'rgba(8, 12, 22, 0.16)');
+        shade.addColorStop(0.30, 'rgba(255, 255, 255, 0.14)');
+        shade.addColorStop(0.42, 'rgba(255, 255, 255, 0.04)');
+        shade.addColorStop(0.68, 'rgba(255, 255, 255, 0.02)');
+        shade.addColorStop(0.86, 'rgba(8, 12, 22, 0.18)');
+        shade.addColorStop(1.0, 'rgba(8, 12, 22, 0.46)');
+        wctx.fillStyle = shade;
+        wctx.fillRect(0, 0, CW, CH);
+
+        // Subtle vertical top-to-bottom ambient occlusion under the lid rim
+        const vShade = wctx.createLinearGradient(0, yTopBase + ryTop * 0.4, 0, yBotBase + ryBot);
+        vShade.addColorStop(0.0, 'rgba(0, 0, 0, 0.16)');
+        vShade.addColorStop(0.14, 'rgba(0, 0, 0, 0)');
+        vShade.addColorStop(0.86, 'rgba(0, 0, 0, 0)');
+        vShade.addColorStop(1.0, 'rgba(0, 0, 0, 0.18)');
+        wctx.fillStyle = vShade;
+        wctx.fillRect(0, 0, CW, CH);
+        wctx.restore();
+
+        ctx.drawImage(offscreenWrap, 0, 0);
+      }
+
+      // Draw crisp sleeve artwork for Isometric Sealed Black Tray (simul/package/pac_*.png)
+      function drawRectSleeveArtwork() {
+        const brandText = state.brand || '귀사의 브랜드명';
+        const TW = rectTopCanvas.width;
+        const TH = rectTopCanvas.height;
+        const FW = rectFrontCanvas.width;
+        const FH = rectFrontCanvas.height;
+
+        rtctx.clearRect(0, 0, TW, TH);
+        rfctx.clearRect(0, 0, FW, FH);
+
+        if (state.styleClass === 'style-black-gold') {
+          const tbg = rtctx.createLinearGradient(0, 0, 0, TH);
+          tbg.addColorStop(0, '#24262E');
+          tbg.addColorStop(0.55, '#16171C');
+          tbg.addColorStop(1, '#0F1014');
+          rtctx.fillStyle = tbg;
+          rtctx.fillRect(0, 0, TW, TH);
+
+          rtctx.fillStyle = '#C9A152';
+          rtctx.fillRect(0, 0, 12, TH);
+          rtctx.fillRect(TW - 12, 0, 12, TH);
+          rtctx.strokeStyle = 'rgba(231, 197, 122, 0.42)';
+          rtctx.lineWidth = 3;
+          rtctx.strokeRect(32, 34, TW - 64, TH - 68);
+
+          rtctx.fillStyle = '#E0BB6E';
+          rtctx.font = '800 24px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.textAlign = 'center';
+          rtctx.fillText(state.kicker, TW / 2, 230);
+
+          const fs = brandText.length > 10 ? 54 : (brandText.length > 7 ? 64 : 74);
+          rtctx.fillStyle = '#F8E0A6';
+          rtctx.font = '900 ' + fs + 'px Georgia, "AppleMyungjo", "Batang", serif';
+          rtctx.fillText(brandText, TW / 2, 380);
+
+          rtctx.fillStyle = 'rgba(231, 197, 122, 0.52)';
+          rtctx.fillRect(TW / 2 - 58, 424, 116, 3);
+
+          rtctx.font = '800 36px "Pretendard Variable", Pretendard, sans-serif';
+          const pw = Math.max(220, Math.min(TW - 96, rtctx.measureText(state.dish).width + 72));
+          const ph = 66;
+          roundRectPath(rtctx, TW / 2 - pw / 2, 474, pw, ph, 33);
+          rtctx.fillStyle = 'rgba(216, 177, 98, 0.18)';
+          rtctx.fill();
+          rtctx.strokeStyle = 'rgba(231, 197, 122, 0.68)';
+          rtctx.lineWidth = 2.6;
+          rtctx.stroke();
+          rtctx.fillStyle = '#FCECC0';
+          rtctx.textBaseline = 'middle';
+          rtctx.fillText(state.dish, TW / 2, 474 + ph / 2 + 1);
+          rtctx.textBaseline = 'alphabetic';
+
+          rtctx.fillStyle = 'rgba(231, 197, 122, 0.72)';
+          rtctx.font = '700 23px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.fillText(state.meta, TW / 2, 640);
+          rtctx.fillStyle = 'rgba(231, 197, 122, 0.5)';
+          rtctx.font = '700 20px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.fillText('100% 산지직송 · HACCP 제조', TW / 2, 700);
+
+          // Front folded wall
+          rfctx.fillStyle = '#121318';
+          rfctx.fillRect(0, 0, FW, FH);
+          rfctx.fillStyle = '#C9A152';
+          rfctx.fillRect(0, 0, 12, FH);
+          rfctx.fillRect(FW - 12, 0, 12, FH);
+          rfctx.fillRect(0, FH - 12, FW, 12);
+          rfctx.fillStyle = '#F6DC9D';
+          rfctx.font = '900 36px Georgia, "AppleMyungjo", serif';
+          rfctx.textAlign = 'center';
+          rfctx.fillText(brandText, FW / 2, 124);
+          rfctx.fillStyle = 'rgba(231, 197, 122, 0.78)';
+          rfctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
+          rfctx.fillText(state.dish + ' · 냉동 -18℃ 보관', FW / 2, 196);
+
+        } else if (state.styleClass === 'style-white-blue') {
+          const barGrad = rtctx.createLinearGradient(0, 0, TW, 0);
+          barGrad.addColorStop(0, '#485DAB');
+          barGrad.addColorStop(0.5, '#0284C7');
+          barGrad.addColorStop(1, '#00BCE8');
+
+          const tbg = rtctx.createLinearGradient(0, 0, 0, TH);
+          tbg.addColorStop(0, '#FFFFFF');
+          tbg.addColorStop(1, '#EFF7FE');
+          rtctx.fillStyle = tbg;
+          rtctx.fillRect(0, 0, TW, TH);
+
+          rtctx.fillStyle = barGrad;
+          rtctx.fillRect(0, 0, 14, TH);
+          rtctx.fillRect(TW - 14, 0, 14, TH);
+          rtctx.strokeStyle = 'rgba(2, 132, 199, 0.24)';
+          rtctx.lineWidth = 3;
+          rtctx.strokeRect(34, 34, TW - 68, TH - 68);
+
+          rtctx.fillStyle = '#0284C7';
+          rtctx.font = '800 24px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.textAlign = 'center';
+          rtctx.fillText(state.kicker, TW / 2, 230);
+
+          const fs = brandText.length > 10 ? 54 : (brandText.length > 7 ? 66 : 76);
+          rtctx.fillStyle = '#162452';
+          rtctx.font = '900 ' + fs + 'px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.fillText(brandText, TW / 2, 380);
+
+          rtctx.font = '800 36px "Pretendard Variable", Pretendard, sans-serif';
+          const pw = Math.max(226, Math.min(TW - 96, rtctx.measureText(state.dish).width + 76));
+          const ph = 66;
+          roundRectPath(rtctx, TW / 2 - pw / 2, 464, pw, ph, 33);
+          rtctx.fillStyle = barGrad;
+          rtctx.fill();
+          rtctx.fillStyle = '#FFFFFF';
+          rtctx.textBaseline = 'middle';
+          rtctx.fillText(state.dish, TW / 2, 464 + ph / 2 + 1);
+          rtctx.textBaseline = 'alphabetic';
+
+          rtctx.fillStyle = '#485DAB';
+          rtctx.font = '700 23px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.fillText(state.meta, TW / 2, 636);
+          rtctx.fillStyle = '#6B82B0';
+          rtctx.font = '700 20px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.fillText('초저온 급냉 · 보냉 3중 직배송', TW / 2, 696);
+
+          // Front folded wall
+          const fbg = rfctx.createLinearGradient(0, 0, FW, 0);
+          fbg.addColorStop(0, '#1E3A8A');
+          fbg.addColorStop(0.55, '#0284C7');
+          fbg.addColorStop(1, '#00A8E8');
+          rfctx.fillStyle = fbg;
+          rfctx.fillRect(0, 0, FW, FH);
+          rfctx.fillStyle = '#FFFFFF';
+          rfctx.font = '900 36px "Pretendard Variable", Pretendard, sans-serif';
+          rfctx.textAlign = 'center';
+          rfctx.fillText(brandText, FW / 2, 126);
+          rfctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          rfctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
+          rfctx.fillText(state.dish + ' · FRESH DIRECT', FW / 2, 198);
+
+        } else {
+          // 전통 한지 베이지
+          const tbg = rtctx.createLinearGradient(0, 0, 0, TH);
+          tbg.addColorStop(0, '#FBF6EC');
+          tbg.addColorStop(0.6, '#F1E6D2');
+          tbg.addColorStop(1, '#E7D8BE');
+          rtctx.fillStyle = tbg;
+          rtctx.fillRect(0, 0, TW, TH);
+
+          rtctx.strokeStyle = 'rgba(122, 92, 62, 0.06)';
+          rtctx.lineWidth = 2;
+          for (let i = -TH; i < TW + TH; i += 22) {
+            rtctx.beginPath();
+            rtctx.moveTo(i, 0);
+            rtctx.lineTo(i + TH * 0.4, TH);
+            rtctx.stroke();
+          }
+
+          rtctx.fillStyle = '#7E5E42';
+          rtctx.fillRect(0, 0, 12, TH);
+          rtctx.fillRect(TW - 12, 0, 12, TH);
+          rtctx.strokeStyle = 'rgba(92, 66, 44, 0.45)';
+          rtctx.lineWidth = 3;
+          rtctx.strokeRect(32, 34, TW - 64, TH - 68);
+
+          roundRectPath(rtctx, TW / 2 - 28, 178, 56, 56, 8);
+          rtctx.strokeStyle = '#B8372C';
+          rtctx.lineWidth = 3.5;
+          rtctx.stroke();
+          rtctx.fillStyle = '#B8372C';
+          rtctx.font = '900 30px Georgia, "AppleMyungjo", serif';
+          rtctx.textAlign = 'center';
+          rtctx.textBaseline = 'middle';
+          rtctx.fillText('特', TW / 2, 207);
+          rtctx.textBaseline = 'alphabetic';
+
+          const fs = brandText.length > 10 ? 54 : (brandText.length > 7 ? 64 : 74);
+          rtctx.fillStyle = '#2C1D12';
+          rtctx.font = '900 ' + fs + 'px Georgia, "AppleMyungjo", "Batang", serif';
+          rtctx.fillText(brandText, TW / 2, 380);
+
+          rtctx.fillStyle = 'rgba(74, 53, 37, 0.42)';
+          rtctx.fillRect(TW / 2 - 58, 424, 116, 3);
+
+          rtctx.font = '800 36px "Pretendard Variable", Pretendard, sans-serif';
+          const pw = Math.max(220, Math.min(TW - 96, rtctx.measureText(state.dish).width + 72));
+          const ph = 66;
+          roundRectPath(rtctx, TW / 2 - pw / 2, 474, pw, ph, 33);
+          rtctx.fillStyle = 'rgba(74, 53, 37, 0.1)';
+          rtctx.fill();
+          rtctx.strokeStyle = 'rgba(74, 53, 37, 0.42)';
+          rtctx.lineWidth = 2.6;
+          rtctx.stroke();
+          rtctx.fillStyle = '#362316';
+          rtctx.textBaseline = 'middle';
+          rtctx.fillText(state.dish, TW / 2, 474 + ph / 2 + 1);
+          rtctx.textBaseline = 'alphabetic';
+
+          rtctx.fillStyle = 'rgba(74, 53, 37, 0.74)';
+          rtctx.font = '700 23px "Pretendard Variable", Pretendard, sans-serif';
+          rtctx.fillText(state.meta, TW / 2, 640);
+          rtctx.fillStyle = 'rgba(74, 53, 37, 0.56)';
+          rtctx.font = '700 20px Georgia, "AppleMyungjo", serif';
+          rtctx.fillText('수제 비법 숙성 · 산지 엄선 원물', TW / 2, 700);
+
+          // Front folded wall
+          rfctx.fillStyle = '#E6D6B8';
+          rfctx.fillRect(0, 0, FW, FH);
+          rfctx.fillStyle = '#7E5E42';
+          rfctx.fillRect(0, 0, 12, FH);
+          rfctx.fillRect(FW - 12, 0, 12, FH);
+          rfctx.fillRect(0, FH - 12, FW, 12);
+          rfctx.fillStyle = '#2C1D12';
+          rfctx.font = '900 36px Georgia, "AppleMyungjo", serif';
+          rfctx.textAlign = 'center';
+          rfctx.fillText(brandText, FW / 2, 124);
+          rfctx.fillStyle = 'rgba(74, 53, 37, 0.78)';
+          rfctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
+          rfctx.fillText(state.dish + ' · 수제 장인의 맛', FW / 2, 196);
+        }
+      }
+
+      // Draw crisp affine-mapped parallelogram plane (exact isometric 3D alignment!)
+      function drawAffineQuad(targetCtx, srcCanvas, p0, p1, p3) {
+        targetCtx.save();
+        targetCtx.setTransform(
+          (p1.x - p0.x) / srcCanvas.width,
+          (p1.y - p0.y) / srcCanvas.width,
+          (p3.x - p0.x) / srcCanvas.height,
+          (p3.y - p0.y) / srcCanvas.height,
+          p0.x,
+          p0.y
+        );
+        targetCtx.drawImage(srcCanvas, 0, 0);
+        targetCtx.restore();
+      }
+
+      // Wrap sleek 3D isometric paper sleeve across the middle 36% of simul/package/pac_*.png
+      function renderRectSleeve() {
+        if (!ctx) return;
+        drawRectSleeveArtwork();
+
+        const CW = canvas.width;
+        const CH = canvas.height;
+        ctx.clearRect(0, 0, CW, CH);
+
+        // Exact calibrated isometric coordinates of the sealed black tray in simul/package/pac_*.png
+        // Top plane parallelogram (middle ~36% band across tray so left & right food remain tastefully visible!)
+        const pBL = { x: 0.258 * CW, y: 0.376 * CH }; // back-left edge of sleeve
+        const pBR = { x: 0.450 * CW, y: 0.291 * CH }; // back-right edge of sleeve
+        const pFR = { x: 0.735 * CW, y: 0.543 * CH }; // front-right crease of sleeve
+        const pFL = { x: 0.535 * CW, y: 0.642 * CH }; // front-left crease of sleeve
+
+        // Front-right folded vertical wall (tucking cleanly down the black tray side)
+        const pBotL = { x: 0.520 * CW, y: 0.752 * CH };
+        const pBotR = { x: 0.718 * CW, y: 0.652 * CH };
+
+        // 1. Subtle soft cast drop shadow of sleeve onto the sealed plastic film underneath
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pBL.x, pBL.y);
+        ctx.lineTo(pBR.x, pBR.y);
+        ctx.lineTo(pFR.x, pFR.y);
+        ctx.lineTo(pBotR.x, pBotR.y);
+        ctx.lineTo(pBotL.x, pBotL.y);
+        ctx.lineTo(pFL.x, pFL.y);
+        ctx.closePath();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+        ctx.shadowBlur = 20;
+        ctx.shadowOffsetX = -4;
+        ctx.shadowOffsetY = 10;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Top Isometric Sleeve Plane
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pBL.x, pBL.y);
+        ctx.lineTo(pBR.x, pBR.y);
+        ctx.lineTo(pFR.x, pFR.y);
+        ctx.lineTo(pFL.x, pFL.y);
+        ctx.closePath();
+        ctx.clip();
+        drawAffineQuad(ctx, rectTopCanvas, pBL, pBR, pFL);
+
+        // Soft studio overhead light falloff across top sleeve
+        const topLight = ctx.createLinearGradient(pBL.x, pBL.y, pFR.x, pFR.y);
+        topLight.addColorStop(0.0, 'rgba(255, 255, 255, 0.12)');
+        topLight.addColorStop(0.55, 'rgba(255, 255, 255, 0.02)');
+        topLight.addColorStop(1.0, 'rgba(0, 0, 0, 0.08)');
+        ctx.fillStyle = topLight;
+        ctx.fillRect(0, 0, CW, CH);
+        ctx.restore();
+
+        // 3. Front-Right 90-Degree Folded Sleeve Wall
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pFL.x, pFL.y);
+        ctx.lineTo(pFR.x, pFR.y);
+        ctx.lineTo(pBotR.x, pBotR.y);
+        ctx.lineTo(pBotL.x, pBotL.y);
+        ctx.closePath();
+        ctx.clip();
+        drawAffineQuad(ctx, rectFrontCanvas, pFL, pFR, pBotL);
+
+        // Realistic 90-degree folded wall shading & bottom shadow
+        const wallShade = ctx.createLinearGradient(pFL.x, pFL.y, pBotL.x, pBotL.y);
+        wallShade.addColorStop(0.0, 'rgba(255, 255, 255, 0.10)');
+        wallShade.addColorStop(0.10, 'rgba(0, 0, 0, 0.16)');
+        wallShade.addColorStop(0.80, 'rgba(0, 0, 0, 0.22)');
+        wallShade.addColorStop(1.0, 'rgba(0, 0, 0, 0.34)');
+        ctx.fillStyle = wallShade;
+        ctx.fillRect(0, 0, CW, CH);
+        ctx.restore();
+
+        // 4. Crisp folded paper crease highlight along front rim
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(pFL.x, pFL.y);
+        ctx.lineTo(pFR.x, pFR.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function syncBaseImage() {
+        if (!packagePhotoImg) return;
+        const targetSrc = state.pkgType === 'rect' ? state.pacSrc : ROUND_BASE_SRC;
+        if (packagePhotoImg.getAttribute('src') !== targetSrc) {
+          packagePhotoImg.src = targetSrc;
+        }
+        packagePhotoImg.alt = '오제이씨푸드 ' + state.pkgName + ' ' + state.dish;
+        if (packagePhotoWrap) {
+          packagePhotoWrap.classList.toggle('is-rect-mode', state.pkgType === 'rect');
+        }
+      }
+
+      function renderCurrentMockup() {
+        syncBaseImage();
+        if (state.pkgType === 'rect') {
+          renderRectSleeve();
+        } else {
+          renderWrappedLabel();
+        }
+      }
+
+      function updateSpecChips() {
+        if (!mockupSpecStrip) return;
+        if (state.pkgType === 'rect') {
+          mockupSpecStrip.innerHTML =
+            '<span class="mockup-spec-chip">✓ 블랙 사각 트레이 + 맞춤 띠지 슬리브</span>' +
+            '<span class="mockup-spec-chip">✓ 선물세트·밀키트 고급 패키징</span>' +
+            '<span class="mockup-spec-chip">✓ 귀사 로고·디자인 파일 인쇄 가능</span>';
+        } else {
+          mockupSpecStrip.innerHTML =
+            '<span class="mockup-spec-chip">✓ 방수 고급 유포지 스티커</span>' +
+            '<span class="mockup-spec-chip">✓ 냉동·냉장 결로 번짐 ZERO</span>' +
+            '<span class="mockup-spec-chip">✓ 귀사 로고·디자인 파일 인쇄 가능</span>';
+        }
+      }
+
+      function triggerStickerPop() {
+        if (!canvas) return;
+        canvas.classList.remove('is-popping');
+        void canvas.offsetWidth;
+        canvas.classList.add('is-popping');
+      }
+
+      function syncQuoteLink() {
+        const displayBrand = state.brand || '귀사의 브랜드명';
+        studioCtaPreview.textContent = '현재 설정: ' + state.pkgName + ' · ' + displayBrand + ' · ' + state.styleName + ' · ' + state.dish;
+
+        const qs = new URLSearchParams();
+        qs.set('pkg', state.pkgName);
+        if (state.brand) qs.set('brand', state.brand);
+        qs.set('style', state.styleName);
+        qs.set('item', state.dish);
+        oemQuoteCtaBtn.href = 'partners.html?' + qs.toString() + '#applyForm';
+      }
+
+      // Step 1: Container Type Toggle
+      pkgBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pkgBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          state.pkgType = btn.getAttribute('data-pkg') || 'round';
+          state.pkgName = btn.getAttribute('data-pkg-name') || '라운드 용기';
+          updateSpecChips();
+          renderCurrentMockup();
+          triggerStickerPop();
+          syncQuoteLink();
+        });
+      });
+
+      function updateBrand(val, pop) {
+        state.brand = (val || '').trim();
+        renderCurrentMockup();
+        if (pop) triggerStickerPop();
+        syncQuoteLink();
+      }
+
+      brandInput.addEventListener('input', function () {
+        updateBrand(brandInput.value, false);
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-brand') || '';
+          brandInput.value = val;
+          updateBrand(val, true);
+        });
+      });
+
+      moodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          moodBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+
+          state.styleClass = btn.getAttribute('data-style');
+          state.styleName = btn.getAttribute('data-style-name');
+          state.kicker = btn.getAttribute('data-kicker');
+          state.meta = btn.getAttribute('data-meta');
+          mockupStyleBadge.textContent = state.styleName;
+
+          renderCurrentMockup();
+          triggerStickerPop();
+          syncQuoteLink();
+        });
+      });
+
+      dishBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dishBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+
+          state.dish = btn.getAttribute('data-dish');
+          state.pacSrc = btn.getAttribute('data-pac') || state.pacSrc;
+          renderCurrentMockup();
+          triggerStickerPop();
+          syncQuoteLink();
+        });
+      });
+
+      // Initial render + re-render once webfont finishes loading
+      renderCurrentMockup();
+      syncQuoteLink();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderCurrentMockup);
+      }
+    })();
+  </script>
+</body>
+</html>
