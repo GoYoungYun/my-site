@@ -29,12 +29,20 @@
     ========================================= */
     body.is-intro-active {
       overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
     }
 
     .ocean-intro {
       position: fixed;
-      inset: 0;
-      z-index: 2000;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9999;
       background:
         radial-gradient(circle at 50% 34%, rgba(72, 93, 171, 0.34) 0%, rgba(16, 25, 58, 0.56) 44%, rgba(7, 12, 31, 0.99) 76%),
         linear-gradient(180deg, #070C1F 0%, #0D1636 52%, #091029 100%);
@@ -48,6 +56,7 @@
       transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
       will-change: transform;
       cursor: pointer;
+      touch-action: none;
     }
 
     .ocean-intro.is-leaving {
@@ -836,7 +845,7 @@
 
     <div class="intro-center">
       <div class="intro-droplet-wrap" aria-hidden="true">
-        <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+        <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" shape-rendering="geometricPrecision">
           <defs>
             <g id="ojVectorBrand">
               <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
@@ -855,15 +864,13 @@
 
             <mask id="ojLogoWaveMask" maskUnits="userSpaceOnUse" x="-20" y="0" width="784" height="564">
               <rect x="-20" y="0" width="784" height="564" fill="#000000" />
-              <g id="introLogoWaveLevel" transform="translate(0, 560)">
-                <path class="intro-oj-wave-back" d="M-240 16 Q -180 -6, -120 16 T 0 16 T 120 16 T 240 16 T 360 16 T 480 16 T 600 16 T 720 16 T 840 16 T 960 16 T 1080 16 V 680 H -240 Z" fill="rgba(255,255,255,0.45)" />
-                <path class="intro-oj-wave-front" d="M-240 24 Q -180 44, -120 24 T 0 24 T 120 24 T 240 24 T 360 24 T 480 24 T 600 24 T 720 24 T 840 24 T 960 24 T 1080 24 V 680 H -240 Z" fill="#FFFFFF" />
-              </g>
+              <path id="introWaveBack" d="M-20 564 H764 V640 H-20 Z" fill="rgba(255,255,255,0.48)" />
+              <path id="introWaveFront" d="M-20 564 H764 V640 H-20 Z" fill="#FFFFFF" />
             </mask>
           </defs>
 
-          <use href="#ojVectorBrand" opacity="0.18" />
-          <use href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
+          <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" opacity="0.18" />
+          <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
           <circle class="intro-spark" cx="158" cy="96" r="4.2" fill="#00BCE8" />
           <circle class="intro-spark" cx="596" cy="244" r="3.6" fill="#D6EEFF" />
           <circle class="intro-spark" cx="578" cy="36" r="3.2" fill="#01ABE8" />
@@ -1248,66 +1255,160 @@
     (function () {
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Midnight Ocean Intro Preloader
+      // 1. Midnight Ocean Intro Preloader (Bulletproof across iOS/Android/In-App WebViews/Battery Saver)
       const oceanIntro = document.getElementById('oceanIntro');
-      const introLogoWaveLevel = document.getElementById('introLogoWaveLevel');
+      const introWaveBack = document.getElementById('introWaveBack');
+      const introWaveFront = document.getElementById('introWaveFront');
       const introHorizonFill = document.getElementById('introHorizonFill');
       const introSailCrab = document.getElementById('introSailCrab');
       const introPercent = document.getElementById('introPercent');
 
       if (oceanIntro) {
+        const DURATION = 3200; // 3.2s smooth ocean rise on every device
         let introFinished = false;
+        let introStarted = false;
+        let elapsed = 0;
+        let lastTick = 0;
+        let rafId = null;
+        let fallbackTimer = null;
+        let holdTimer = null;
+
+        // Build direct SVG path string every frame so iOS Safari / WKWebView ALWAYS repaints the mask
+        function buildWavePath(baseY, amp, wavelength, phase) {
+          let d = 'M -20 ' + (baseY + Math.sin(phase) * amp).toFixed(1);
+          for (let x = 20; x <= 780; x += 40) {
+            const y = baseY + Math.sin((x / wavelength) * Math.PI * 2 + phase) * amp;
+            d += ' L ' + x + ' ' + y.toFixed(1);
+          }
+          d += ' L 780 620 L -20 620 Z';
+          return d;
+        }
+
+        function renderProgress(p, timeSec) {
+          const clamped = Math.max(0, Math.min(1, p));
+          const pct = Math.round(clamped * 100);
+          // Sweep wave from below J tail (y=564) up past top of droplet (y=-24)
+          const waveY = 564 - clamped * 588;
+          const amp = clamped >= 0.995 ? 0 : 14;
+          if (introWaveBack) {
+            introWaveBack.setAttribute('d', buildWavePath(waveY - 6, amp * 0.9, 260, timeSec * 2.6));
+          }
+          if (introWaveFront) {
+            introWaveFront.setAttribute('d', buildWavePath(waveY, amp, 220, -timeSec * 3.4 + 1.2));
+          }
+          if (introHorizonFill) introHorizonFill.style.width = (clamped * 100).toFixed(1) + '%';
+          if (introSailCrab) introSailCrab.style.left = (clamped * 100).toFixed(1) + '%';
+          if (introPercent) introPercent.textContent = pct + '%';
+        }
+
+        function stopLoops() {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        }
+
         function finishIntro() {
           if (introFinished) return;
           introFinished = true;
+          stopLoops();
           oceanIntro.classList.add('is-leaving');
           document.body.classList.remove('is-intro-active');
           window.dispatchEvent(new Event('ojseafood:introDone'));
-          setTimeout(function () { oceanIntro.classList.add('is-done'); }, 1080);
+          setTimeout(function () {
+            if (introFinished) oceanIntro.classList.add('is-done');
+          }, 1080);
         }
 
-        if (prefersReduced) {
-          oceanIntro.classList.add('is-done');
-          document.body.classList.remove('is-intro-active');
-          window.dispatchEvent(new Event('ojseafood:introDone'));
-        } else {
-          const duration = 3000;
-          let elapsed = 0;
-          let lastTick = Date.now();
-
-          function renderProgress(p) {
-            const pct = Math.round(p * 100);
-            const waveY = 560 - p * 608;
-            if (introLogoWaveLevel) introLogoWaveLevel.setAttribute('transform', 'translate(0, ' + waveY.toFixed(1) + ')');
-            if (introHorizonFill) introHorizonFill.style.width = (p * 100).toFixed(1) + '%';
-            if (introSailCrab) introSailCrab.style.left = (p * 100).toFixed(1) + '%';
-            if (introPercent) introPercent.textContent = pct + '%';
+        function stepIntro() {
+          if (introFinished) return;
+          // Pause while tab/app is hidden (prevents prerender or background-tab skip)
+          if (document.visibilityState && document.visibilityState !== 'visible') {
+            lastTick = Date.now();
+            return;
           }
+          const now = Date.now();
+          // Cap dt to 48ms so slow mobile loads never jump straight to 100%
+          const dt = Math.min(48, Math.max(0, now - lastTick));
+          lastTick = now;
+          elapsed += dt;
 
-          renderProgress(0.02);
-          const tickTimer = setInterval(function () {
-            if (introFinished) { clearInterval(tickTimer); return; }
-            const now = Date.now();
-            const dt = Math.min(64, Math.max(16, now - lastTick));
-            lastTick = now;
-            elapsed += dt;
-            const raw = Math.min(1, elapsed / duration);
-            const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
-            renderProgress(eased);
-            if (raw >= 1) {
-              clearInterval(tickTimer);
-              oceanIntro.classList.add('is-full');
-              setTimeout(finishIntro, 480);
-            }
-          }, 16);
+          const raw = Math.min(1, elapsed / DURATION);
+          const eased = raw < 0.5
+            ? 4 * raw * raw * raw
+            : 1 - Math.pow(-2 * raw + 2, 3) / 2;
 
-          oceanIntro.addEventListener('click', function () {
-            clearInterval(tickTimer);
-            renderProgress(1);
+          renderProgress(eased, elapsed / 1000);
+
+          if (raw >= 1) {
+            stopLoops();
             oceanIntro.classList.add('is-full');
-            finishIntro();
+            holdTimer = setTimeout(finishIntro, 540);
+          }
+        }
+
+        function rafLoop() {
+          if (introFinished) return;
+          stepIntro();
+          if (!introFinished && elapsed < DURATION) {
+            rafId = requestAnimationFrame(rafLoop);
+          }
+        }
+
+        function beginIntroPlayback() {
+          if (introStarted || introFinished) return;
+          if (document.visibilityState && document.visibilityState !== 'visible') return;
+          introStarted = true;
+          elapsed = 0;
+          lastTick = Date.now();
+          renderProgress(0.01, 0);
+          // Run rAF + safety interval so throttled mobile WebViews still progress smoothly
+          rafId = requestAnimationFrame(rafLoop);
+          fallbackTimer = setInterval(stepIntro, 40);
+        }
+
+        function scheduleStartAfterPaint() {
+          // Wait until first real paint so user never misses the start on slower phones
+          requestAnimationFrame(function () {
+            requestAnimationFrame(beginIntroPlayback);
           });
         }
+
+        // Initial frame drawn immediately
+        renderProgress(0.01, 0);
+
+        if (document.visibilityState === 'hidden') {
+          document.addEventListener('visibilitychange', function onVis() {
+            if (document.visibilityState === 'visible') {
+              document.removeEventListener('visibilitychange', onVis);
+              scheduleStartAfterPaint();
+            }
+          });
+        } else if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', scheduleStartAfterPaint, { once: true });
+        } else {
+          scheduleStartAfterPaint();
+        }
+
+        // Ignore accidental taps during the first 1.2s; allow intentional skip afterward
+        oceanIntro.addEventListener('click', function () {
+          if (elapsed < 1200) return;
+          renderProgress(1, elapsed / 1000);
+          oceanIntro.classList.add('is-full');
+          finishIntro();
+        });
+
+        // Replay cleanly if mobile browser restores page from bfcache (Back button)
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) {
+            stopLoops();
+            introFinished = false;
+            introStarted = false;
+            oceanIntro.classList.remove('is-leaving', 'is-done', 'is-full');
+            document.body.classList.add('is-intro-active');
+            renderProgress(0.01, 0);
+            scheduleStartAfterPaint();
+          }
+        });
       }
 
       // 2. Hero 7-Slide Carousel (Auto + Dots + Arrows + Keyboard + Swipe)
