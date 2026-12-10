@@ -151,38 +151,6 @@
       100% { transform: translateY(-82vh) translateX(10px) scale(1.12); opacity: 0; }
     }
 
-    .intro-top-kicker {
-      position: absolute;
-      top: clamp(24px, 5vh, 44px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(15, 29, 64, 0.42);
-      border: 1px solid rgba(148, 197, 255, 0.16);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(196, 226, 255, 0.72);
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .intro-top-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #00BCE8;
-      box-shadow: 0 0 8px rgba(0, 188, 232, 0.9);
-    }
-
     .intro-center {
       position: relative;
       z-index: 2;
@@ -201,34 +169,6 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 30px;
-    }
-
-    /* Subtle Concentric Breathing Sonar Halo */
-    .intro-halo-ring {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: min(330px, 80vw);
-      height: min(330px, 80vw);
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.11);
-      box-shadow: inset 0 0 40px rgba(1, 171, 232, 0.05);
-      pointer-events: none;
-      animation: introHaloBreathe 3.8s ease-in-out infinite;
-    }
-
-    .intro-halo-ring.is-outer {
-      width: min(410px, 94vw);
-      height: min(410px, 94vw);
-      border-color: rgba(125, 211, 252, 0.06);
-      box-shadow: none;
-      animation-delay: 0.9s;
-    }
-
-    @keyframes introHaloBreathe {
-      0%, 100% { transform: translate(-50%, -50%) scale(0.97); opacity: 0.55; }
-      50% { transform: translate(-50%, -50%) scale(1.03); opacity: 1; }
     }
 
     .intro-droplet-wrap {
@@ -377,26 +317,6 @@
       font-weight: 700;
       color: #38BDF8;
       letter-spacing: 0;
-    }
-
-    .intro-skip-hint {
-      position: absolute;
-      bottom: clamp(22px, 4.5vh, 38px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      color: rgba(186, 214, 248, 0.36);
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-    }
-
-    .ocean-intro.can-skip .intro-skip-hint {
-      opacity: 1;
     }
 
     .intro-bottom-wave {
@@ -1369,16 +1289,8 @@
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <div class="intro-top-kicker" aria-hidden="true">
-      <span class="intro-top-dot"></span>
-      <span>DIRECT FROM DAWN AUCTION</span>
-    </div>
-
     <div class="intro-center">
       <div class="intro-emblem-stage" aria-hidden="true">
-        <div class="intro-halo-ring is-outer"></div>
-        <div class="intro-halo-ring"></div>
-
         <div class="intro-droplet-wrap">
           <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" shape-rendering="geometricPrecision">
             <defs>
@@ -1463,8 +1375,6 @@
         </div>
       </div>
     </div>
-
-    <span class="intro-skip-hint" aria-hidden="true">화면을 터치하면 바로 입장합니다</span>
 
     <div class="intro-bottom-wave" aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -2033,9 +1943,6 @@
           elapsed += dt;
 
           const raw = Math.min(1, elapsed / DURATION);
-          if (elapsed >= 1200) {
-            oceanIntro.classList.add('can-skip');
-          }
           const eased = raw < 0.5
             ? 4 * raw * raw * raw
             : 1 - Math.pow(-2 * raw + 2, 3) / 2;
@@ -2101,7 +2008,7 @@
             stopLoops();
             introFinished = false;
             introStarted = false;
-            oceanIntro.classList.remove('is-leaving', 'is-done', 'is-full', 'can-skip');
+            oceanIntro.classList.remove('is-leaving', 'is-done', 'is-full');
             document.body.classList.add('is-intro-active');
             renderProgress(0.01, 0);
             scheduleStartAfterPaint();
