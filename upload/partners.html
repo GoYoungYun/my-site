@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>셀러 입점 안내 · 도매 공급가 신청 | 오제이씨푸드</title>
-  <meta name="description" content="사입·재고·물류 스트레스 0원, 오늘부터 바로 판매를 시작하세요. 상세페이지·GIF 100% 무료 지원, 당일 직배송, 파손·변질 100% 본사 책임 보상. 도매 공급가 및 마진표 즉시 신청." />
+  <title>도매 공급가 · 마진표 및 입점 안내 신청 | 오제이씨푸드</title>
+  <meta name="description" content="간단한 정보만 남겨주시면 전 품목 도매 단가표, 예상 마진표, 무료 지원되는 상세페이지·GIF 샘플을 빠르게 보내드립니다. 1건부터 무재고 위탁, 관통형 전용 슬리브 확장 지원." />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpg" />
   <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpg" />
@@ -14,115 +14,453 @@
 
   <style>
     /* =========================================
-       Section 1: 3 Seller Exclusive Perks
+       1. Top 3-Column Benefit Summary Strip
     ========================================= */
-    .perks-section {
-      background: var(--bg-white);
+    .summary-strip-section {
+      background: linear-gradient(180deg, #F3F8FE 0%, #FFFFFF 100%);
+      padding: 40px 0 18px;
     }
 
-    .perks-head {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 52px;
-    }
-
-    .perks-grid {
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 26px;
+      gap: 18px;
     }
 
-    .perk-card {
-      position: relative;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFE 100%);
-      border: 1.5px solid var(--line-light);
-      border-radius: var(--radius-lg);
-      padding: 34px 28px;
+    .summary-card {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE7F7;
+      border-radius: 18px;
+      padding: 22px 22px 24px;
       display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 24px rgba(30, 43, 92, 0.05);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(18, 27, 61, 0.05);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .perk-card:hover {
-      transform: translateY(-9px);
+    .summary-card:hover {
+      transform: translateY(-4px);
       border-color: var(--brand-blue);
-      box-shadow: 0 22px 44px rgba(2, 132, 199, 0.16);
+      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.13);
     }
 
-    .perk-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-    }
-
-    .perk-num {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg-tint);
-      color: var(--brand-blue-dark);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .perk-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+    .summary-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 20px rgba(2, 132, 199, 0.25);
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24);
     }
 
-    .perk-title {
-      font-size: 1.24rem;
+    .summary-copy {
+      min-width: 0;
+    }
+
+    .summary-title {
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.36;
+      color: var(--navy-deep);
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 5px;
+      line-height: 1.3;
     }
 
-    .perk-desc {
-      font-size: 0.95rem;
+    .summary-desc {
+      font-size: 0.87rem;
       color: var(--text-sub);
-      line-height: 1.68;
-      flex: 1;
-    }
-
-    .perk-tag {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-light);
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--brand-blue);
+      line-height: 1.55;
     }
 
     /* =========================================
-       Section 2: Smooth Accordion FAQ
+       2. 30-Second Zero-Friction Application Form
+    ========================================= */
+    .apply-section {
+      background: #FFFFFF;
+      padding: 28px 0 68px;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    .apply-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .apply-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D8E4F5;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(18, 27, 61, 0.09);
+    }
+
+    .apply-card-head {
+      padding: 28px 36px 26px;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(0, 188, 232, 0.26) 0%, rgba(22, 32, 74, 0) 48%),
+        linear-gradient(135deg, #131E46 0%, #203470 58%, #0284C7 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .apply-head-copy h2 {
+      font-size: clamp(1.32rem, 2.4vw, 1.68rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 5px;
+    }
+
+    .apply-head-copy p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .apply-speed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #E0F7FF;
+      white-space: nowrap;
+    }
+
+    .apply-card-body {
+      padding: 32px 36px 34px;
+    }
+
+    .oem-autofill-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: #EFF7FE;
+      border: 1.5px solid rgba(2, 132, 199, 0.3);
+      color: #0369A1;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .oem-autofill-banner.is-visible {
+      display: flex;
+    }
+
+    .autofill-clear-btn {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #5A647B;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7EB;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: #E8F4FD;
+      color: var(--brand-blue-dark);
+      font-size: 0.74rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .field-label {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.015em;
+    }
+
+    .req-star {
+      color: var(--brand-blue);
+      margin-left: 3px;
+    }
+
+    .field-sub-hint {
+      font-size: 0.79rem;
+      color: #64748B;
+      line-height: 1.45;
+      margin-top: -2px;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #D3DFEE;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #F9FBFE;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3.5px rgba(2, 132, 199, 0.14);
+    }
+
+    .field-textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .select-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #D3DFEE;
+      background: #F8FBFF;
+      color: var(--navy-deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+    }
+
+    .select-chip:hover {
+      border-color: rgba(2, 132, 199, 0.55);
+      background: #EFF7FE;
+    }
+
+    .select-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #B6C6DF;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .select-chip.is-checked {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .select-chip.is-checked .chip-check {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: #FFF2F2;
+      border: 1px solid #F5B5B5;
+      color: #B42323;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 18px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .form-submit-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.44);
+    }
+
+    .form-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* =========================================
+       3. Instant Contact Alternative Divider & Actions
+    ========================================= */
+    .instant-contact-box {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px dashed #D5E1F2;
+    }
+
+    .instant-divider-label {
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .instant-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .instant-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .instant-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .instant-btn.is-kakao {
+      background: #FEE500;
+      color: #3C1E1E;
+      box-shadow: 0 6px 16px rgba(254, 229, 0, 0.35);
+    }
+
+    .instant-btn.is-kakao:hover {
+      filter: brightness(0.97);
+      box-shadow: 0 10px 22px rgba(254, 229, 0, 0.45);
+    }
+
+    .instant-btn.is-call {
+      background: #F4F8FD;
+      color: var(--navy-deep);
+      border: 1.5px solid #C9D8EE;
+    }
+
+    .instant-btn.is-call:hover {
+      background: #EAF3FC;
+      border-color: var(--brand-blue);
+      color: var(--brand-blue-dark);
+    }
+
+    /* =========================================
+       4. Core 3-Question Accordion FAQ
     ========================================= */
     .faq-section {
       background: var(--bg-gray);
+      padding: 68px 0 88px;
+      border-top: 1px solid var(--line-light);
     }
 
-    .faq-layout {
-      display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 56px;
-      align-items: start;
+    .faq-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-head {
+      text-align: center;
+      margin-bottom: 30px;
     }
 
     .faq-list {
-      border-top: 2px solid var(--navy);
       background: #FFFFFF;
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-      box-shadow: 0 10px 28px rgba(30, 43, 92, 0.05);
+      border: 1.5px solid #DCE7F7;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(18, 27, 61, 0.05);
       overflow: hidden;
     }
 
@@ -139,10 +477,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 22px 24px;
+      gap: 14px;
+      padding: 20px 24px;
       text-align: left;
-      font-size: 1.04rem;
+      font-size: 1.01rem;
       font-weight: 800;
       color: var(--text-main);
       transition: color var(--transition), background-color var(--transition);
@@ -156,7 +494,7 @@
     .faq-q-prefix {
       color: var(--brand-blue);
       font-weight: 900;
-      margin-right: 8px;
+      margin-right: 7px;
     }
 
     .faq-plus {
@@ -169,9 +507,9 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease;
     }
 
     .faq-item.is-open .faq-plus {
@@ -183,7 +521,7 @@
     .faq-answer-wrap {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .faq-item.is-open .faq-answer-wrap {
@@ -195,330 +533,135 @@
     }
 
     .faq-answer {
-      padding: 0 24px 22px 48px;
-      font-size: 0.96rem;
+      padding: 0 24px 20px 52px;
+      font-size: 0.94rem;
       color: var(--text-sub);
       line-height: 1.72;
     }
 
     /* =========================================
-       Section 3: Wholesale Application Form
+       5. Submission Completion Modal
     ========================================= */
-    .apply-section {
-      background: var(--bg-white);
-      scroll-margin-top: calc(var(--header-h) + 12px);
-    }
-
-    .apply-card {
-      max-width: 860px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      border: 1.5px solid var(--line-light);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(30, 43, 92, 0.09);
-    }
-
-    .apply-card-head {
-      padding: 34px 40px;
-      background:
-        radial-gradient(circle at 90% 15%, rgba(0, 188, 232, 0.28) 0%, rgba(22, 32, 74, 0) 46%),
-        linear-gradient(135deg, #16204A 0%, #243875 56%, #0284C7 100%);
-      color: #FFFFFF;
-    }
-
-    .apply-card-head h2 {
-      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .apply-card-head p {
-      font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    .apply-card-body {
-      padding: 36px 40px 40px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .field-group.is-full {
-      grid-column: 1 / -1;
-    }
-
-    .field-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .field-label {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--navy-deep);
-    }
-
-    .req-star {
-      color: var(--brand-blue);
-      margin-left: 3px;
-    }
-
-    .select-all-mini {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--brand-blue);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-tint);
-      transition: background-color 0.2s ease;
-    }
-
-    .select-all-mini:hover {
-      background: #DCEFFB;
-    }
-
-    .field-input,
-    .field-textarea {
-      width: 100%;
-      padding: 13px 15px;
-      border: 1.5px solid var(--line-light);
-      border-radius: 10px;
-      font: inherit;
-      font-size: 0.98rem;
-      color: var(--text-main);
-      background: #FFFFFF;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .field-input:focus,
-    .field-textarea:focus {
-      outline: none;
-      border-color: var(--brand-blue);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
-    }
-
-    .field-textarea {
-      min-height: 112px;
-      resize: vertical;
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .select-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1.5px solid #CBD7EB;
-      background: #F6F9FD;
-      color: #1E2B5C;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .select-chip input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .select-chip.is-checked {
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      border-color: transparent;
-      color: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.26);
-    }
-
-    .oem-autofill-banner {
-      display: none;
-      margin-bottom: 22px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      background: #EFF7FE;
-      border: 1.5px solid rgba(2, 132, 199, 0.32);
-      color: #0369A1;
-      font-size: 0.9rem;
-      font-weight: 800;
-      line-height: 1.55;
-    }
-
-    .oem-autofill-banner.is-visible {
-      display: block;
-    }
-
-    .form-error {
-      display: none;
-      margin-top: 18px;
-      padding: 13px 16px;
-      border-radius: 10px;
-      background: #FFF2F2;
-      border: 1px solid #F5B5B5;
-      color: #B42323;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .form-error.is-visible {
-      display: block;
-    }
-
-    .form-submit-btn {
-      width: 100%;
-      margin-top: 24px;
-      padding: 18px 24px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      color: #FFFFFF;
-      font-size: 1.08rem;
-      font-weight: 800;
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.34);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
-    }
-
-    .form-submit-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(2, 132, 199, 0.44);
-    }
-
-    .form-submit-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-      transform: none;
-    }
-
-    .form-footnote {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--text-sub);
-    }
-
-    .form-footnote a {
-      color: var(--brand-blue);
-      font-weight: 800;
-    }
-
-    /* Success Alert Card */
-    .apply-success-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
-
-    .apply-success-icon {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 18px;
+    .success-modal-icon {
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: rgba(2, 132, 199, 0.12);
-      color: var(--brand-blue);
-      display: flex;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      color: #FFFFFF;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 12px;
     }
 
-    .apply-success-box h3 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-
-    .apply-success-box p {
-      font-size: 0.98rem;
-      color: var(--text-sub);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    .apply-success-summary {
-      text-align: left;
-      max-width: 520px;
-      margin: 0 auto 24px;
-      padding: 18px 20px;
+    .success-summary-box {
+      padding: 14px 16px;
       border-radius: 12px;
-      background: var(--bg-gray);
-      border: 1px solid var(--line-light);
-      font-size: 0.9rem;
+      background: #F4F8FD;
+      border: 1px solid #DCE7F7;
+      font-size: 0.87rem;
       color: var(--text-main);
-      line-height: 1.75;
+      line-height: 1.7;
+      margin-top: 14px;
     }
 
-    .apply-success-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    /* Partners page: keep only clean KakaoTalk floating icon (no duplicate price-sheet button) */
+    body.page-partners .floating-cta-dock {
+      gap: 0;
     }
 
-    @media (max-width: 960px) {
-      .perks-grid {
+    @media (max-width: 900px) {
+      .summary-grid {
         grid-template-columns: 1fr;
-      }
-
-      .faq-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 12px;
       }
     }
 
     @media (max-width: 768px) {
+      .summary-strip-section {
+        padding: 26px 0 12px;
+      }
+
+      .summary-card {
+        padding: 16px 16px 17px;
+        border-radius: 15px;
+        gap: 12px;
+      }
+
+      .summary-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+
+      .summary-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .summary-title {
+        font-size: 0.95rem;
+      }
+
+      .summary-desc {
+        font-size: 0.82rem;
+      }
+
+      .apply-section {
+        padding: 18px 0 52px;
+      }
+
+      .apply-card {
+        border-radius: 20px;
+      }
+
       .apply-card-head {
-        padding: 26px 20px;
+        padding: 22px 20px;
       }
 
       .apply-card-body {
-        padding: 24px 18px 28px;
+        padding: 22px 18px 26px;
       }
 
-      .form-grid {
+      .form-row-2,
+      .instant-btn-grid {
         grid-template-columns: 1fr;
       }
 
-      .faq-question {
-        padding: 18px 18px;
+      .field-input,
+      .field-textarea {
+        font-size: 16px; /* Prevents iOS Safari auto-zoom */
+        padding: 12px 14px;
+      }
+
+      .select-chip {
+        padding: 9px 13px;
+        font-size: 0.84rem;
+      }
+
+      .form-submit-btn {
+        padding: 16px 18px;
         font-size: 0.98rem;
       }
 
-      .faq-answer {
-        padding: 0 18px 18px 36px;
-        font-size: 0.92rem;
+      .faq-section {
+        padding: 50px 0 68px;
       }
 
-      .apply-success-actions a,
-      .apply-success-actions button {
-        width: 100%;
+      .faq-question {
+        padding: 17px 16px;
+        font-size: 0.94rem;
+      }
+
+      .faq-answer {
+        padding: 0 16px 18px 34px;
+        font-size: 0.89rem;
       }
     }
   </style>
 </head>
-<body>
+<body class="page-partners">
   <!-- Common Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -575,163 +718,180 @@
   </nav>
 
   <main>
-    <!-- Page Hero -->
+    <!-- 1. Page Hero -->
     <section class="subpage-hero">
       <div class="container subpage-hero-inner">
-        <span class="subpage-kicker">B2B SELLER PARTNERSHIP</span>
-        <h1 class="subpage-title">사입·재고·물류 스트레스 0원,<br />오늘부터 바로 판매를 시작하세요.</h1>
+        <span class="subpage-kicker">B2B 파트너십 · 위탁 / 도매 / 전용 슬리브</span>
+        <h1 class="subpage-title">도매 공급가 · 마진표 및<br />입점 안내 신청</h1>
         <p class="subpage-desc">
-          오제이씨푸드 직영 본사가 고화질 상세페이지·GIF부터 보냉 당일 직배송, 파손·변질 100% 책임 보상까지 셀러님의 성공을 전폭 지원합니다.
+          간단한 정보만 남겨주시면 전 품목 도매 단가표, 예상 마진표, 무료 지원되는 상세페이지·GIF 샘플을 빠르게 보내드립니다.
         </p>
       </div>
     </section>
 
-    <!-- Section 1: 3 Exclusive Seller Perks -->
-    <section class="section perks-section">
+    <!-- 2. Top 3-Column Core Summary Strip -->
+    <section class="summary-strip-section" aria-label="셀러 지원 핵심 혜택">
       <div class="container">
-        <div class="perks-head reveal">
-          <span class="section-eyebrow">SELLER BENEFITS</span>
-          <h2 class="section-title">오제이씨푸드 파트너 셀러 전용 3대 특전</h2>
-          <p class="section-desc">
-            초기 비용과 운영 리스크를 모두 없애고, 셀러님이 첫 주문부터 수익을 낼 수 있도록 설계했습니다.
-          </p>
-        </div>
-
-        <div class="perks-grid">
-          <article class="perk-card reveal">
-            <div class="perk-top">
-              <span class="perk-num">특전 01</span>
-              <span class="perk-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
-                  <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M1 4h14v11H1V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M15 8h4l4 4v3h-8V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="5.5" cy="17.5" r="2.2" stroke="currentColor" stroke-width="2"/>
+                <circle cx="18.5" cy="17.5" r="2.2" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </span>
+            <div class="summary-copy">
+              <h2 class="summary-title">1건부터 무재고 위탁</h2>
+              <p class="summary-desc">초기 사입·재고 부담 없이 주문 건별 직출고</p>
             </div>
-            <h3 class="perk-title">고퀄 상세페이지 &amp; GIF<br />100% 무료 지원</h3>
-            <p class="perk-desc">
-              스튜디오 촬영·디자인 외주 비용을 전액 절감하세요. 유기그릇 한상 고화질 연출컷, 상세페이지 원본, 시선을 사로잡는 윤기·김 움짤(GIF)을 입점 즉시 무료 제공합니다.
-            </p>
-            <div class="perk-tag">✓ 촬영 · 디자인 비용 0원</div>
           </article>
 
-          <article class="perk-card reveal">
-            <div class="perk-top">
-              <span class="perk-num">특전 02</span>
-              <span class="perk-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M1 4h14v11H1V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M15 8h4l4 4v3h-8V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <circle cx="5.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="18.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </span>
+          <article class="summary-card">
+            <span class="summary-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="summary-copy">
+              <h2 class="summary-title">상세페이지·GIF 지원</h2>
+              <p class="summary-desc">고화질 한상 연출컷 및 판매 리소스 무료 제공</p>
             </div>
-            <h3 class="perk-title">사입 0원 · 당일 직배송<br />원스톱 풀필먼트</h3>
-            <p class="perk-desc">
-              선매입이나 재고 창고 걱정 없이 주문이 들어온 건수만큼 발주서만 전달해 주세요. 아이스팩·보냉 3중 포장으로 고객 문 앞까지 당일 출고해 드립니다.
-            </p>
-            <div class="perk-tag">✓ 발주서 전달만으로 출고 완료</div>
           </article>
 
-          <article class="perk-card reveal">
-            <div class="perk-top">
-              <span class="perk-num">특전 03</span>
-              <span class="perk-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+          <article class="summary-card">
+            <span class="summary-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="6" width="18" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </span>
+            <div class="summary-copy">
+              <h2 class="summary-title">관통형 슬리브 확장</h2>
+              <p class="summary-desc">물량 성장 시 내 브랜드 전용 패키지 제작 연동</p>
             </div>
-            <h3 class="perk-title">파손·변질 100%<br />본사 책임 보상</h3>
-            <p class="perk-desc">
-              신선식품 위탁에서 가장 부담스러운 배송 중 파손·누수·품질 변질 문제를 본사가 직접 책임지고 신속하게 재발송 또는 100% 보상 처리합니다.
-            </p>
-            <div class="perk-tag">✓ 신선식품 CS 스트레스 ZERO</div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Smooth Accordion FAQ -->
-    <section class="section faq-section" id="faq">
-      <div class="container faq-layout">
-        <div class="reveal">
-          <span class="section-eyebrow">FAQ</span>
-          <h2 class="section-title">자주 묻는 질문</h2>
-          <p class="section-desc">
-            도매 공급가, 출고 마감, 맞춤 라벨링(OEM/PB), 클레임 보상 기준 등 셀러님들이 가장 많이 문의하시는 핵심 내용을 정리했습니다.
-          </p>
-        </div>
-
-        <div class="faq-list reveal" id="faqAccordion">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-question" aria-expanded="true">
-              <span><span class="faq-q-prefix">Q.</span>도매 공급가 및 마진율은 어떻게 확인할 수 있나요?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer">
-                  하단의 '도매 공급가 · 마진표 신청' 폼에 업체명과 연락처를 남겨주시거나 대표 번호(010-2402-4950)로 연락 주시면, 간단한 셀러 확인 후 시그니처 6종 직영 도매 단가표와 채널별 권장 판매가·예상 마진표를 즉시 공유해 드립니다.
-                </div>
+    <!-- 3. 30-Second Simple Application Form + Instant Contact -->
+    <section class="apply-section" id="applyForm">
+      <div class="container">
+        <div class="apply-shell">
+          <div class="apply-card">
+            <div class="apply-card-head">
+              <div class="apply-head-copy">
+                <h2>30초 간편 단가표 · 입점 신청</h2>
+                <p>필수 정보 2가지만 입력해도 전 품목 도매 공급가표를 바로 보내드립니다.</p>
               </div>
+              <span class="apply-speed-pill">⚡ 평균 작성 30초 · 무료 발송</span>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span><span class="faq-q-prefix">Q.</span>발주 마감 시간 및 당일 출고 일정은 어떻게 되나요?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer">
-                  평일 오후 마감 시간 전까지 발주서를 전달해 주시면 당일 보냉 3중 포장 후 직배송 출고를 원칙으로 합니다. 출고 후 운송장 번호를 신속하게 회신해 드리며, 신선식품 특성상 공휴일 전일 및 주말 출고 일정은 별도 공지해 드립니다.
-                </div>
+            <div class="apply-card-body">
+              <div class="oem-autofill-banner" id="oemAutofillBanner" role="status">
+                <span id="oemAutofillText"></span>
+                <button type="button" class="autofill-clear-btn" id="clearAutofillBtn">초기화</button>
               </div>
-            </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span><span class="faq-q-prefix">Q.</span>맞춤 라벨링(OEM/PB) 최소 수량(MOQ)이 있나요?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer">
-                  일반 위탁 판매는 단 1건부터 사입 없이 시작하실 수 있습니다. 판매 반응이 검증되어 귀사 브랜드 로고·스티커 부착 출고(맞춤 라벨링)나 전용 패키지(OEM/PB)로 확장하실 경우, 셀러님 규모에 맞춘 합리적인 소량 MOQ로 유연하게 협의해 드립니다.
+              <form id="partnerApplyForm" novalidate>
+                <div class="form-stack">
+                  <!-- Field 1 & 2 -->
+                  <div class="form-row-2">
+                    <div class="field-group">
+                      <div class="field-label-row">
+                        <span class="field-step-num">01</span>
+                        <label for="storeManagerName" class="field-label">스토어명 / 담당자명<span class="req-star">*</span></label>
+                      </div>
+                      <input
+                        type="text"
+                        id="storeManagerName"
+                        class="field-input"
+                        placeholder="예: 바다식탁 / 홍길동"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+
+                    <div class="field-group">
+                      <div class="field-label-row">
+                        <span class="field-step-num">02</span>
+                        <label for="contactPhone" class="field-label">연락처 (휴대폰 번호)<span class="req-star">*</span></label>
+                      </div>
+                      <input
+                        type="tel"
+                        id="contactPhone"
+                        class="field-input"
+                        inputmode="numeric"
+                        placeholder="010-1234-5678"
+                        autocomplete="tel"
+                        required
+                      />
+                      <span class="field-sub-hint">남겨주신 번호로 도매 단가표·마진표 링크를 발송해 드립니다.</span>
+                    </div>
+                  </div>
+
+                  <!-- Field 3: Primary Sales Channel -->
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <span class="field-step-num">03</span>
+                      <span class="field-label">주요 판매 채널 <span style="font-weight:600;color:#64748B;font-size:0.82rem;">(중복 선택 가능)</span></span>
+                    </div>
+                    <div class="chip-group" id="channelChipGroup">
+                      <label class="select-chip"><input type="checkbox" value="스마트스토어·오픈마켓" /><span class="chip-check" aria-hidden="true">✓</span>스마트스토어·오픈마켓</label>
+                      <label class="select-chip"><input type="checkbox" value="공동구매·SNS" /><span class="chip-check" aria-hidden="true">✓</span>공동구매·SNS</label>
+                      <label class="select-chip"><input type="checkbox" value="라이브커머스·자사몰" /><span class="chip-check" aria-hidden="true">✓</span>라이브커머스·자사몰</label>
+                      <label class="select-chip"><input type="checkbox" value="기타·창업준비중" /><span class="chip-check" aria-hidden="true">✓</span>기타·창업준비중</label>
+                    </div>
+                  </div>
+
+                  <!-- Field 4: Deal Type & Inquiry Note -->
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <span class="field-step-num">04</span>
+                      <span class="field-label">관심 거래 형태 &amp; 문의 내용</span>
+                    </div>
+                    <div class="chip-group" id="dealTypeChipGroup">
+                      <label class="select-chip is-checked"><input type="checkbox" value="무재고 위탁판매" checked /><span class="chip-check" aria-hidden="true">✓</span>무재고 위탁판매</label>
+                      <label class="select-chip"><input type="checkbox" value="도매 사입" /><span class="chip-check" aria-hidden="true">✓</span>도매 사입</label>
+                      <label class="select-chip"><input type="checkbox" value="내 브랜드 전용 슬리브(PB)" /><span class="chip-check" aria-hidden="true">✓</span>내 브랜드 전용 슬리브(PB)</label>
+                    </div>
+                    <textarea
+                      id="inquiryNote"
+                      class="field-textarea"
+                      placeholder="관심 품목, 예상 물량, 맞춤 슬리브(PB) 문의 등 궁금한 내용을 편하게 남겨주세요. (미입력 가능)"
+                      aria-label="문의 내용"
+                    ></textarea>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span><span class="faq-q-prefix">Q.</span>반품 및 배송 중 파손·변질 클레임 처리 기준은 어떻게 되나요?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer">
-                  신선식품 특성상 고객 단순 변심 반품은 제한되나, 배송 중 용기 파손·국물 누수·오배송·품질 이상이 발생한 경우 수령 당일 사진만 전달해 주시면 오제이씨푸드 본사가 100% 책임지고 즉시 재발송 또는 환불 보상 처리합니다.
-                </div>
-              </div>
-            </div>
-          </div>
+                <div class="form-error" id="applyFormError" role="alert"></div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span><span class="faq-q-prefix">Q.</span>상세페이지와 고화질 사진·GIF는 입점 즉시 받을 수 있나요?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer">
-                  네, 입점 승인 즉시 스마트스토어·쿠팡·공동구매·자사몰에 바로 등록하실 수 있는 고화질 유기그릇 한상 연출컷, 상세페이지 원본 이미지, 모락모락 김·윤기 GIF 세트를 100% 무료로 전달해 드립니다.
+                <button type="submit" class="form-submit-btn" id="applySubmitBtn">
+                  <span>도매 공급가 · 마진표 무료로 받기</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </form>
+
+              <!-- Direct Instant Contact Alternative -->
+              <div class="instant-contact-box">
+                <p class="instant-divider-label">입력 없이 바로 상담을 원하시나요?</p>
+                <div class="instant-btn-grid">
+                  <button type="button" class="instant-btn is-kakao" id="inlineKakaoBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
+                    </svg>
+                    <span>카카오톡 실시간 문의</span>
+                  </button>
+                  <a href="tel:01024024950" class="instant-btn is-call">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>직통 전화 문의 (010-2402-4950)</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -740,95 +900,55 @@
       </div>
     </section>
 
-    <!-- Section 3: Wholesale Application Form -->
-    <section class="section apply-section" id="applyForm">
+    <!-- 4. Core 3-Question Accordion FAQ -->
+    <section class="faq-section" id="faq">
       <div class="container">
-        <div class="apply-card">
-          <div class="apply-card-head">
-            <h2>간편 위탁 셀러 입점 및 도매단가표 요청</h2>
-            <p>1분 만에 신청서를 남겨주시면 담당자가 6종 직영 도매 공급가표, 예상 마진표, 무료 상세페이지 키트를 안내해 드립니다.</p>
+        <div class="faq-shell">
+          <div class="faq-head">
+            <span class="section-eyebrow">FAQ</span>
+            <h2 class="section-title">셀러님들이 가장 많이 묻는 질문</h2>
           </div>
 
-          <div class="apply-card-body">
-            <div class="oem-autofill-banner" id="oemAutofillBanner" role="status"></div>
-            <form id="partnerApplyForm" novalidate>
-              <div class="form-grid">
-                <div class="field-group">
-                  <label for="companyName" class="field-label">업체명 (스토어명)<span class="req-star">*</span></label>
-                  <input type="text" id="companyName" class="field-input" placeholder="예: 바다마켓 / 스마트스토어명" required />
-                </div>
-
-                <div class="field-group">
-                  <label for="managerName" class="field-label">담당자 성함<span class="req-star">*</span></label>
-                  <input type="text" id="managerName" class="field-input" placeholder="예: 홍길동" required />
-                </div>
-
-                <div class="field-group is-full">
-                  <label for="contactPhone" class="field-label">연락처<span class="req-star">*</span></label>
-                  <input type="tel" id="contactPhone" class="field-input" placeholder="예: 010-1234-5678" required />
-                </div>
-
-                <div class="field-group is-full">
-                  <span class="field-label">주력 판매채널 (복수 선택 가능)</span>
-                  <div class="chip-group" id="channelChipGroup">
-                    <label class="select-chip"><input type="checkbox" value="스마트스토어" />스마트스토어</label>
-                    <label class="select-chip"><input type="checkbox" value="쿠팡" />쿠팡</label>
-                    <label class="select-chip"><input type="checkbox" value="공동구매·인플루언서" />공동구매·인플루언서</label>
-                    <label class="select-chip"><input type="checkbox" value="자사몰·오픈마켓" />자사몰·오픈마켓</label>
-                    <label class="select-chip"><input type="checkbox" value="오프라인·기타" />오프라인·기타</label>
-                  </div>
-                </div>
-
-                <div class="field-group is-full">
-                  <div class="field-label-row">
-                    <span class="field-label">관심 품목 선택 (복수 선택 가능)</span>
-                    <button type="button" class="select-all-mini" id="selectAllProductsBtn">전체 품목 선택</button>
-                  </div>
-                  <div class="chip-group" id="productChipGroup">
-                    <label class="select-chip"><input type="checkbox" value="간장게장" />간장게장</label>
-                    <label class="select-chip"><input type="checkbox" value="양념게장" />양념게장</label>
-                    <label class="select-chip"><input type="checkbox" value="간장새우장" />간장새우장</label>
-                    <label class="select-chip"><input type="checkbox" value="양념새우장" />양념새우장</label>
-                    <label class="select-chip"><input type="checkbox" value="연어장" />연어장</label>
-                    <label class="select-chip"><input type="checkbox" value="가리비 부추무침" />가리비 부추무침</label>
-                    <label class="select-chip"><input type="checkbox" value="꼬막장" />꼬막장</label>
-                  </div>
-                </div>
-
-                <div class="field-group is-full">
-                  <label for="inquiryNote" class="field-label">문의사항 (선택)</label>
-                  <textarea id="inquiryNote" class="field-textarea" placeholder="맞춤 라벨링(OEM/PB) 희망 여부, 예상 발주량, 궁금한 사항을 자유롭게 남겨주세요."></textarea>
-                </div>
-              </div>
-
-              <div class="form-error" id="applyFormError" role="alert"></div>
-
-              <button type="submit" class="form-submit-btn" id="applySubmitBtn">
-                <span>도매 공급가 · 마진표 즉시 신청하기</span>
-                <span aria-hidden="true">→</span>
+          <div class="faq-list" id="faqAccordion">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span><span class="faq-q-prefix">Q1.</span>초보 셀러인데 1건씩 무재고 위탁 발송도 가능한가요?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
               </button>
-
-              <p class="form-footnote">
-                빠른 유선 상담이 필요하시면 <a href="tel:01024024950">010-2402-4950</a>으로 바로 전화해 주세요. (24시간 연중무휴)
-              </p>
-            </form>
-
-            <!-- Submission Confirmation View -->
-            <div class="apply-success-box is-hidden" id="applySuccessView">
-              <div class="apply-success-icon" aria-hidden="true">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <div class="faq-answer-wrap">
+                <div class="faq-answer-inner">
+                  <div class="faq-answer">
+                    네, 가능합니다. 초기 사입이나 재고 보관 부담 없이 <strong>단 1건 주문부터 무재고 위탁 직출고</strong>를 지원합니다. 발주서만 전달해 주시면 오제이씨푸드 본사에서 3중 보냉 포장 후 고객 문 앞까지 당일 출고하고 운송장 번호를 바로 회신해 드립니다.
+                  </div>
+                </div>
               </div>
-              <h3>도매 공급가 · 마진표 신청이 접수되었습니다!</h3>
-              <p>
-                남겨주신 신청 내용이 오제이씨푸드 본사 담당자에게 전달되었습니다.<br />
-                확인 후 시그니처 6종 직영 도매 공급가표, 마진표, 무료 상세페이지 키트를 빠르게 보내드리겠습니다.
-              </p>
-              <div class="apply-success-summary" id="applySuccessSummary"></div>
-              <div class="apply-success-actions">
-                <a href="tel:01024024950" class="btn-brand">010-2402-4950 바로 전화 상담</a>
-                <button type="button" class="modal-action-btn is-outline" id="resetApplyBtn" style="width:auto;padding:14px 24px;border-radius:999px;">추가 신청하기</button>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span><span class="faq-q-prefix">Q2.</span>상세페이지 이미지와 움짤(GIF)은 어떻게 제공받나요?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer-wrap">
+                <div class="faq-answer-inner">
+                  <div class="faq-answer">
+                    위 신청서를 남겨주시거나 카카오톡·전화로 셀러 확인을 마치시면, 스마트스토어·쿠팡·공동구매·자사몰에 즉시 등록할 수 있는 <strong>고화질 한상 연출컷, 상세페이지 원본, 고화질 GIF 세트</strong>를 다운로드 링크 형태로 100% 무료 전달해 드립니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span><span class="faq-q-prefix">Q3.</span>내 브랜드 전용 관통형 종이 슬리브는 최소 수량이 어떻게 되나요?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer-wrap">
+                <div class="faq-answer-inner">
+                  <div class="faq-answer">
+                    처음에는 본사 기본 패키지로 무재고 위탁 판매를 부담 없이 시작하신 뒤, 판매량이 확인되면 내 브랜드 전용 관통형 종이 슬리브(또는 원형 뚜껑 라벨)로 자연스럽게 확장하실 수 있습니다. <strong>본사 전용 칼선 템플릿을 무료 제공</strong>하며, 셀러님 판매 규모에 맞춰 부담 없는 소량 기준부터 유연하게 안내해 드립니다.
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -866,8 +986,8 @@
     </div>
   </footer>
 
-  <!-- Common Dual Floating CTA Dock -->
-  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="셀러 빠른 문의 및 도매가 신청">
+  <!-- Single KakaoTalk Floating Button Only (No Duplicate Price-Sheet Button on Partners Page) -->
+  <div class="floating-cta-dock" id="floatingCtaDock" aria-label="카카오톡 빠른 문의">
     <div class="floating-kakao-wrap">
       <span class="floating-kakao-tooltip" role="tooltip">카톡 빠른 문의</span>
       <button type="button" class="floating-kakao-btn" id="kakaoQuickBtn" aria-label="카카오톡 빠른 단가 및 입점 문의">
@@ -875,30 +995,6 @@
           <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
         </svg>
       </button>
-    </div>
-
-    <div class="floating-seller-cta">
-      <div class="floating-benefit-bubble" aria-hidden="true">
-        <span class="floating-benefit-dot"></span>
-        <span><strong>상세페이지·움짤</strong> 무료제공</span>
-      </div>
-
-      <a href="#applyForm" class="floating-main-btn" id="floatingMainCtaBtn">
-        <span class="floating-main-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-            <path d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="floating-main-copy">
-          <span class="floating-main-title">도매 공급가 · 마진표 받기</span>
-          <span class="floating-main-sub">사입 0원 · 당일 직배송</span>
-        </span>
-        <span class="floating-main-arrow" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </a>
     </div>
   </div>
 
@@ -918,7 +1014,33 @@
         <div class="modal-action-stack">
           <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20B2B%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%20%EA%B3%B5%EA%B8%89%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EB%A7%88%EC%A7%84%ED%91%9C%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
           <a href="tel:01024024950" class="modal-action-btn is-blue">010-2402-4950 바로 전화 연결</a>
-          <a href="#applyForm" class="modal-action-btn is-outline" onclick="document.getElementById('closeKakaoModalBtn').click();">아래 입점 신청 폼으로 이동 →</a>
+          <button type="button" class="modal-action-btn is-outline" onclick="document.getElementById('closeKakaoModalBtn').click();">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Completion Modal -->
+  <div class="site-modal-backdrop" id="applySuccessModal" role="dialog" aria-modal="true" aria-labelledby="applySuccessTitle" aria-hidden="true">
+    <div class="site-modal-dialog">
+      <div class="site-modal-header is-blue">
+        <div class="success-modal-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="site-modal-title" id="applySuccessTitle">신청이 접수되었습니다</h3>
+        <button type="button" class="site-modal-close" id="closeSuccessModalBtn" aria-label="창 닫기">&times;</button>
+      </div>
+      <div class="site-modal-body">
+        <p style="font-size:0.95rem;color:#334155;line-height:1.68;font-weight:600;">
+          신청이 접수되었습니다. 담당자 확인 후 빠르게 단가표를 발송해 드리겠습니다.
+        </p>
+        <div class="success-summary-box" id="applySuccessSummary"></div>
+        <div class="modal-action-stack">
+          <button type="button" class="modal-action-btn is-yellow" id="successKakaoBtn">카카오톡 빠른 상담 연결</button>
+          <a href="tel:01024024950" class="modal-action-btn is-blue">직통 전화 연결 (010-2402-4950)</a>
+          <button type="button" class="modal-action-btn is-outline" id="confirmSuccessModalBtn">확인</button>
         </div>
       </div>
     </div>
@@ -946,7 +1068,7 @@
         });
       });
 
-      // 2. Pill Checkboxes (Channels & Interested Products)
+      // 2. Interactive Selectable Chips
       const allChips = Array.from(document.querySelectorAll('.select-chip'));
       allChips.forEach(function (chip) {
         const input = chip.querySelector('input');
@@ -956,117 +1078,214 @@
         });
       });
 
-      const selectAllBtn = document.getElementById('selectAllProductsBtn');
-      const productInputs = Array.from(document.querySelectorAll('#productChipGroup input'));
-      if (selectAllBtn) {
-        selectAllBtn.addEventListener('click', function () {
-          const allChecked = productInputs.every(function (el) { return el.checked; });
-          productInputs.forEach(function (el) {
-            el.checked = !allChecked;
-            el.closest('.select-chip').classList.toggle('is-checked', !allChecked);
-          });
-          selectAllBtn.textContent = !allChecked ? '전체 선택 해제' : '전체 품목 선택';
-        });
-      }
-
-      // Auto-fill from products.html (?item=...) or oem.html (?pkg=...&brand=...&style=...&item=...&slogan=...)
-      const params = new URLSearchParams(window.location.search);
-      const prePkg = (params.get('pkg') || '').trim();
-      const preBrand = (params.get('brand') || '').trim();
-      const preStyle = (params.get('style') || '').trim();
-      const preItem = (params.get('item') || '').trim();
-      const preSlogan = (params.get('slogan') || '').trim();
-
-      if (preBrand) {
-        const companyInput = document.getElementById('companyName');
-        if (companyInput) companyInput.value = preBrand;
-      }
-
-      if (preItem) {
-        productInputs.forEach(function (el) {
-          if (el.value === preItem) {
-            el.checked = true;
-            el.closest('.select-chip').classList.add('is-checked');
+      // 3. Auto-format Mobile Phone Number (010-1234-5678)
+      const phoneInput = document.getElementById('contactPhone');
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function () {
+          const digits = phoneInput.value.replace(/[^0-9]/g, '').slice(0, 11);
+          if (digits.length <= 3) {
+            phoneInput.value = digits;
+          } else if (digits.length <= 7) {
+            phoneInput.value = digits.slice(0, 3) + '-' + digits.slice(3);
+          } else {
+            phoneInput.value = digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7);
           }
         });
       }
 
-      if (preStyle) {
-        const noteInput = document.getElementById('inquiryNote');
-        const banner = document.getElementById('oemAutofillBanner');
-        const labelSummary = [prePkg || '풀탑 종이 슬리브', preBrand || '미입력 브랜드명', preStyle, preItem || '간장게장'].join(' · ');
-        if (noteInput && !noteInput.value) {
-          noteInput.value =
-            '[맞춤 패키지(OEM/PB) · 도매 단가 문의]\n' +
-            '- 희망 패키지: ' + (prePkg || '풀탑 종이 슬리브 (블랙 사각 용기)') + '\n' +
-            '- 희망 브랜드명: ' + (preBrand || '협의') + '\n' +
-            (preSlogan ? '- 서브 카피: ' + preSlogan + '\n' : '') +
-            '- 슬리브 컬러 무드: ' + preStyle + '\n' +
-            '- 선택 품목: ' + (preItem || '간장게장') + '\n';
+      // 4. Inline Kakao Button triggers the shared Kakao consultation flow
+      const inlineKakaoBtn = document.getElementById('inlineKakaoBtn');
+      const kakaoQuickBtn = document.getElementById('kakaoQuickBtn');
+      if (inlineKakaoBtn && kakaoQuickBtn) {
+        inlineKakaoBtn.addEventListener('click', function () {
+          kakaoQuickBtn.click();
+        });
+      }
+
+      // 5. Auto-fill from URL params (?brand=...&product=...&color=... OR ?pkg=...&brand=...&style=...&item=...) OR localStorage
+      const storeManagerInput = document.getElementById('storeManagerName');
+      const noteInput = document.getElementById('inquiryNote');
+      const autofillBanner = document.getElementById('oemAutofillBanner');
+      const autofillText = document.getElementById('oemAutofillText');
+      const clearAutofillBtn = document.getElementById('clearAutofillBtn');
+      const dealTypeInputs = Array.from(document.querySelectorAll('#dealTypeChipGroup input'));
+
+      function checkDealChip(val) {
+        dealTypeInputs.forEach(function (inp) {
+          if (inp.value === val) {
+            inp.checked = true;
+            inp.closest('.select-chip').classList.add('is-checked');
+          }
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      let prePkg = (params.get('pkg') || '').trim();
+      let preBrand = (params.get('brand') || '').trim();
+      let preProduct = (params.get('product') || params.get('item') || '').trim();
+      let preColor = (params.get('color') || params.get('style') || '').trim();
+      let preSlogan = (params.get('slogan') || '').trim();
+      let fromSimulator = Boolean(preBrand || preColor || prePkg);
+
+      // Fallback to localStorage saved by oem.html simulator if no URL params were passed
+      if (!preBrand && !preProduct && !preColor) {
+        try {
+          const savedRaw = localStorage.getItem('oj_oem_sim');
+          if (savedRaw) {
+            const saved = JSON.parse(savedRaw);
+            if (saved && (saved.brand || saved.item || saved.style)) {
+              prePkg = saved.pkg || '';
+              preBrand = saved.brand || '';
+              preProduct = saved.item || saved.product || '';
+              preColor = saved.style || saved.color || '';
+              preSlogan = saved.slogan || '';
+              fromSimulator = true;
+            }
+          }
+        } catch (err) {}
+      }
+
+      if (preBrand && storeManagerInput && !storeManagerInput.value) {
+        storeManagerInput.value = preBrand;
+      }
+
+      if (fromSimulator && noteInput && !noteInput.value) {
+        checkDealChip('내 브랜드 전용 슬리브(PB)');
+        const lines = ['[맞춤 패키지 시뮬레이터 자동 연동]'];
+        if (preBrand) lines.push('- 스토어(브랜드)명: ' + preBrand);
+        if (prePkg) lines.push('- 용기 형태: ' + prePkg);
+        if (preProduct) lines.push('- 선택 품목: ' + preProduct);
+        if (preColor) lines.push('- 슬리브/라벨 컬러: ' + preColor);
+        if (preSlogan) lines.push('- 서브 카피: ' + preSlogan);
+        noteInput.value = lines.join('\n');
+
+        if (autofillBanner && autofillText) {
+          const summaryBits = [preBrand, preProduct, preColor].filter(Boolean).join(' · ');
+          autofillText.textContent = '✓ 맞춤 라벨링 시뮬레이터 설정(' + summaryBits + ')이 자동으로 채워졌습니다.';
+          autofillBanner.classList.add('is-visible');
         }
-        if (banner) {
-          banner.textContent = '✓ 맞춤 패키지 체험 설정(' + labelSummary + ')이 자동으로 입력되었습니다.';
-          banner.classList.add('is-visible');
+      } else if (preProduct && noteInput && !noteInput.value) {
+        noteInput.value = '[관심 품목 도매 단가표 요청]\n- 선택 품목: ' + preProduct;
+        if (autofillBanner && autofillText) {
+          autofillText.textContent = '✓ 시그니처 라인업에서 선택한 품목(' + preProduct + ')이 자동으로 채워졌습니다.';
+          autofillBanner.classList.add('is-visible');
         }
       }
 
-      // 3. Application Form Validation & Submission
+      if (clearAutofillBtn) {
+        clearAutofillBtn.addEventListener('click', function () {
+          if (noteInput) noteInput.value = '';
+          if (autofillBanner) autofillBanner.classList.remove('is-visible');
+          try { localStorage.removeItem('oj_oem_sim'); } catch (err) {}
+        });
+      }
+
+      // 6. 30-Second Form Validation, AJAX Submit & Completion Modal
       const form = document.getElementById('partnerApplyForm');
       const errorBox = document.getElementById('applyFormError');
       const submitBtn = document.getElementById('applySubmitBtn');
-      const successView = document.getElementById('applySuccessView');
+      const successModal = document.getElementById('applySuccessModal');
       const successSummary = document.getElementById('applySuccessSummary');
-      const resetApplyBtn = document.getElementById('resetApplyBtn');
+      const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+      const confirmSuccessModalBtn = document.getElementById('confirmSuccessModalBtn');
+      const successKakaoBtn = document.getElementById('successKakaoBtn');
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
 
       function showError(msg, focusEl) {
+        if (!errorBox) return;
         errorBox.textContent = msg;
         errorBox.classList.add('is-visible');
         if (focusEl) focusEl.focus();
       }
 
+      function openSuccessModal() {
+        if (!successModal) return;
+        successModal.classList.add('is-open');
+        successModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSuccessModal() {
+        if (!successModal) return;
+        successModal.classList.remove('is-open');
+        successModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      if (closeSuccessModalBtn) closeSuccessModalBtn.addEventListener('click', closeSuccessModal);
+      if (confirmSuccessModalBtn) confirmSuccessModalBtn.addEventListener('click', closeSuccessModal);
+      if (successModal) {
+        successModal.addEventListener('click', function (e) {
+          if (e.target === successModal) closeSuccessModal();
+        });
+      }
+      if (successKakaoBtn && kakaoQuickBtn) {
+        successKakaoBtn.addEventListener('click', function () {
+          closeSuccessModal();
+          kakaoQuickBtn.click();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && successModal && successModal.classList.contains('is-open')) {
+          closeSuccessModal();
+        }
+      });
+
       if (form) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          const company = (document.getElementById('companyName').value || '').trim();
-          const manager = (document.getElementById('managerName').value || '').trim();
-          const phone = (document.getElementById('contactPhone').value || '').trim();
-          const note = (document.getElementById('inquiryNote').value || '').trim();
+          const storeManager = (storeManagerInput.value || '').trim();
+          const phone = (phoneInput.value || '').trim();
+          const note = (noteInput.value || '').trim();
           const channels = Array.from(document.querySelectorAll('#channelChipGroup input:checked')).map(function (el) { return el.value; });
-          const products = Array.from(document.querySelectorAll('#productChipGroup input:checked')).map(function (el) { return el.value; });
+          const dealTypes = Array.from(document.querySelectorAll('#dealTypeChipGroup input:checked')).map(function (el) { return el.value; });
 
-          if (!company) return showError('업체명(또는 스토어명)을 입력해 주세요.', document.getElementById('companyName'));
-          if (!manager) return showError('담당자 성함을 입력해 주세요.', document.getElementById('managerName'));
-          if (!phone || phone.replace(/[^0-9]/g, '').length < 8) {
-            return showError('연락 가능한 휴대폰 또는 대표 번호를 정확히 입력해 주세요.', document.getElementById('contactPhone'));
+          if (!storeManager) {
+            return showError('스토어명 또는 담당자 성함을 입력해 주세요.', storeManagerInput);
+          }
+          if (!phone || phone.replace(/[^0-9]/g, '').length < 9) {
+            return showError('단가표를 받으실 휴대폰 번호를 정확히 입력해 주세요.', phoneInput);
           }
 
           errorBox.classList.remove('is-visible');
           submitBtn.disabled = true;
-          submitBtn.textContent = '도매 공급가 신청서 전송 중...';
+          submitBtn.textContent = '단가표 신청서 접수 중...';
 
           const payload = {
-            _subject: '[오제이씨푸드 셀러 입점 · 도매가 신청] ' + company + ' (' + manager + '님)',
+            _subject: '[오제이씨푸드 셀러 입점 · 도매단가표 신청] ' + storeManager,
             _template: 'table',
             _captcha: 'false',
-            '업체명 (스토어명)': company,
-            '담당자 성함': manager,
+            '스토어명 / 담당자명': storeManager,
             '연락처': phone,
-            '주력 판매채널': channels.length ? channels.join(', ') : '미선택',
-            '관심 품목': products.length ? products.join(', ') : '전체 6종 문의',
-            '문의사항': note || '없음'
+            '주요 판매 채널': channels.length ? channels.join(', ') : '미선택',
+            '관심 거래 형태': dealTypes.length ? dealTypes.join(', ') : '무재고 위탁판매',
+            '문의 내용': note || '전 품목 도매 공급가표 · 마진표 요청'
           };
 
           function showComplete() {
-            successSummary.innerHTML =
-              '<strong>업체명:</strong> ' + company.replace(/</g, '&lt;') + '<br />' +
-              '<strong>담당자:</strong> ' + manager.replace(/</g, '&lt;') + ' (' + phone.replace(/</g, '&lt;') + ')<br />' +
-              '<strong>판매채널:</strong> ' + (channels.length ? channels.join(', ') : '미선택') + '<br />' +
-              '<strong>관심품목:</strong> ' + (products.length ? products.join(', ') : '전체 6종 문의');
-            form.classList.add('is-hidden');
-            successView.classList.remove('is-hidden');
+            if (successSummary) {
+              successSummary.innerHTML =
+                '<strong>스토어 / 담당자:</strong> ' + escapeHtml(storeManager) + '<br />' +
+                '<strong>연락처:</strong> ' + escapeHtml(phone) + '<br />' +
+                '<strong>판매 채널:</strong> ' + escapeHtml(channels.length ? channels.join(', ') : '미선택') + '<br />' +
+                '<strong>거래 형태:</strong> ' + escapeHtml(dealTypes.length ? dealTypes.join(', ') : '무재고 위탁판매');
+            }
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>도매 공급가 · 마진표 즉시 신청하기</span><span aria-hidden="true">→</span>';
-            successView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            submitBtn.innerHTML = '<span>도매 공급가 · 마진표 무료로 받기</span><span aria-hidden="true">→</span>';
+            form.reset();
+            allChips.forEach(function (c) {
+              const inp = c.querySelector('input');
+              if (!inp) return;
+              const isDefault = inp.value === '무재고 위탁판매';
+              inp.checked = isDefault;
+              c.classList.toggle('is-checked', isDefault);
+            });
+            if (autofillBanner) autofillBanner.classList.remove('is-visible');
+            try { localStorage.removeItem('oj_oem_sim'); } catch (err) {}
+            openSuccessModal();
           }
 
           const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
@@ -1079,22 +1298,12 @@
               .then(showComplete)
               .catch(function () {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>도매 공급가 · 마진표 즉시 신청하기</span><span aria-hidden="true">→</span>';
-                showError('전송 중 일시적인 오류가 발생했습니다. 010-2402-4950으로 바로 전화 문의해 주세요.');
+                submitBtn.innerHTML = '<span>도매 공급가 · 마진표 무료로 받기</span><span aria-hidden="true">→</span>';
+                showError('전송 중 일시적인 오류가 발생했습니다. 아래 전화(010-2402-4950)로 바로 문의해 주세요.');
               });
           } else {
-            setTimeout(showComplete, 300);
+            setTimeout(showComplete, 260);
           }
-        });
-      }
-
-      if (resetApplyBtn) {
-        resetApplyBtn.addEventListener('click', function () {
-          form.reset();
-          allChips.forEach(function (c) { c.classList.remove('is-checked'); });
-          if (selectAllBtn) selectAllBtn.textContent = '전체 품목 선택';
-          successView.classList.add('is-hidden');
-          form.classList.remove('is-hidden');
         });
       }
     })();

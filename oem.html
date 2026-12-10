@@ -2745,11 +2745,25 @@
           const params = new URLSearchParams();
           params.set('pkg', pkgLabel);
           params.set('brand', displayBrand);
-          params.set('style', pal.name);
-          params.set('item', state.dish);
+          params.set('product', state.dish);
+          params.set('color', pal.name);
           if (state.slogan) params.set('slogan', state.slogan);
           oemInquiryBtn.href = 'partners.html?' + params.toString() + '#applyForm';
         }
+
+        function saveSimState() {
+          try {
+            localStorage.setItem('oj_oem_sim', JSON.stringify({
+              pkg: pkgLabel,
+              brand: displayBrand,
+              product: state.dish,
+              color: pal.name,
+              slogan: state.slogan || ''
+            }));
+          } catch (err) {}
+        }
+
+        if (withPop) saveSimState();
 
         if (isRound) {
           renderRoundJarMockup();
@@ -2797,61 +2811,18 @@
       if (brandInput) {
         brandInput.addEventListener('input', function () {
           state.brand = brandInput.value.trim();
-          // Mobile preview zoom toggle (tap button or package preview on mobile to inspect up close)
-      const mockupStage = document.getElementById('mockupStage');
-      const mobileZoomBtn = document.getElementById('mobileZoomBtn');
-      const simulatorSection = document.getElementById('labelSimulator');
-
-      function setMobileZoom(zoomed) {
-        if (!mockupStage || !mobileZoomBtn) return;
-        mockupStage.classList.toggle('is-zoomed', zoomed);
-        mobileZoomBtn.classList.toggle('is-active', zoomed);
-        mobileZoomBtn.setAttribute('aria-pressed', String(zoomed));
-        mobileZoomBtn.textContent = zoomed ? '작게 접기' : '크게 보기';
-      }
-
-      if (mobileZoomBtn) {
-        mobileZoomBtn.addEventListener('click', function () {
-          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
-          setMobileZoom(next);
-        });
-      }
-
-      if (packagePhotoWrap) {
-        packagePhotoWrap.addEventListener('click', function () {
-          if (window.innerWidth > 960) return;
-          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
-          setMobileZoom(next);
-        });
-      }
-
-      // Auto-collapse zoomed mobile preview when user interacts with any control so both preview + controls stay visible
-      [brandInput, sloganInput].forEach(function (inp) {
-        if (inp) {
-          inp.addEventListener('focus', function () {
-            if (window.innerWidth <= 960) setMobileZoom(false);
-          });
-        }
-      });
-
-      // Keep floating CTA out of the way on mobile while user is actively using the simulator
-      function syncMobileFloatingVisibility() {
-        if (!simulatorSection) return;
-        if (window.innerWidth > 768) {
-          document.body.classList.remove('is-simulator-active');
-          return;
-        }
-        const rect = simulatorSection.getBoundingClientRect();
-        // Active while simulator bottom is still occupying more than 160px of the viewport
-        const inSimulator = rect.top < window.innerHeight - 80 && rect.bottom > 160;
-        document.body.classList.toggle('is-simulator-active', inSimulator);
-      }
-
-      window.addEventListener('scroll', syncMobileFloatingVisibility, { passive: true });
-      window.addEventListener('resize', syncMobileFloatingVisibility);
-      syncMobileFloatingVisibility();
-
-      syncUI(false);
+          syncUI(false);
+          try {
+            const pal = PALETTES[state.swatch] || PALETTES['royal-red'];
+            const pkgLabel = state.pkgType === 'round' ? '원형 용기 (뚜껑 원형 라벨)' : '사각 용기 (셀러 맞춤 종이 슬리브)';
+            localStorage.setItem('oj_oem_sim', JSON.stringify({
+              pkg: pkgLabel,
+              brand: state.brand || '청담밥상',
+              product: state.dish,
+              color: pal.name,
+              slogan: state.slogan || ''
+            }));
+          } catch (err) {}
         });
       }
 
@@ -2869,61 +2840,18 @@
         sloganInput.addEventListener('input', function () {
           state.slogan = sloganInput.value.trim();
           state.sloganEdited = true;
-          // Mobile preview zoom toggle (tap button or package preview on mobile to inspect up close)
-      const mockupStage = document.getElementById('mockupStage');
-      const mobileZoomBtn = document.getElementById('mobileZoomBtn');
-      const simulatorSection = document.getElementById('labelSimulator');
-
-      function setMobileZoom(zoomed) {
-        if (!mockupStage || !mobileZoomBtn) return;
-        mockupStage.classList.toggle('is-zoomed', zoomed);
-        mobileZoomBtn.classList.toggle('is-active', zoomed);
-        mobileZoomBtn.setAttribute('aria-pressed', String(zoomed));
-        mobileZoomBtn.textContent = zoomed ? '작게 접기' : '크게 보기';
-      }
-
-      if (mobileZoomBtn) {
-        mobileZoomBtn.addEventListener('click', function () {
-          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
-          setMobileZoom(next);
-        });
-      }
-
-      if (packagePhotoWrap) {
-        packagePhotoWrap.addEventListener('click', function () {
-          if (window.innerWidth > 960) return;
-          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
-          setMobileZoom(next);
-        });
-      }
-
-      // Auto-collapse zoomed mobile preview when user interacts with any control so both preview + controls stay visible
-      [brandInput, sloganInput].forEach(function (inp) {
-        if (inp) {
-          inp.addEventListener('focus', function () {
-            if (window.innerWidth <= 960) setMobileZoom(false);
-          });
-        }
-      });
-
-      // Keep floating CTA out of the way on mobile while user is actively using the simulator
-      function syncMobileFloatingVisibility() {
-        if (!simulatorSection) return;
-        if (window.innerWidth > 768) {
-          document.body.classList.remove('is-simulator-active');
-          return;
-        }
-        const rect = simulatorSection.getBoundingClientRect();
-        // Active while simulator bottom is still occupying more than 160px of the viewport
-        const inSimulator = rect.top < window.innerHeight - 80 && rect.bottom > 160;
-        document.body.classList.toggle('is-simulator-active', inSimulator);
-      }
-
-      window.addEventListener('scroll', syncMobileFloatingVisibility, { passive: true });
-      window.addEventListener('resize', syncMobileFloatingVisibility);
-      syncMobileFloatingVisibility();
-
-      syncUI(false);
+          syncUI(false);
+          try {
+            const pal = PALETTES[state.swatch] || PALETTES['royal-red'];
+            const pkgLabel = state.pkgType === 'round' ? '원형 용기 (뚜껑 원형 라벨)' : '사각 용기 (셀러 맞춤 종이 슬리브)';
+            localStorage.setItem('oj_oem_sim', JSON.stringify({
+              pkg: pkgLabel,
+              brand: state.brand || '청담밥상',
+              product: state.dish,
+              color: pal.name,
+              slogan: state.slogan || ''
+            }));
+          } catch (err) {}
         });
       }
 
