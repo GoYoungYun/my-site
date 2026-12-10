@@ -830,12 +830,11 @@
             <video
               id="processFilmVideo"
               class="process-film-video"
-              autoplay
               muted
               loop
               playsinline
               webkit-playsinline
-              preload="auto"
+              preload="metadata"
               poster="gif/oj_process_poster.jpg"
               aria-label="오제이씨푸드 산지 경매부터 당일 직배송까지 원스톱 공정 영상"
             >
@@ -1212,6 +1211,17 @@
 
       let userPaused = false;
       let activeSceneIdx = -1;
+      let filmInView = false;
+      let filmPlayTimer = null;
+      let filmStartedOnce = false;
+      let waitingForMobileUnlock = false;
+
+      function clearFilmTimer() {
+        if (filmPlayTimer) {
+          clearTimeout(filmPlayTimer);
+          filmPlayTimer = null;
+        }
+      }
 
       function syncToggleUI(isPaused) {
         if (!stage || !toggleBtn || !toggleIcon || !toggleLabel) return;
@@ -1221,19 +1231,44 @@
         toggleBtn.setAttribute('aria-label', isPaused ? '공정 영상 재생' : '공정 영상 일시정지');
       }
 
-      function tryPlay() {
+      function tryPlay(forceImmediate) {
         if (!video || userPaused) return;
+        if (!forceImmediate && !filmInView) return;
         video.muted = true;
         video.defaultMuted = true;
         video.loop = true;
         video.playsInline = true;
+        if (!filmStartedOnce && !forceImmediate) {
+          try {
+            if (video.readyState >= 1) video.currentTime = 0;
+          } catch (err) {}
+          filmStartedOnce = true;
+        }
         const p = video.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
+            waitingForMobileUnlock = false;
             syncToggleUI(false);
           }).catch(function () {
-            // Will retry on next user interaction / visibility change
+            waitingForMobileUnlock = true;
           });
+        }
+      }
+
+      function scheduleFilmPlay() {
+        clearFilmTimer();
+        if (!video || userPaused || !filmInView) return;
+        filmPlayTimer = setTimeout(function () {
+          filmPlayTimer = null;
+          tryPlay(false);
+        }, 500);
+      }
+
+      function pauseFilmOutOfView() {
+        clearFilmTimer();
+        waitingForMobileUnlock = false;
+        if (video && !video.paused) {
+          video.pause();
         }
       }
 
@@ -1271,23 +1306,27 @@
         video.defaultMuted = true;
         video.loop = true;
         video.playsInline = true;
+        video.autoplay = false;
+        video.pause();
+        syncToggleUI(true);
 
         video.addEventListener('loadedmetadata', function () {
-          tryPlay();
+          if (!filmStartedOnce && video.paused) {
+            try { video.currentTime = 0; } catch (err) {}
+          }
           updateFilmUI();
         });
-        video.addEventListener('canplay', tryPlay);
         video.addEventListener('timeupdate', updateFilmUI);
         video.addEventListener('play', function () {
           syncToggleUI(false);
         });
         video.addEventListener('pause', function () {
-          if (userPaused) syncToggleUI(true);
+          syncToggleUI(true);
         });
         video.addEventListener('ended', function () {
-          if (!userPaused) {
+          if (!userPaused && filmInView) {
             video.currentTime = 0;
-            tryPlay();
+            tryPlay(false);
           }
         });
 
@@ -1299,21 +1338,25 @@
 
         sceneChips.forEach(function (chip) {
           chip.addEventListener('click', function () {
+            clearFilmTimer();
             const targetTime = parseFloat(chip.getAttribute('data-time') || '0');
             if (!isNaN(targetTime)) {
               video.currentTime = targetTime;
             }
+            filmStartedOnce = true;
             userPaused = false;
-            tryPlay();
+            tryPlay(true);
             updateFilmUI();
           });
         });
 
         if (toggleBtn) {
           toggleBtn.addEventListener('click', function () {
+            clearFilmTimer();
             if (video.paused) {
+              filmStartedOnce = true;
               userPaused = false;
-              tryPlay();
+              tryPlay(true);
             } else {
               userPaused = true;
               video.pause();
@@ -1323,28 +1366,44 @@
         }
 
         document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'visible') tryPlay();
+          if (document.visibilityState === 'visible') {
+            if (filmInView && !userPaused) scheduleFilmPlay();
+          } else {
+            pauseFilmOutOfView();
+          }
         });
-        window.addEventListener('pageshow', tryPlay);
+        window.addEventListener('pageshow', function () {
+          if (filmInView && !userPaused) scheduleFilmPlay();
+        });
 
         const resumeOnGesture = function () {
-          tryPlay();
+          if (waitingForMobileUnlock && filmInView && !userPaused) {
+            tryPlay(false);
+          }
         };
-        window.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true });
-        window.addEventListener('click', resumeOnGesture, { once: true, passive: true });
+        window.addEventListener('touchstart', resumeOnGesture, { passive: true });
+        window.addEventListener('click', resumeOnGesture, { passive: true });
 
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting && !userPaused) {
-                tryPlay();
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+                if (!filmInView) {
+                  filmInView = true;
+                  if (!userPaused) scheduleFilmPlay();
+                }
+              } else if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
+                filmInView = false;
+                pauseFilmOutOfView();
               }
             });
-          }, { threshold: 0.15 });
+          }, { threshold: [0, 0.15, 0.35] });
           io.observe(video);
+        } else {
+          filmInView = true;
+          scheduleFilmPlay();
         }
 
-        tryPlay();
         updateFilmUI();
       }
     })();

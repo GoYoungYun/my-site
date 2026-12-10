@@ -1418,7 +1418,6 @@
           <div class="process-media-card reveal">
             <video
               id="homeProcessVideo"
-              autoplay
               muted
               loop
               playsinline
@@ -1952,28 +1951,115 @@
       window.addEventListener('ojseafood:introDone', syncFloatingVisibility);
       syncFloatingVisibility();
 
-      // 4. Keep Home Process Preview Video Looping Smoothly
+      // 4. Scroll-Triggered Playback for Home Process Preview Video (Plays 0.5s After Entering View)
       const homeProcessVideo = document.getElementById('homeProcessVideo');
       if (homeProcessVideo) {
         homeProcessVideo.muted = true;
         homeProcessVideo.defaultMuted = true;
         homeProcessVideo.playsInline = true;
         homeProcessVideo.loop = true;
+        homeProcessVideo.autoplay = false;
+        homeProcessVideo.pause();
 
-        function playPreview() {
-          const p = homeProcessVideo.play();
-          if (p && typeof p.catch === 'function') p.catch(function () {});
+        let processInView = false;
+        let processPlayTimer = null;
+        let processStartedOnce = false;
+        let waitingForMobileUnlock = false;
+
+        function clearProcessTimer() {
+          if (processPlayTimer) {
+            clearTimeout(processPlayTimer);
+            processPlayTimer = null;
+          }
         }
+
+        function startProcessPlayback() {
+          if (!processInView || document.body.classList.contains('is-intro-active')) return;
+          if (!processStartedOnce) {
+            try {
+              if (homeProcessVideo.readyState >= 1) {
+                homeProcessVideo.currentTime = 0;
+              }
+            } catch (err) {}
+            processStartedOnce = true;
+          }
+          const p = homeProcessVideo.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              waitingForMobileUnlock = false;
+            }).catch(function () {
+              waitingForMobileUnlock = true;
+            });
+          }
+        }
+
+        function scheduleProcessPlayback() {
+          clearProcessTimer();
+          if (!processInView || document.body.classList.contains('is-intro-active')) return;
+          processPlayTimer = setTimeout(function () {
+            processPlayTimer = null;
+            startProcessPlayback();
+          }, 500);
+        }
+
+        function pauseProcessPlayback() {
+          clearProcessTimer();
+          waitingForMobileUnlock = false;
+          if (!homeProcessVideo.paused) {
+            homeProcessVideo.pause();
+          }
+        }
+
+        homeProcessVideo.addEventListener('loadedmetadata', function () {
+          if (!processStartedOnce && homeProcessVideo.paused) {
+            try { homeProcessVideo.currentTime = 0; } catch (err) {}
+          }
+        });
+
+        function retryIfBlocked() {
+          if (waitingForMobileUnlock && processInView && !document.body.classList.contains('is-intro-active')) {
+            startProcessPlayback();
+          }
+        }
+        window.addEventListener('touchstart', retryIfBlocked, { passive: true });
+        window.addEventListener('click', retryIfBlocked, { passive: true });
+        homeProcessVideo.addEventListener('click', function () {
+          if (homeProcessVideo.paused) {
+            clearProcessTimer();
+            startProcessPlayback();
+          }
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') {
+            if (processInView) scheduleProcessPlayback();
+          } else {
+            pauseProcessPlayback();
+          }
+        });
+
+        window.addEventListener('ojseafood:introDone', function () {
+          if (processInView) scheduleProcessPlayback();
+        });
 
         if ('IntersectionObserver' in window) {
           const vidObs = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) playPreview();
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+                if (!processInView) {
+                  processInView = true;
+                  scheduleProcessPlayback();
+                }
+              } else if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
+                processInView = false;
+                pauseProcessPlayback();
+              }
             });
-          }, { threshold: 0.2 });
+          }, { threshold: [0, 0.15, 0.35] });
           vidObs.observe(homeProcessVideo);
         } else {
-          playPreview();
+          processInView = true;
+          scheduleProcessPlayback();
         }
       }
 
