@@ -1,14 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>오제이씨푸드 | 산지 경매 직송 · B2B 원스톱 제조 본사</title>
-  <meta name="description"
-    content="새벽 경매장 원물부터 고객 문 앞 직배송까지, 오제이씨푸드. 중간 유통 마진 0%, 상세페이지·GIF 무료 지원부터 맞춤 라벨링까지 원스톱으로 함께하는 B2B 수산물 장류 제조 본사입니다." />
-  <meta name="keywords"
-    content="오제이씨푸드, OJSEAFOOD, 수산물 위탁판매, 해산물 장류 위탁판매, B2B 수산물 도매, 간장게장 위탁, 양념게장 위탁, 새우장 위탁, 연어장 위탁, 꼬막장 위탁, 인천 가좌동 수산물" />
+  <meta name="description" content="새벽 경매장 원물부터 고객 문 앞 직배송까지, 오제이씨푸드. 중간 유통 마진 0%, 상세페이지·GIF 무료 지원부터 맞춤 라벨링까지 원스톱으로 함께하는 B2B 수산물 장류 제조 본사입니다." />
+  <meta name="keywords" content="오제이씨푸드, OJSEAFOOD, 수산물 위탁판매, 해산물 장류 위탁판매, B2B 수산물 도매, 간장게장 위탁, 양념게장 위탁, 새우장 위탁, 연어장 위탁, 꼬막장 위탁, 인천 가좌동 수산물" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpg" />
   <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpg" />
@@ -23,8 +20,7 @@
 
   <!-- Pretendard Font & Shared Stylesheet -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/site.css" />
 
   <style>
@@ -55,88 +51,28 @@
       height: 100dvh;
       z-index: 9999;
       background:
-        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(14, 62, 130, 0.34) 0%, rgba(10, 22, 54, 0.62) 48%, rgba(4, 8, 22, 0.99) 82%),
-        linear-gradient(180deg, #040814 0%, #08132B 52%, #050B1D 100%);
+        radial-gradient(circle at 50% 34%, rgba(72, 93, 171, 0.34) 0%, rgba(16, 25, 58, 0.56) 44%, rgba(7, 12, 31, 0.99) 76%),
+        linear-gradient(180deg, #070C1F 0%, #0D1636 52%, #091029 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: #E8F2FF;
       overflow: visible;
-      opacity: 1;
       transform: translate3d(0, 0, 0);
-      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.52s ease;
-      will-change: transform, opacity;
+      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
       cursor: pointer;
       touch-action: none;
     }
 
     .ocean-intro.is-leaving {
-      transform: translate3d(0, -108%, 0);
-      opacity: 0;
+      transform: translate3d(0, -112%, 0);
       pointer-events: none;
     }
 
     .ocean-intro.is-done {
       display: none;
-    }
-
-    /* Subtle Underwater Volumetric Caustic Beams */
-    .intro-caustics {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .intro-caustics::before,
-    .intro-caustics::after {
-      content: '';
-      position: absolute;
-      top: -18%;
-      width: 58vw;
-      height: 115%;
-      pointer-events: none;
-      opacity: 0.48;
-      will-change: transform;
-    }
-
-    .intro-caustics::before {
-      left: 2%;
-      background: radial-gradient(ellipse 55% 65% at 45% 22%, rgba(1, 171, 232, 0.2) 0%, rgba(1, 171, 232, 0.05) 48%, transparent 76%);
-      transform: rotate(-14deg);
-      animation: causticDriftA 7.5s ease-in-out infinite alternate;
-    }
-
-    .intro-caustics::after {
-      right: 2%;
-      background: radial-gradient(ellipse 55% 65% at 55% 24%, rgba(72, 93, 171, 0.24) 0%, rgba(0, 188, 232, 0.06) 46%, transparent 74%);
-      transform: rotate(12deg);
-      animation: causticDriftB 8.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes causticDriftA {
-      0% {
-        transform: rotate(-16deg) translate3d(-2%, 0, 0);
-        opacity: 0.34;
-      }
-
-      100% {
-        transform: rotate(-10deg) translate3d(3%, 2%, 0);
-        opacity: 0.56;
-      }
-    }
-
-    @keyframes causticDriftB {
-      0% {
-        transform: rotate(14deg) translate3d(2%, 0, 0);
-        opacity: 0.3;
-      }
-
-      100% {
-        transform: rotate(8deg) translate3d(-3%, 2%, 0);
-        opacity: 0.52;
-      }
     }
 
     .intro-ambient-bubbles {
@@ -148,90 +84,22 @@
 
     .intro-ambient-bubbles span {
       position: absolute;
-      bottom: -20px;
+      bottom: -16px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 32%, rgba(224, 244, 255, 0.72), rgba(1, 171, 232, 0.14) 60%, transparent 100%);
-      border: 0.5px solid rgba(186, 230, 253, 0.26);
-      animation: introBubbleRise 6.2s ease-in infinite;
+      background: rgba(1, 171, 232, 0.18);
+      animation: introBubbleRise 5.4s ease-in infinite;
     }
 
-    .intro-ambient-bubbles span:nth-child(1) {
-      left: 14%;
-      width: 5px;
-      height: 5px;
-      animation-delay: 0s;
-      animation-duration: 6.4s;
-    }
-
-    .intro-ambient-bubbles span:nth-child(2) {
-      left: 26%;
-      width: 3px;
-      height: 3px;
-      animation-delay: 1.1s;
-      animation-duration: 5.4s;
-      opacity: 0.7;
-    }
-
-    .intro-ambient-bubbles span:nth-child(3) {
-      left: 38%;
-      width: 7px;
-      height: 7px;
-      animation-delay: 0.4s;
-      animation-duration: 7.2s;
-      filter: blur(0.6px);
-    }
-
-    .intro-ambient-bubbles span:nth-child(4) {
-      left: 53%;
-      width: 4px;
-      height: 4px;
-      animation-delay: 1.8s;
-      animation-duration: 5.8s;
-    }
-
-    .intro-ambient-bubbles span:nth-child(5) {
-      left: 66%;
-      width: 6px;
-      height: 6px;
-      animation-delay: 0.7s;
-      animation-duration: 6.8s;
-    }
-
-    .intro-ambient-bubbles span:nth-child(6) {
-      left: 78%;
-      width: 3.5px;
-      height: 3.5px;
-      animation-delay: 2.1s;
-      animation-duration: 5.2s;
-    }
-
-    .intro-ambient-bubbles span:nth-child(7) {
-      left: 88%;
-      width: 5.5px;
-      height: 5.5px;
-      animation-delay: 0.9s;
-      animation-duration: 6.6s;
-      filter: blur(0.5px);
-    }
+    .intro-ambient-bubbles span:nth-child(1) { left: 18%; width: 5px; height: 5px; animation-delay: 0s; animation-duration: 5.8s; }
+    .intro-ambient-bubbles span:nth-child(2) { left: 34%; width: 3.5px; height: 3.5px; animation-delay: 0.9s; animation-duration: 4.9s; }
+    .intro-ambient-bubbles span:nth-child(3) { left: 52%; width: 6.5px; height: 6.5px; animation-delay: 0.3s; animation-duration: 6.1s; }
+    .intro-ambient-bubbles span:nth-child(4) { left: 68%; width: 4.5px; height: 4.5px; animation-delay: 1.4s; animation-duration: 5.2s; }
+    .intro-ambient-bubbles span:nth-child(5) { left: 82%; width: 6px; height: 6px; animation-delay: 0.6s; animation-duration: 5.6s; }
 
     @keyframes introBubbleRise {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.75);
-        opacity: 0;
-      }
-
-      20% {
-        opacity: 0.55;
-      }
-
-      75% {
-        opacity: 0.35;
-      }
-
-      100% {
-        transform: translateY(-82vh) translateX(10px) scale(1.12);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      25% { opacity: 0.52; }
+      100% { transform: translateY(-78vh) scale(1.1); opacity: 0; }
     }
 
     .intro-center {
@@ -242,94 +110,63 @@
       align-items: center;
       text-align: center;
       padding: 24px;
-      width: 100%;
-      max-width: 420px;
-    }
-
-    .intro-emblem-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 30px;
     }
 
     .intro-droplet-wrap {
       position: relative;
-      width: min(296px, 74vw);
-      aspect-ratio: 811 / 645;
+      width: min(296px, 76vw);
+      aspect-ratio: 744 / 564;
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      filter: drop-shadow(0 0 18px rgba(1, 171, 232, 0.22));
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
     }
 
     .ocean-intro.is-full .intro-droplet-wrap {
-      transform: scale(1.035);
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 36px rgba(0, 188, 232, 0.5));
     }
 
-    .intro-droplet-canvas {
+    .intro-droplet-svg {
       width: 100%;
       height: 100%;
       display: block;
+      overflow: visible;
     }
 
-    .intro-spark {
-      animation: introSparkPulse 2.6s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .intro-spark:nth-of-type(2) {
-      animation-delay: 0.8s;
-    }
-
-    .intro-spark:nth-of-type(3) {
-      animation-delay: 1.6s;
-    }
+    .intro-spark { animation: introSparkPulse 2.4s ease-in-out infinite; }
+    .intro-spark:nth-of-type(2) { animation-delay: 0.7s; }
+    .intro-spark:nth-of-type(3) { animation-delay: 1.4s; }
 
     @keyframes introSparkPulse {
-
-      0%,
-      100% {
-        opacity: 0.2;
-        transform: scale(0.8);
-      }
-
-      50% {
-        opacity: 0.9;
-        transform: scale(1.25);
-      }
+      0%, 100% { opacity: 0.22; transform: scale(0.85); }
+      50% { opacity: 0.92; transform: scale(1.18); }
     }
 
     .intro-text {
-      font-size: clamp(0.96rem, 1.55vw, 1.08rem);
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
       font-weight: 500;
-      letter-spacing: 0.24em;
-      text-indent: 0.24em;
-      background: linear-gradient(90deg, rgba(198, 224, 255, 0.78) 0%, #FFFFFF 50%, rgba(186, 230, 253, 0.82) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 26px;
+      letter-spacing: 0.12em;
+      color: rgba(235, 244, 255, 0.9);
+      margin-bottom: 24px;
     }
 
     .intro-horizon-wrap {
-      width: min(304px, 78vw);
+      width: 244px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 13px;
+      gap: 10px;
     }
 
     .intro-horizon-track {
       position: relative;
       width: 100%;
-      height: 3px;
-      background: rgba(148, 197, 255, 0.14);
+      height: 2px;
+      background: rgba(140, 178, 232, 0.22);
       border-radius: 999px;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
     }
 
     .intro-horizon-fill {
@@ -337,99 +174,51 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 100%;
-      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 56%, #7DD3FC 100%);
+      width: 0%;
+      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 52%, #00BCE8 100%);
       border-radius: 999px;
-      box-shadow: 0 0 12px rgba(0, 188, 232, 0.68);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-    }
-
-    .intro-horizon-orb {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      width: 7px;
-      height: 7px;
-      margin-left: -3.5px;
-      border-radius: 50%;
-      background: #E0F7FF;
-      box-shadow: 0 0 10px 2px rgba(0, 188, 232, 0.95);
-      transform: translate3d(0, -50%, 0);
-      will-change: transform;
-      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 188, 232, 0.75);
     }
 
     .intro-sail-crab {
       position: absolute;
-      top: -26px;
-      left: 0;
-      width: 30px;
-      height: 24px;
-      margin-left: -15px;
-      transform: translate3d(0, 0, 0);
-      filter: drop-shadow(0 2px 6px rgba(251, 113, 133, 0.45));
+      top: -28px;
+      left: 0%;
+      width: 34px;
+      height: 34px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 2px 8px rgba(0, 188, 232, 0.34)) drop-shadow(0 0 12px rgba(72, 93, 171, 0.28));
       display: inline-flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      will-change: transform;
     }
 
-    .intro-sail-crab svg {
+    .intro-sail-crab img {
       width: 100%;
       height: 100%;
+      object-fit: contain;
       display: block;
-      animation: crabScuttle 0.38s ease-in-out infinite;
+      filter: saturate(0.7) brightness(0.84) contrast(1.06) hue-rotate(-8deg);
+      opacity: 0.92;
+      animation: crabScuttle 0.42s ease-in-out infinite;
       transform-origin: center bottom;
     }
 
     @keyframes crabScuttle {
-
-      0%,
-      100% {
-        transform: translateY(0) rotate(-4deg);
-      }
-
-      50% {
-        transform: translateY(-2.2px) rotate(4deg);
-      }
+      0%, 100% { transform: translateY(0) rotate(-7deg); }
+      50% { transform: translateY(-3.5px) rotate(7deg); }
     }
 
     .intro-meta-row {
       width: 100%;
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 2px;
-    }
-
-    .intro-stage-label {
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: rgba(186, 214, 248, 0.64);
-      transition: opacity 0.25s ease;
-    }
-
-    .intro-percent-wrap {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: rgba(210, 228, 252, 0.76);
       font-variant-numeric: tabular-nums;
-      color: #F0F8FF;
-      font-size: 1.06rem;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-    }
-
-    .intro-percent-wrap small {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #38BDF8;
-      letter-spacing: 0;
     }
 
     .intro-bottom-wave {
@@ -476,11 +265,13 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(104deg,
-          rgba(8, 15, 34, 0.84) 0%,
-          rgba(8, 15, 34, 0.62) 42%,
-          rgba(8, 15, 34, 0.24) 76%,
-          rgba(8, 15, 34, 0.36) 100%);
+      background: linear-gradient(
+        104deg,
+        rgba(8, 15, 34, 0.84) 0%,
+        rgba(8, 15, 34, 0.62) 42%,
+        rgba(8, 15, 34, 0.24) 76%,
+        rgba(8, 15, 34, 0.36) 100%
+      );
       pointer-events: none;
     }
 
@@ -539,15 +330,10 @@
       transform: translateY(-50%) scale(1.06);
     }
 
-    .hero-arrow-prev {
-      left: 22px;
-    }
+    .hero-arrow-prev { left: 22px; }
+    .hero-arrow-next { right: 22px; }
 
-    .hero-arrow-next {
-      right: 22px;
-    }
-
-    .hero>.container {
+    .hero > .container {
       position: relative;
       z-index: 3;
     }
@@ -711,7 +497,7 @@
       justify-content: center;
     }
 
-    .trust-metric+.trust-metric::before {
+    .trust-metric + .trust-metric::before {
       content: '';
       position: absolute;
       left: 0;
@@ -1184,7 +970,6 @@
        Responsive Rules (Home)
     ========================================= */
     @media (max-width: 960px) {
-
       .process-split,
       .oem-banner-card {
         grid-template-columns: 1fr;
@@ -1215,10 +1000,12 @@
       }
 
       .hero-carousel-bg::after {
-        background: linear-gradient(180deg,
-            rgba(8, 15, 34, 0.64) 0%,
-            rgba(8, 15, 34, 0.36) 46%,
-            rgba(8, 15, 34, 0.74) 100%);
+        background: linear-gradient(
+          180deg,
+          rgba(8, 15, 34, 0.64) 0%,
+          rgba(8, 15, 34, 0.36) 46%,
+          rgba(8, 15, 34, 0.74) 100%
+        );
       }
 
       .hero-kicker {
@@ -1396,73 +1183,65 @@
     }
   </style>
 </head>
-
 <body class="is-intro-active is-hero-visible">
   <!-- 0. Midnight Ocean OJSEAFOOD Intro Preloader -->
   <div class="ocean-intro" id="oceanIntro" role="status" aria-label="바다의 신선함을 담는 중" title="클릭하면 바로 시작합니다">
-    <div class="intro-caustics" aria-hidden="true"></div>
     <div class="intro-ambient-bubbles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
     </div>
 
     <div class="intro-center">
-      <div class="intro-emblem-stage" aria-hidden="true">
-        <div class="intro-droplet-wrap">
-          <canvas class="intro-droplet-canvas" id="introLogoCanvas" width="811" height="645"></canvas>
-        </div>
+      <div class="intro-droplet-wrap" aria-hidden="true">
+        <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" shape-rendering="geometricPrecision">
+          <defs>
+            <g id="ojVectorBrand">
+              <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+              <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+              <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+              <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+              <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+              <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+              <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+              <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+              <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+              <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+              <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+              <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+            </g>
+
+            <mask id="ojLogoWaveMask" maskUnits="userSpaceOnUse" x="-20" y="0" width="784" height="564">
+              <rect x="-20" y="0" width="784" height="564" fill="#000000" />
+              <path id="introWaveBack" d="M-20 564 H764 V640 H-20 Z" fill="rgba(255,255,255,0.48)" />
+              <path id="introWaveFront" d="M-20 564 H764 V640 H-20 Z" fill="#FFFFFF" />
+            </mask>
+          </defs>
+
+          <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" opacity="0.18" />
+          <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
+          <circle class="intro-spark" cx="158" cy="96" r="4.2" fill="#00BCE8" />
+          <circle class="intro-spark" cx="596" cy="244" r="3.6" fill="#D6EEFF" />
+          <circle class="intro-spark" cx="578" cy="36" r="3.2" fill="#01ABE8" />
+        </svg>
       </div>
 
       <p class="intro-text">바다의 신선함을 담는 중</p>
 
       <div class="intro-horizon-wrap">
-        <div class="intro-horizon-track" id="introHorizonTrack">
+        <div class="intro-horizon-track">
           <div class="intro-horizon-fill" id="introHorizonFill"></div>
-          <span class="intro-horizon-orb" id="introHorizonOrb" aria-hidden="true"></span>
           <span class="intro-sail-crab" id="introSailCrab" aria-hidden="true">
-            <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Minimal Coral Orange (#FB7185) Line-Art Crab -->
-              <!-- Pincer Arms & Claws -->
-              <path d="M11.6 13.4 C8.4 12.2 6.8 9.6 7.5 6.8 C8.1 4.6 10.2 3.8 11.4 5.1 C10.4 6.2 10.6 7.8 11.8 8.3"
-                stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M24.4 13.4 C27.6 12.2 29.2 9.6 28.5 6.8 C27.9 4.6 25.8 3.8 24.6 5.1 C25.6 6.2 25.4 7.8 24.2 8.3"
-                stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Eye Stalks & Eyes -->
-              <path d="M14.8 11.8 L14.2 8.8 M21.2 11.8 L21.8 8.8" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <circle cx="14.1" cy="8.1" r="1.15" fill="#FDA4AF" />
-              <circle cx="21.9" cy="8.1" r="1.15" fill="#FDA4AF" />
-              <!-- Legs (Left) -->
-              <path d="M10.4 16.4 C7.4 16.2 5.2 17.5 3.6 19.8" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <path d="M11.0 18.8 C8.2 19.2 6.2 20.8 5.0 23.2" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <path d="M12.6 20.8 C10.6 21.8 9.4 23.4 8.8 25.4" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <!-- Legs (Right) -->
-              <path d="M25.6 16.4 C28.6 16.2 30.8 17.5 32.4 19.8" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <path d="M25.0 18.8 C27.8 19.2 29.8 20.8 31.0 23.2" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <path d="M23.4 20.8 C25.4 21.8 26.6 23.4 27.2 25.4" stroke="#FB7185" stroke-width="1.6"
-                stroke-linecap="round" />
-              <!-- Minimalist Shell Carapace -->
-              <ellipse cx="18" cy="16.8" rx="7.6" ry="5.3" fill="rgba(251, 113, 133, 0.15)" stroke="#FB7185"
-                stroke-width="1.85" />
-              <path d="M14.4 16.4 C15.8 17.6 20.2 17.6 21.6 16.4" stroke="#FDA4AF" stroke-width="1.2"
-                stroke-linecap="round" opacity="0.7" />
-            </svg>
+            <img src="image/main/crab.png" alt="" />
           </span>
         </div>
         <div class="intro-meta-row">
-          <span class="intro-stage-label" id="introStageLabel">산지 새벽 경매</span>
-          <span class="intro-percent-wrap"><span id="introPercent">0</span><small>%</small></span>
+          <span id="introPercent">0%</span>
         </div>
       </div>
     </div>
 
     <div class="intro-bottom-wave" aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,0 L1440,0 L1440,56 C1220,126 1020,14 720,76 C420,136 220,18 0,68 Z" fill="#050B1D" />
+        <path d="M0,0 L1440,0 L1440,56 C1220,126 1020,14 720,76 C420,136 220,18 0,68 Z" fill="#070C1F" />
       </svg>
     </div>
   </div>
@@ -1471,31 +1250,19 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="오제이씨푸드 홈으로 이동">
-        <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg"
-          shape-rendering="geometricPrecision" aria-hidden="true">
+        <svg class="brand-logo-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
           <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
           <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
           <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
-          <path fill-rule="evenodd"
-            d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z"
-            fill="#00BCE8" />
-          <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z"
-            fill="#00BCE8" />
-          <path
-            d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z"
-            fill="#485DAB" />
+          <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+          <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+          <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
           <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
-          <path fill-rule="evenodd"
-            d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
           <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
-          <path fill-rule="evenodd"
-            d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z"
-            fill="#485DAB" />
-          <path fill-rule="evenodd"
-            d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z"
-            fill="#485DAB" />
-          <path fill-rule="evenodd"
-            d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+          <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
         </svg>
       </a>
 
@@ -1509,18 +1276,15 @@
         </ul>
         <a href="tel:01024024950" class="header-cta" aria-label="전화 문의 010-2402-4950">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           010-2402-4950
         </a>
       </nav>
 
-      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false"
-        aria-controls="mobileMenu">
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
@@ -1568,14 +1332,12 @@
 
       <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrevBtn" aria-label="이전 배경 이미지">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-            stroke-linejoin="round" />
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
       <button type="button" class="hero-arrow hero-arrow-next" id="heroNextBtn" aria-label="다음 배경 이미지">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-            stroke-linejoin="round" />
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
 
@@ -1605,8 +1367,7 @@
       <div class="hero-carousel-bar">
         <div class="container hero-bar-inner">
           <div class="hero-dots" id="heroDots" role="tablist" aria-label="배경 상품 선택">
-            <button type="button" class="hero-dot-btn is-active" data-index="0" role="tab"
-              aria-selected="true">간장게장</button>
+            <button type="button" class="hero-dot-btn is-active" data-index="0" role="tab" aria-selected="true">간장게장</button>
             <button type="button" class="hero-dot-btn" data-index="1" role="tab" aria-selected="false">양념게장</button>
             <button type="button" class="hero-dot-btn" data-index="2" role="tab" aria-selected="false">간장새우장</button>
             <button type="button" class="hero-dot-btn" data-index="3" role="tab" aria-selected="false">양념새우장</button>
@@ -1655,8 +1416,17 @@
       <div class="container">
         <div class="process-split">
           <div class="process-media-card reveal">
-            <video id="homeProcessVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata"
-              poster="gif/oj_process_poster.jpg" aria-label="오제이씨푸드 산지 경매부터 당일 출고까지 직영 원스톱 공정 영상">
+            <video
+              id="homeProcessVideo"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              poster="gif/oj_process_poster.jpg"
+              aria-label="오제이씨푸드 산지 경매부터 당일 출고까지 직영 원스톱 공정 영상"
+            >
               <source src="gif/oj_process_18s.mp4" type="video/mp4" />
             </video>
             <span class="process-media-badge">
@@ -1866,8 +1636,7 @@
         <span class="footer-sep" aria-hidden="true">|</span>
         <span>
           주소:
-          <a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228"
-            target="_blank" rel="noopener noreferrer">인천 서해구 가좌동 178-228</a>
+          <a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EA%B0%80%EC%A2%8C%EB%8F%99%20178-228" target="_blank" rel="noopener noreferrer">인천 서해구 가좌동 178-228</a>
         </span>
       </div>
       <p class="footer-copy">COPYRIGHT &copy; 오제이씨푸드. ALL RIGHTS RESERVED.</p>
@@ -1880,8 +1649,7 @@
       <span class="floating-kakao-tooltip" role="tooltip">카톡 빠른 문의</span>
       <button type="button" class="floating-kakao-btn" id="kakaoQuickBtn" aria-label="카카오톡 빠른 단가 및 입점 문의">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z" />
+          <path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.84 5.24 4.62 6.64-.15.55-.96 3.55-.99 3.79 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.36-2.2 3.89-2.57.7.1 1.43.16 2.18.16 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/>
         </svg>
       </button>
     </div>
@@ -1895,9 +1663,7 @@
       <a href="partners.html#applyForm" class="floating-main-btn" id="floatingMainCtaBtn">
         <span class="floating-main-icon" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 8.5L12 3.5L3 8.5M21 8.5V15.5L12 20.5M21 8.5L12 13.5M12 20.5L3 15.5V8.5M12 20.5V13.5M3 8.5L12 13.5M16.5 6L7.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="floating-main-copy">
@@ -1906,8 +1672,7 @@
         </span>
         <span class="floating-main-arrow" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
-              stroke-linejoin="round" />
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
       </a>
@@ -1915,8 +1680,7 @@
   </div>
 
   <!-- Common Kakao Quick Consultation Modal -->
-  <div class="site-modal-backdrop" id="kakaoModal" role="dialog" aria-modal="true" aria-labelledby="kakaoModalTitle"
-    aria-hidden="true">
+  <div class="site-modal-backdrop" id="kakaoModal" role="dialog" aria-modal="true" aria-labelledby="kakaoModalTitle" aria-hidden="true">
     <div class="site-modal-dialog">
       <div class="site-modal-header">
         <span class="site-modal-badge">KAKAO · 빠른 상담</span>
@@ -1929,8 +1693,7 @@
           도매 공급가표, 예상 마진율, 맞춤 라벨링(OEM/PB) 조건 등 궁금한 점을 편하신 채널로 바로 문의해 주세요.
         </p>
         <div class="modal-action-stack">
-          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20B2B%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%20%EA%B3%B5%EA%B8%89%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EB%A7%88%EC%A7%84%ED%91%9C%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."
-            class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
+          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20B2B%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%20%EA%B3%B5%EA%B8%89%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EB%A7%88%EC%A7%84%ED%91%9C%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
           <a href="tel:01024024950" class="modal-action-btn is-blue">010-2402-4950 바로 전화 연결</a>
           <a href="partners.html#applyForm" class="modal-action-btn is-outline">도매 공급가 · 마진표 신청 폼 이동 →</a>
         </div>
@@ -1943,170 +1706,53 @@
     (function () {
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Silky 60/120fps GPU-Accelerated Midnight Ocean Intro (Runs every home visit, 1.2s smooth fill)
+      // 1. Midnight Ocean Intro Preloader (Bulletproof across iOS/Android/In-App WebViews/Battery Saver)
       const oceanIntro = document.getElementById('oceanIntro');
-      const introLogoCanvas = document.getElementById('introLogoCanvas');
-      const introCtx = introLogoCanvas ? introLogoCanvas.getContext('2d') : null;
-      const introHorizonTrack = document.getElementById('introHorizonTrack');
+      const introWaveBack = document.getElementById('introWaveBack');
+      const introWaveFront = document.getElementById('introWaveFront');
       const introHorizonFill = document.getElementById('introHorizonFill');
-      const introHorizonOrb = document.getElementById('introHorizonOrb');
       const introSailCrab = document.getElementById('introSailCrab');
       const introPercent = document.getElementById('introPercent');
-      const introStageLabel = document.getElementById('introStageLabel');
 
       if (oceanIntro) {
-        const DURATION = 1200;
-        const CW = 811;
-        const CH = 645;
+        const DURATION = 3200;
         let introFinished = false;
         let introStarted = false;
-        let startTime = 0;
-        let lastFrameAt = 0;
+        let elapsed = 0;
+        let lastTick = 0;
         let rafId = null;
-        let watchdogTimer = null;
+        let fallbackTimer = null;
         let holdTimer = null;
-        let lastPct = -1;
-        let lastStage = '';
-        let trackWidth = 304;
-        let lastClamped = 0;
-        let lastTimeSec = 0;
 
-        const logoImg = new Image();
-        let logoReady = false;
-        logoImg.onload = function () {
-          logoReady = true;
-          drawLogoFill(lastClamped, lastTimeSec);
-        };
-        logoImg.src = 'logo/ojseafood_logo_alpha.png';
-
-        function measureTrack() {
-          if (introHorizonTrack) {
-            const w = introHorizonTrack.getBoundingClientRect().width;
-            if (w > 0) trackWidth = w;
-          }
-        }
-
-        function traceWaveCurve(ctx, baseY, amp, wavelength, phase) {
-          ctx.moveTo(-20, baseY + Math.sin(phase) * amp);
-          for (let x = 0; x <= CW + 24; x += 24) {
+        function buildWavePath(baseY, amp, wavelength, phase) {
+          let d = 'M -20 ' + (baseY + Math.sin(phase) * amp).toFixed(1);
+          for (let x = 20; x <= 780; x += 40) {
             const y = baseY + Math.sin((x / wavelength) * Math.PI * 2 + phase) * amp;
-            ctx.lineTo(x, y);
+            d += ' L ' + x + ' ' + y.toFixed(1);
           }
-        }
-
-        function drawLogoFill(clamped, timeSec) {
-          if (!introCtx || !logoReady) return;
-          const ctx = introCtx;
-          ctx.clearRect(0, 0, CW, CH);
-
-          const waveY = CH - clamped * (CH + 26);
-          const amp = clamped >= 0.992 ? 0 : 12.5;
-          const backPhase = timeSec * 3.2;
-          const frontPhase = -timeSec * 4.2 + 1.1;
-
-          // 1. Translucent etched base of exact official logo
-          ctx.save();
-          ctx.globalAlpha = 0.22;
-          ctx.drawImage(logoImg, 0, 0, CW, CH);
-          ctx.restore();
-
-          // 2. Back wave soft water layer
-          ctx.save();
-          ctx.beginPath();
-          traceWaveCurve(ctx, waveY - 6, amp * 0.85, 290, backPhase);
-          ctx.lineTo(CW + 24, CH + 30);
-          ctx.lineTo(-20, CH + 30);
-          ctx.closePath();
-          ctx.clip();
-          ctx.globalAlpha = 0.45;
-          ctx.drawImage(logoImg, 0, 0, CW, CH);
-          ctx.restore();
-
-          // 3. Front wave full-color official logo fill
-          ctx.save();
-          ctx.beginPath();
-          traceWaveCurve(ctx, waveY, amp, 250, frontPhase);
-          ctx.lineTo(CW + 24, CH + 30);
-          ctx.lineTo(-20, CH + 30);
-          ctx.closePath();
-          ctx.clip();
-          ctx.globalAlpha = 1;
-          ctx.drawImage(logoImg, 0, 0, CW, CH);
-          ctx.restore();
-
-          // 4. Aqua-white luminous waterline highlight strictly inside official logo silhouette
-          if (clamped > 0.02 && clamped < 0.985) {
-            ctx.save();
-            ctx.globalCompositeOperation = 'source-atop';
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            // Outer soft aqua glow
-            ctx.beginPath();
-            traceWaveCurve(ctx, waveY, amp, 250, frontPhase);
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
-            ctx.lineWidth = 14;
-            ctx.stroke();
-
-            // Mid cyan sheen
-            ctx.beginPath();
-            traceWaveCurve(ctx, waveY, amp, 250, frontPhase);
-            ctx.strokeStyle = 'rgba(186, 230, 253, 0.66)';
-            ctx.lineWidth = 7;
-            ctx.stroke();
-
-            // Crisp aqua-white specular waterline highlight
-            ctx.beginPath();
-            traceWaveCurve(ctx, waveY, amp, 250, frontPhase);
-            ctx.strokeStyle = 'rgba(240, 253, 255, 0.96)';
-            ctx.lineWidth = 3.2;
-            ctx.stroke();
-
-            ctx.restore();
-          }
+          d += ' L 780 620 L -20 620 Z';
+          return d;
         }
 
         function renderProgress(p, timeSec) {
           const clamped = Math.max(0, Math.min(1, p));
-          lastClamped = clamped;
-          lastTimeSec = timeSec;
           const pct = Math.round(clamped * 100);
-          const px = clamped * trackWidth;
-
-          drawLogoFill(clamped, timeSec);
-
-          if (introHorizonFill) {
-            introHorizonFill.style.transform = 'scaleX(' + clamped.toFixed(4) + ')';
+          const waveY = 564 - clamped * 588;
+          const amp = clamped >= 0.995 ? 0 : 14;
+          if (introWaveBack) {
+            introWaveBack.setAttribute('d', buildWavePath(waveY - 6, amp * 0.9, 260, timeSec * 2.6));
           }
-          if (introHorizonOrb) {
-            introHorizonOrb.style.transform = 'translate3d(' + px.toFixed(2) + 'px, -50%, 0)';
+          if (introWaveFront) {
+            introWaveFront.setAttribute('d', buildWavePath(waveY, amp, 220, -timeSec * 3.4 + 1.2));
           }
-          if (introSailCrab) {
-            introSailCrab.style.transform = 'translate3d(' + px.toFixed(2) + 'px, 0, 0)';
-          }
-          if (introPercent && pct !== lastPct) {
-            lastPct = pct;
-            introPercent.textContent = String(pct);
-          }
-
-          if (introStageLabel) {
-            const stageText = pct < 33
-              ? '산지 새벽 경매'
-              : pct < 66
-                ? '정품 1차 선별'
-                : pct < 96
-                  ? '초저온 신선 포장'
-                  : '입장 준비 완료';
-            if (stageText !== lastStage) {
-              lastStage = stageText;
-              introStageLabel.textContent = stageText;
-            }
-          }
+          if (introHorizonFill) introHorizonFill.style.width = (clamped * 100).toFixed(1) + '%';
+          if (introSailCrab) introSailCrab.style.left = (clamped * 100).toFixed(1) + '%';
+          if (introPercent) introPercent.textContent = pct + '%';
         }
 
         function stopLoops() {
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-          if (watchdogTimer) { clearInterval(watchdogTimer); watchdogTimer = null; }
+          if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
           if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         }
 
@@ -2119,31 +1765,38 @@
           window.dispatchEvent(new Event('ojseafood:introDone'));
           setTimeout(function () {
             if (introFinished) oceanIntro.classList.add('is-done');
-          }, 700);
+          }, 1080);
         }
 
-        function advanceToNow(now) {
+        function stepIntro() {
           if (introFinished) return;
-          if (!startTime) startTime = now;
-          lastFrameAt = now;
-          const elapsed = Math.max(0, now - startTime);
+          if (document.visibilityState && document.visibilityState !== 'visible') {
+            lastTick = Date.now();
+            return;
+          }
+          const now = Date.now();
+          const dt = Math.min(48, Math.max(0, now - lastTick));
+          lastTick = now;
+          elapsed += dt;
+
           const raw = Math.min(1, elapsed / DURATION);
-          // Silky fluid easeInOutSine curve
-          const eased = -(Math.cos(Math.PI * raw) - 1) / 2;
+          const eased = raw < 0.5
+            ? 4 * raw * raw * raw
+            : 1 - Math.pow(-2 * raw + 2, 3) / 2;
 
           renderProgress(eased, elapsed / 1000);
 
           if (raw >= 1) {
             stopLoops();
             oceanIntro.classList.add('is-full');
-            holdTimer = setTimeout(finishIntro, 180);
+            holdTimer = setTimeout(finishIntro, 540);
           }
         }
 
-        function rafLoop(now) {
+        function rafLoop() {
           if (introFinished) return;
-          advanceToNow(now);
-          if (!introFinished && (now - startTime) < DURATION) {
+          stepIntro();
+          if (!introFinished && elapsed < DURATION) {
             rafId = requestAnimationFrame(rafLoop);
           }
         }
@@ -2152,20 +1805,11 @@
           if (introStarted || introFinished) return;
           if (document.visibilityState && document.visibilityState !== 'visible') return;
           introStarted = true;
-          measureTrack();
-          startTime = 0;
-          lastFrameAt = performance.now();
-          renderProgress(0, 0);
+          elapsed = 0;
+          lastTick = Date.now();
+          renderProgress(0.01, 0);
           rafId = requestAnimationFrame(rafLoop);
-
-          // Safety watchdog ONLY fires if rAF is throttled (battery saver / background tab)
-          watchdogTimer = setInterval(function () {
-            if (introFinished) return;
-            const now = performance.now();
-            if (now - lastFrameAt > 140) {
-              advanceToNow(now);
-            }
-          }, 120);
+          fallbackTimer = setInterval(stepIntro, 40);
         }
 
         function scheduleStartAfterPaint() {
@@ -2174,9 +1818,7 @@
           });
         }
 
-        measureTrack();
-        window.addEventListener('resize', measureTrack, { passive: true });
-        renderProgress(0, 0);
+        renderProgress(0.01, 0);
 
         if (document.visibilityState === 'hidden') {
           document.addEventListener('visibilitychange', function onVis() {
@@ -2192,8 +1834,8 @@
         }
 
         oceanIntro.addEventListener('click', function () {
-          if (!introStarted || (performance.now() - startTime) < 320) return;
-          renderProgress(1, DURATION / 1000);
+          if (elapsed < 1200) return;
+          renderProgress(1, elapsed / 1000);
           oceanIntro.classList.add('is-full');
           finishIntro();
         });
@@ -2203,12 +1845,9 @@
             stopLoops();
             introFinished = false;
             introStarted = false;
-            lastPct = -1;
-            lastStage = '';
             oceanIntro.classList.remove('is-leaving', 'is-done', 'is-full');
             document.body.classList.add('is-intro-active');
-            measureTrack();
-            renderProgress(0, 0);
+            renderProgress(0.01, 0);
             scheduleStartAfterPaint();
           }
         });
@@ -2323,7 +1962,7 @@
 
         function playPreview() {
           const p = homeProcessVideo.play();
-          if (p && typeof p.catch === 'function') p.catch(function () { });
+          if (p && typeof p.catch === 'function') p.catch(function () {});
         }
 
         if ('IntersectionObserver' in window) {
@@ -2376,5 +2015,4 @@
     })();
   </script>
 </body>
-
 </html>
