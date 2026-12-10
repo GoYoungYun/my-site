@@ -51,8 +51,8 @@
       height: 100dvh;
       z-index: 9999;
       background:
-        radial-gradient(circle at 50% 34%, rgba(72, 93, 171, 0.34) 0%, rgba(16, 25, 58, 0.56) 44%, rgba(7, 12, 31, 0.99) 76%),
-        linear-gradient(180deg, #070C1F 0%, #0D1636 52%, #091029 100%);
+        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(14, 62, 130, 0.34) 0%, rgba(10, 22, 54, 0.62) 48%, rgba(4, 8, 22, 0.99) 82%),
+        linear-gradient(180deg, #040814 0%, #08132B 52%, #050B1D 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -60,7 +60,7 @@
       color: #E8F2FF;
       overflow: visible;
       transform: translate3d(0, 0, 0);
-      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+      transition: transform 1.08s cubic-bezier(0.77, 0, 0.175, 1);
       will-change: transform;
       cursor: pointer;
       touch-action: none;
@@ -75,6 +75,51 @@
       display: none;
     }
 
+    /* Subtle Underwater Volumetric Caustic Beams */
+    .intro-caustics {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .intro-caustics::before,
+    .intro-caustics::after {
+      content: '';
+      position: absolute;
+      top: -24%;
+      width: 56vw;
+      height: 120%;
+      pointer-events: none;
+      filter: blur(42px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+
+    .intro-caustics::before {
+      left: 6%;
+      background: linear-gradient(168deg, rgba(1, 171, 232, 0.18) 0%, rgba(1, 171, 232, 0.04) 44%, transparent 74%);
+      transform: rotate(-14deg);
+      animation: causticDriftA 7.5s ease-in-out infinite alternate;
+    }
+
+    .intro-caustics::after {
+      right: 4%;
+      background: linear-gradient(192deg, rgba(72, 93, 171, 0.24) 0%, rgba(0, 188, 232, 0.05) 42%, transparent 72%);
+      transform: rotate(12deg);
+      animation: causticDriftB 8.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes causticDriftA {
+      0% { transform: rotate(-16deg) translate3d(-2%, 0, 0); opacity: 0.34; }
+      100% { transform: rotate(-10deg) translate3d(3%, 2%, 0); opacity: 0.56; }
+    }
+
+    @keyframes causticDriftB {
+      0% { transform: rotate(14deg) translate3d(2%, 0, 0); opacity: 0.3; }
+      100% { transform: rotate(8deg) translate3d(-3%, 2%, 0); opacity: 0.52; }
+    }
+
     .intro-ambient-bubbles {
       position: absolute;
       inset: 0;
@@ -84,22 +129,58 @@
 
     .intro-ambient-bubbles span {
       position: absolute;
-      bottom: -16px;
+      bottom: -20px;
       border-radius: 50%;
-      background: rgba(1, 171, 232, 0.18);
-      animation: introBubbleRise 5.4s ease-in infinite;
+      background: radial-gradient(circle at 32% 32%, rgba(224, 244, 255, 0.72), rgba(1, 171, 232, 0.14) 60%, transparent 100%);
+      border: 0.5px solid rgba(186, 230, 253, 0.26);
+      animation: introBubbleRise 6.2s ease-in infinite;
     }
 
-    .intro-ambient-bubbles span:nth-child(1) { left: 18%; width: 5px; height: 5px; animation-delay: 0s; animation-duration: 5.8s; }
-    .intro-ambient-bubbles span:nth-child(2) { left: 34%; width: 3.5px; height: 3.5px; animation-delay: 0.9s; animation-duration: 4.9s; }
-    .intro-ambient-bubbles span:nth-child(3) { left: 52%; width: 6.5px; height: 6.5px; animation-delay: 0.3s; animation-duration: 6.1s; }
-    .intro-ambient-bubbles span:nth-child(4) { left: 68%; width: 4.5px; height: 4.5px; animation-delay: 1.4s; animation-duration: 5.2s; }
-    .intro-ambient-bubbles span:nth-child(5) { left: 82%; width: 6px; height: 6px; animation-delay: 0.6s; animation-duration: 5.6s; }
+    .intro-ambient-bubbles span:nth-child(1) { left: 14%; width: 5px; height: 5px; animation-delay: 0s; animation-duration: 6.4s; }
+    .intro-ambient-bubbles span:nth-child(2) { left: 26%; width: 3px; height: 3px; animation-delay: 1.1s; animation-duration: 5.4s; opacity: 0.7; }
+    .intro-ambient-bubbles span:nth-child(3) { left: 38%; width: 7px; height: 7px; animation-delay: 0.4s; animation-duration: 7.2s; filter: blur(0.6px); }
+    .intro-ambient-bubbles span:nth-child(4) { left: 53%; width: 4px; height: 4px; animation-delay: 1.8s; animation-duration: 5.8s; }
+    .intro-ambient-bubbles span:nth-child(5) { left: 66%; width: 6px; height: 6px; animation-delay: 0.7s; animation-duration: 6.8s; }
+    .intro-ambient-bubbles span:nth-child(6) { left: 78%; width: 3.5px; height: 3.5px; animation-delay: 2.1s; animation-duration: 5.2s; }
+    .intro-ambient-bubbles span:nth-child(7) { left: 88%; width: 5.5px; height: 5.5px; animation-delay: 0.9s; animation-duration: 6.6s; filter: blur(0.5px); }
 
     @keyframes introBubbleRise {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      25% { opacity: 0.52; }
-      100% { transform: translateY(-78vh) scale(1.1); opacity: 0; }
+      0% { transform: translateY(0) translateX(0) scale(0.75); opacity: 0; }
+      20% { opacity: 0.55; }
+      75% { opacity: 0.35; }
+      100% { transform: translateY(-82vh) translateX(10px) scale(1.12); opacity: 0; }
+    }
+
+    .intro-top-kicker {
+      position: absolute;
+      top: clamp(24px, 5vh, 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 29, 64, 0.42);
+      border: 1px solid rgba(148, 197, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(196, 226, 255, 0.72);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .intro-top-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #00BCE8;
+      box-shadow: 0 0 8px rgba(0, 188, 232, 0.9);
     }
 
     .intro-center {
@@ -110,23 +191,60 @@
       align-items: center;
       text-align: center;
       padding: 24px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .intro-emblem-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    /* Subtle Concentric Breathing Sonar Halo */
+    .intro-halo-ring {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(330px, 80vw);
+      height: min(330px, 80vw);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.11);
+      box-shadow: inset 0 0 40px rgba(1, 171, 232, 0.05);
+      pointer-events: none;
+      animation: introHaloBreathe 3.8s ease-in-out infinite;
+    }
+
+    .intro-halo-ring.is-outer {
+      width: min(410px, 94vw);
+      height: min(410px, 94vw);
+      border-color: rgba(125, 211, 252, 0.06);
+      box-shadow: none;
+      animation-delay: 0.9s;
+    }
+
+    @keyframes introHaloBreathe {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.97); opacity: 0.55; }
+      50% { transform: translate(-50%, -50%) scale(1.03); opacity: 1; }
     }
 
     .intro-droplet-wrap {
       position: relative;
-      width: min(296px, 76vw);
+      width: min(290px, 72vw);
       aspect-ratio: 744 / 564;
-      margin-bottom: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 0 18px rgba(1, 171, 232, 0.22));
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+      filter: drop-shadow(0 10px 28px rgba(1, 171, 232, 0.22));
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), filter 0.58s ease;
     }
 
     .ocean-intro.is-full .intro-droplet-wrap {
       transform: scale(1.04);
-      filter: drop-shadow(0 0 36px rgba(0, 188, 232, 0.5));
+      filter: drop-shadow(0 0 38px rgba(0, 188, 232, 0.56));
     }
 
     .intro-droplet-svg {
@@ -136,37 +254,42 @@
       overflow: visible;
     }
 
-    .intro-spark { animation: introSparkPulse 2.4s ease-in-out infinite; }
-    .intro-spark:nth-of-type(2) { animation-delay: 0.7s; }
-    .intro-spark:nth-of-type(3) { animation-delay: 1.4s; }
+    .intro-spark { animation: introSparkPulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .intro-spark:nth-of-type(2) { animation-delay: 0.8s; }
+    .intro-spark:nth-of-type(3) { animation-delay: 1.6s; }
 
     @keyframes introSparkPulse {
-      0%, 100% { opacity: 0.22; transform: scale(0.85); }
-      50% { opacity: 0.92; transform: scale(1.18); }
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.25); }
     }
 
     .intro-text {
-      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      font-size: clamp(0.96rem, 1.55vw, 1.08rem);
       font-weight: 500;
-      letter-spacing: 0.12em;
-      color: rgba(235, 244, 255, 0.9);
-      margin-bottom: 24px;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      background: linear-gradient(90deg, rgba(198, 224, 255, 0.78) 0%, #FFFFFF 50%, rgba(186, 230, 253, 0.82) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 26px;
     }
 
     .intro-horizon-wrap {
-      width: 244px;
+      width: min(304px, 78vw);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 13px;
     }
 
     .intro-horizon-track {
       position: relative;
       width: 100%;
-      height: 2px;
-      background: rgba(140, 178, 232, 0.22);
+      height: 3px;
+      background: rgba(148, 197, 255, 0.14);
       border-radius: 999px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
     }
 
     .intro-horizon-fill {
@@ -175,19 +298,32 @@
       top: 0;
       bottom: 0;
       width: 0%;
-      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 52%, #00BCE8 100%);
+      background: linear-gradient(90deg, #485DAB 0%, #01ABE8 56%, #7DD3FC 100%);
       border-radius: 999px;
-      box-shadow: 0 0 12px rgba(0, 188, 232, 0.75);
+      box-shadow: 0 0 14px rgba(0, 188, 232, 0.72);
+    }
+
+    .intro-horizon-fill::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E0F7FF;
+      transform: translateY(-50%);
+      box-shadow: 0 0 10px 2px rgba(0, 188, 232, 0.95);
     }
 
     .intro-sail-crab {
       position: absolute;
-      top: -31px;
+      top: -27px;
       left: 0%;
-      width: 34px;
-      height: 34px;
+      width: 26px;
+      height: 26px;
       transform: translateX(-50%);
-      filter: drop-shadow(0 3px 10px rgba(0, 188, 232, 0.42));
+      filter: drop-shadow(0 4px 10px rgba(0, 188, 232, 0.5)) saturate(0.92) brightness(1.04);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -199,24 +335,68 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      animation: crabScuttle 0.42s ease-in-out infinite;
+      animation: crabScuttle 0.52s ease-in-out infinite;
       transform-origin: center bottom;
     }
 
     @keyframes crabScuttle {
-      0%, 100% { transform: translateY(0) rotate(-7deg); }
-      50% { transform: translateY(-3.5px) rotate(7deg); }
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-2.5px) rotate(4deg); }
     }
 
     .intro-meta-row {
       width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: rgba(210, 228, 252, 0.76);
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+    }
+
+    .intro-stage-label {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(186, 214, 248, 0.64);
+      transition: opacity 0.25s ease;
+    }
+
+    .intro-percent-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
       font-variant-numeric: tabular-nums;
+      color: #F0F8FF;
+      font-size: 1.06rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    .intro-percent-wrap small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38BDF8;
+      letter-spacing: 0;
+    }
+
+    .intro-skip-hint {
+      position: absolute;
+      bottom: clamp(22px, 4.5vh, 38px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: rgba(186, 214, 248, 0.36);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .ocean-intro.can-skip .intro-skip-hint {
+      opacity: 1;
     }
 
     .intro-bottom-wave {
@@ -1184,42 +1364,88 @@
 <body class="is-intro-active is-hero-visible">
   <!-- 0. Midnight Ocean OJSEAFOOD Intro Preloader -->
   <div class="ocean-intro" id="oceanIntro" role="status" aria-label="바다의 신선함을 담는 중" title="클릭하면 바로 시작합니다">
+    <div class="intro-caustics" aria-hidden="true"></div>
     <div class="intro-ambient-bubbles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="intro-top-kicker" aria-hidden="true">
+      <span class="intro-top-dot"></span>
+      <span>DIRECT FROM DAWN AUCTION</span>
     </div>
 
     <div class="intro-center">
-      <div class="intro-droplet-wrap" aria-hidden="true">
-        <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" shape-rendering="geometricPrecision">
-          <defs>
-            <g id="ojVectorBrand">
-              <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
-              <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
-              <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
-              <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
-              <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
-              <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
-              <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
-              <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
-              <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
-              <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
-              <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
-              <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+      <div class="intro-emblem-stage" aria-hidden="true">
+        <div class="intro-halo-ring is-outer"></div>
+        <div class="intro-halo-ring"></div>
+
+        <div class="intro-droplet-wrap">
+          <svg class="intro-droplet-svg" viewBox="0 0 744 564" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" shape-rendering="geometricPrecision">
+            <defs>
+              <g id="ojVectorBrand">
+                <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" fill="#485DAB" />
+                <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" fill="#01ABE8" />
+                <rect x="372" y="20" width="178" height="178" fill="#00BCE8" />
+                <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" fill="#00BCE8" />
+                <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" fill="#00BCE8" />
+                <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" fill="#485DAB" />
+                <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" fill="#485DAB" />
+                <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" fill="#485DAB" />
+                <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" fill="#485DAB" />
+                <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" fill="#485DAB" />
+                <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" fill="#485DAB" />
+                <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" fill="#485DAB" />
+              </g>
+
+              <mask id="ojLogoWaveMask" maskUnits="userSpaceOnUse" x="-20" y="0" width="784" height="564">
+                <rect x="-20" y="0" width="784" height="564" fill="#000000" />
+                <path id="introWaveBack" d="M-20 564 H764 V640 H-20 Z" fill="rgba(255,255,255,0.44)" />
+                <path id="introWaveFront" d="M-20 564 H764 V640 H-20 Z" fill="#FFFFFF" />
+              </mask>
+
+              <g id="ojBrandPaths">
+                <path d="M194 198 H550 A178 178 0 0 1 194 198 Z" />
+                <path d="M194 198 A178 178 0 0 1 372 20 V198 Z" />
+                <rect x="372" y="20" width="178" height="178" />
+                <path fill-rule="evenodd" d="M70 417 A50 46 0 1 0 70 509 A50 46 0 1 0 70 417 Z M70 438 A24 25 0 1 1 70 488 A24 25 0 1 1 70 438 Z" />
+                <path d="M135 418 H158 V500 C158 530, 134 544, 92 544 H88 V522 H94 C121 522, 135 512, 135 495 Z" />
+                <path d="M234 434 C227 423, 217 418, 203 418 C186 418, 174 428, 174 442 C174 456, 184 464, 203 469 C215 472, 220 475, 220 481 C220 487, 213 491, 203 491 C192 491, 185 486, 181 477 L169 488 C176 502, 189 509, 204 509 C226 509, 240 497, 240 480 C240 465, 230 456, 210 451 C198 448, 194 445, 194 440 C194 435, 198 432, 205 432 C211 432, 216 435, 220 442 Z" />
+                <path d="M244 420 H297 V438 H266 V454 H294 V472 H266 V488 H298 V506 H244 Z" />
+                <path fill-rule="evenodd" d="M332 419 H348 L382 506 H358 L351 488 H329 L322 506 H298 Z M340 444 L333 470 H347 Z" />
+                <path d="M386 420 H440 V438 H408 V454 H437 V472 H408 V506 H386 Z" />
+                <path fill-rule="evenodd" d="M494 417 A48 46 0 1 0 494 509 A48 46 0 1 0 494 417 Z M494 438 A23 25 0 1 1 494 488 A23 25 0 1 1 494 438 Z" />
+                <path fill-rule="evenodd" d="M591 417 A48 46 0 1 0 591 509 A48 46 0 1 0 591 417 Z M591 438 A23 25 0 1 1 591 488 A23 25 0 1 1 591 438 Z" />
+                <path fill-rule="evenodd" d="M644 420 H680 A44 43 0 0 1 680 506 H644 Z M666 438 V488 H678 A24 25 0 0 0 678 438 Z" />
+              </g>
+
+              <mask id="ojBrandShapeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="744" height="564">
+                <use href="#ojBrandPaths" xlink:href="#ojBrandPaths" fill="#FFFFFF" />
+              </mask>
+
+              <linearGradient id="waveCrestGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3" />
+                <stop offset="50%" stop-color="#E0F7FF" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+
+            <!-- Etched Crystal Base Silhouette -->
+            <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" opacity="0.14" />
+            <use href="#ojBrandPaths" xlink:href="#ojBrandPaths" fill="none" stroke="rgba(186, 230, 253, 0.2)" stroke-width="2" />
+
+            <!-- Liquid Rising Fill (Exact Official Colors Preserved) -->
+            <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
+
+            <!-- Luminous Specular Waterline Meniscus Clipped Inside Logo -->
+            <g mask="url(#ojBrandShapeMask)">
+              <path id="introWaveCrest" d="M-20 564 H764" fill="none" stroke="url(#waveCrestGrad)" stroke-width="5" stroke-linecap="round" opacity="0.85" />
             </g>
 
-            <mask id="ojLogoWaveMask" maskUnits="userSpaceOnUse" x="-20" y="0" width="784" height="564">
-              <rect x="-20" y="0" width="784" height="564" fill="#000000" />
-              <path id="introWaveBack" d="M-20 564 H764 V640 H-20 Z" fill="rgba(255,255,255,0.48)" />
-              <path id="introWaveFront" d="M-20 564 H764 V640 H-20 Z" fill="#FFFFFF" />
-            </mask>
-          </defs>
-
-          <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" opacity="0.18" />
-          <use href="#ojVectorBrand" xlink:href="#ojVectorBrand" mask="url(#ojLogoWaveMask)" />
-          <circle class="intro-spark" cx="158" cy="96" r="4.2" fill="#00BCE8" />
-          <circle class="intro-spark" cx="596" cy="244" r="3.6" fill="#D6EEFF" />
-          <circle class="intro-spark" cx="578" cy="36" r="3.2" fill="#01ABE8" />
-        </svg>
+            <circle class="intro-spark" cx="152" cy="94" r="3.4" fill="#38BDF8" />
+            <circle class="intro-spark" cx="602" cy="242" r="2.8" fill="#E0F7FF" />
+            <circle class="intro-spark" cx="582" cy="34" r="2.6" fill="#01ABE8" />
+          </svg>
+        </div>
       </div>
 
       <p class="intro-text">바다의 신선함을 담는 중</p>
@@ -1232,14 +1458,17 @@
           </span>
         </div>
         <div class="intro-meta-row">
-          <span id="introPercent">0%</span>
+          <span class="intro-stage-label" id="introStageLabel">산지 새벽 경매</span>
+          <span class="intro-percent-wrap"><span id="introPercent">0</span><small>%</small></span>
         </div>
       </div>
     </div>
 
+    <span class="intro-skip-hint" aria-hidden="true">화면을 터치하면 바로 입장합니다</span>
+
     <div class="intro-bottom-wave" aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,0 L1440,0 L1440,56 C1220,126 1020,14 720,76 C420,136 220,18 0,68 Z" fill="#070C1F" />
+        <path d="M0,0 L1440,0 L1440,56 C1220,126 1020,14 720,76 C420,136 220,18 0,68 Z" fill="#050B1D" />
       </svg>
     </div>
   </div>
@@ -1708,9 +1937,11 @@
       const oceanIntro = document.getElementById('oceanIntro');
       const introWaveBack = document.getElementById('introWaveBack');
       const introWaveFront = document.getElementById('introWaveFront');
+      const introWaveCrest = document.getElementById('introWaveCrest');
       const introHorizonFill = document.getElementById('introHorizonFill');
       const introSailCrab = document.getElementById('introSailCrab');
       const introPercent = document.getElementById('introPercent');
+      const introStageLabel = document.getElementById('introStageLabel');
 
       if (oceanIntro) {
         const DURATION = 3200;
@@ -1721,31 +1952,55 @@
         let rafId = null;
         let fallbackTimer = null;
         let holdTimer = null;
+        let lastStage = '';
 
-        function buildWavePath(baseY, amp, wavelength, phase) {
+        function buildWaveLine(baseY, amp, wavelength, phase) {
           let d = 'M -20 ' + (baseY + Math.sin(phase) * amp).toFixed(1);
-          for (let x = 20; x <= 780; x += 40) {
+          for (let x = 20; x <= 780; x += 32) {
             const y = baseY + Math.sin((x / wavelength) * Math.PI * 2 + phase) * amp;
             d += ' L ' + x + ' ' + y.toFixed(1);
           }
-          d += ' L 780 620 L -20 620 Z';
           return d;
+        }
+
+        function buildWavePath(baseY, amp, wavelength, phase) {
+          return buildWaveLine(baseY, amp, wavelength, phase) + ' L 780 620 L -20 620 Z';
         }
 
         function renderProgress(p, timeSec) {
           const clamped = Math.max(0, Math.min(1, p));
           const pct = Math.round(clamped * 100);
           const waveY = 564 - clamped * 588;
-          const amp = clamped >= 0.995 ? 0 : 14;
+          const amp = clamped >= 0.992 ? 0 : 12.5;
+          const frontPhase = -timeSec * 3.1 + 1.2;
+
           if (introWaveBack) {
-            introWaveBack.setAttribute('d', buildWavePath(waveY - 6, amp * 0.9, 260, timeSec * 2.6));
+            introWaveBack.setAttribute('d', buildWavePath(waveY - 6, amp * 0.85, 270, timeSec * 2.4));
           }
           if (introWaveFront) {
-            introWaveFront.setAttribute('d', buildWavePath(waveY, amp, 220, -timeSec * 3.4 + 1.2));
+            introWaveFront.setAttribute('d', buildWavePath(waveY, amp, 230, frontPhase));
+          }
+          if (introWaveCrest) {
+            introWaveCrest.setAttribute('d', buildWaveLine(waveY, amp, 230, frontPhase));
+            introWaveCrest.setAttribute('opacity', clamped >= 0.985 || clamped <= 0.02 ? '0' : '0.88');
           }
           if (introHorizonFill) introHorizonFill.style.width = (clamped * 100).toFixed(1) + '%';
           if (introSailCrab) introSailCrab.style.left = (clamped * 100).toFixed(1) + '%';
-          if (introPercent) introPercent.textContent = pct + '%';
+          if (introPercent) introPercent.textContent = String(pct);
+
+          if (introStageLabel) {
+            const stageText = pct < 33
+              ? '산지 새벽 경매'
+              : pct < 66
+                ? '정품 1차 선별'
+                : pct < 96
+                  ? '초저온 신선 포장'
+                  : '입장 준비 완료';
+            if (stageText !== lastStage) {
+              lastStage = stageText;
+              introStageLabel.textContent = stageText;
+            }
+          }
         }
 
         function stopLoops() {
@@ -1778,6 +2033,9 @@
           elapsed += dt;
 
           const raw = Math.min(1, elapsed / DURATION);
+          if (elapsed >= 1200) {
+            oceanIntro.classList.add('can-skip');
+          }
           const eased = raw < 0.5
             ? 4 * raw * raw * raw
             : 1 - Math.pow(-2 * raw + 2, 3) / 2;
@@ -1843,7 +2101,7 @@
             stopLoops();
             introFinished = false;
             introStarted = false;
-            oceanIntro.classList.remove('is-leaving', 'is-done', 'is-full');
+            oceanIntro.classList.remove('is-leaving', 'is-done', 'is-full', 'can-skip');
             document.body.classList.add('is-intro-active');
             renderProgress(0.01, 0);
             scheduleStartAfterPaint();
