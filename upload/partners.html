@@ -969,12 +969,13 @@
         });
       }
 
-      // Auto-fill from products.html (?item=...) or oem.html (?pkg=...&brand=...&style=...&item=...)
+      // Auto-fill from products.html (?item=...) or oem.html (?pkg=...&brand=...&style=...&item=...&slogan=...)
       const params = new URLSearchParams(window.location.search);
       const prePkg = (params.get('pkg') || '').trim();
       const preBrand = (params.get('brand') || '').trim();
       const preStyle = (params.get('style') || '').trim();
       const preItem = (params.get('item') || '').trim();
+      const preSlogan = (params.get('slogan') || '').trim();
 
       if (preBrand) {
         const companyInput = document.getElementById('companyName');
@@ -993,17 +994,18 @@
       if (preStyle) {
         const noteInput = document.getElementById('inquiryNote');
         const banner = document.getElementById('oemAutofillBanner');
-        const labelSummary = [prePkg || '라운드 용기', preBrand || '미입력 브랜드명', preStyle, preItem || '간장게장'].join(' · ');
+        const labelSummary = [prePkg || '풀탑 종이 슬리브', preBrand || '미입력 브랜드명', preStyle, preItem || '간장게장'].join(' · ');
         if (noteInput && !noteInput.value) {
           noteInput.value =
-            '[맞춤 라벨링(OEM/PB) 견적 요청]\n' +
-            '- 희망 용기: ' + (prePkg || '라운드 용기') + '\n' +
+            '[맞춤 패키지(OEM/PB) · 도매 단가 문의]\n' +
+            '- 희망 패키지: ' + (prePkg || '풀탑 종이 슬리브 (블랙 사각 용기)') + '\n' +
             '- 희망 브랜드명: ' + (preBrand || '협의') + '\n' +
-            '- 라벨 디자인 무드: ' + preStyle + '\n' +
-            '- 체험 품목: ' + (preItem || '간장게장') + '\n';
+            (preSlogan ? '- 서브 카피: ' + preSlogan + '\n' : '') +
+            '- 슬리브 컬러 무드: ' + preStyle + '\n' +
+            '- 선택 품목: ' + (preItem || '간장게장') + '\n';
         }
         if (banner) {
-          banner.textContent = '✓ 맞춤 라벨링 체험 설정(' + labelSummary + ')이 자동으로 입력되었습니다.';
+          banner.textContent = '✓ 맞춤 패키지 체험 설정(' + labelSummary + ')이 자동으로 입력되었습니다.';
           banner.classList.add('is-visible');
         }
       }

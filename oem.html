@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>맞춤 라벨링(OEM/PB) 체험 | 오제이씨푸드</title>
-  <meta name="description" content="위탁으로 시작해, 사장님만의 단독 브랜드로 키우세요. 스토어 이름만 입력하면 오제이씨푸드 해산물 장류 패키지에 귀사 브랜드 라벨을 실시간으로 미리 체험해볼 수 있습니다." />
+  <title>셀러 맞춤 슬리브 패키지 미리보기 | 오제이씨푸드 OEM/PB</title>
+  <meta name="description" content="내 스토어 이름이 인쇄된 전용 슬리브 패키지 미리보기. 초기에는 본사 기본 패키지로 무재고 위탁 판매를 시작하고, 판매량이 늘면 내 브랜드 디자인이 인쇄된 맞춤 종이 슬리브로 확장할 수 있습니다." />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/jpeg" href="logo/ojseafood_logo.jpeg" />
   <link rel="apple-touch-icon" href="logo/ojseafood_logo.jpeg" />
@@ -14,31 +14,31 @@
 
   <style>
     /* =========================================
-       Interactive OEM/PB Custom Labeling Studio
+       1. Full-Top Paper Sleeve Simulator Studio
     ========================================= */
     .oem-studio-section {
       background: linear-gradient(180deg, #F4F8FD 0%, #FFFFFF 100%);
-      padding: 76px 0 96px;
+      padding: 64px 0 88px;
     }
 
     .studio-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-      gap: 36px;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: start;
     }
 
-    /* Left: Real-Time Product Package Mockup */
+    /* Left: Real-Time Full-Top Paper Sleeve Mockup */
     .mockup-stage {
-      position: relative;
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
       background: #FFFFFF;
       border: 1.5px solid var(--line-light);
       border-radius: 24px;
-      padding: 20px 24px 28px;
+      padding: 20px 22px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       box-shadow: 0 18px 44px rgba(30, 43, 92, 0.08);
       overflow: hidden;
     }
@@ -52,7 +52,6 @@
       gap: 10px;
       margin-bottom: 6px;
       z-index: 10;
-      pointer-events: none;
     }
 
     .mockup-live-pill {
@@ -78,25 +77,25 @@
       flex-shrink: 0;
     }
 
-    .mockup-dish-pill {
+    .mockup-swatch-pill {
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(30, 43, 92, 0.88);
+      background: rgba(30, 43, 92, 0.9);
       color: #FFFFFF;
       font-size: 0.74rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Real Seafood Container Photo + 3D Label Canvas */
     .package-photo-wrap {
       position: relative;
       z-index: 1;
-      width: min(440px, 86vw);
+      width: min(470px, 100%);
       aspect-ratio: 1 / 1;
       margin: 0 auto -6px;
       overflow: hidden;
       border-radius: 16px;
+      background: #FFFFFF;
       user-select: none;
     }
 
@@ -105,59 +104,71 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      transform: scale(1.09);
+      transform-origin: 48% 51%;
+      transition: opacity 0.2s ease;
     }
 
-    .package-photo-wrap.is-rect-mode .package-photo-img,
-    .package-photo-wrap.is-rect-mode .label-wrap-canvas {
-      transform: scale(1.07);
-      transform-origin: 48% 50%;
+    .package-photo-wrap.is-round-mode .package-photo-img {
+      opacity: 0;
     }
 
-    .package-photo-wrap.is-rect-mode::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      pointer-events: none;
-      box-shadow: inset 0 0 42px 26px #FFFFFF;
-    }
-
-    .label-wrap-canvas {
+    .sleeve-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 4;
       pointer-events: none;
-      transform-origin: 50% 66%;
+      transform: scale(1.09);
+      transform-origin: 48% 51%;
     }
 
-    .label-wrap-canvas.is-popping {
-      animation: stickerPop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+    .package-photo-wrap.is-round-mode .sleeve-canvas {
+      transform: scale(1);
+      transform-origin: 50% 50%;
     }
 
-    .package-photo-wrap.is-rect-mode .label-wrap-canvas.is-popping {
-      animation: stickerPopRect 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+    .sleeve-canvas.is-popping {
+      animation: sleevePop 0.34s cubic-bezier(0.22, 1.28, 0.36, 1);
     }
 
-    @keyframes stickerPop {
-      0% { transform: scale(0.94); }
-      55% { transform: scale(1.03); }
+    .package-photo-wrap.is-round-mode .sleeve-canvas.is-popping {
+      animation: roundPop 0.34s cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+
+    @keyframes sleevePop {
+      0% { transform: scale(1.06); }
+      55% { transform: scale(1.108); }
+      100% { transform: scale(1.09); }
+    }
+
+    @keyframes roundPop {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.025); }
       100% { transform: scale(1); }
     }
 
-    @keyframes stickerPopRect {
-      0% { transform: scale(1.03); }
-      55% { transform: scale(1.095); }
-      100% { transform: scale(1.07); }
+    /* Soft pure-white outer vignette for rect tray photo so edges blend into white stage */
+    .package-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: inset 0 0 38px 24px #FFFFFF;
+    }
+
+    .package-photo-wrap.is-round-mode::after {
+      display: none;
     }
 
     .mockup-spec-strip {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 7px;
+      margin-top: 8px;
       position: relative;
       z-index: 2;
     }
@@ -165,35 +176,35 @@
     .mockup-spec-chip {
       padding: 5px 11px;
       border-radius: 999px;
-      background: #F6F9FD;
+      background: #F6FAFF;
       border: 1px solid var(--line-light);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-sub);
     }
 
-    /* Right: Interactive Control Panel */
+    /* Right: 4-Step Interactive Control Panel */
     .control-panel {
       background: #FFFFFF;
       border: 1.5px solid var(--line-light);
       border-radius: 24px;
-      padding: 34px 32px;
+      padding: 30px 28px;
       box-shadow: 0 18px 44px rgba(30, 43, 92, 0.07);
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     .control-step {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .control-step-head {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .step-tag {
@@ -201,58 +212,156 @@
       border-radius: 999px;
       background: var(--bg-tint);
       color: var(--brand-blue-dark);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 900;
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .step-heading {
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--navy-deep);
+      letter-spacing: -0.02em;
     }
 
-    .brand-input {
+    /* Step 1: Container Type Selector (Round Jar vs Rect Sleeve) */
+    .pkg-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pkg-type-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-light);
+      background: #FFFFFF;
+      text-align: left;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pkg-type-btn:hover {
+      border-color: rgba(2, 132, 199, 0.45);
+      background: #F9FCFF;
+    }
+
+    .pkg-type-btn.is-active {
+      border-color: var(--brand-blue);
+      background: #F0F8FF;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.15);
+    }
+
+    .pkg-type-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #EFF6FD;
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pkg-type-btn.is-active .pkg-type-icon {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+    }
+
+    .pkg-type-name {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .pkg-type-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.3;
+    }
+
+    /* Step 2: Dish Tabs */
+    .dish-tab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dish-tab-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-light);
+      background: #F8FBFF;
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .dish-tab-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .dish-tab-btn.is-active {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26);
+    }
+
+    /* Step 2 & 3: Inputs + Presets */
+    .studio-input {
       width: 100%;
-      padding: 15px 18px;
+      padding: 13px 16px;
       border: 2px solid var(--line-light);
       border-radius: 12px;
       font: inherit;
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-main);
       background: #F9FBFE;
       transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
     }
 
-    .brand-input:focus {
+    .studio-input:focus {
       outline: none;
       background: #FFFFFF;
       border-color: var(--brand-blue);
-      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
     }
 
     .preset-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .preset-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-sub);
       margin-right: 2px;
     }
 
     .preset-chip {
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #F2F6FC;
-      border: 1px solid #D3DFEF;
+      background: #F2F7FD;
+      border: 1px solid #D3E1F2;
       color: var(--navy-deep);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       transition: all 0.2s ease;
     }
@@ -264,199 +373,203 @@
       transform: translateY(-1px);
     }
 
-    /* Step 1: Container Type Selector (Round vs Rect) */
-    .pkg-type-grid {
+    /* Step 4: 5 Color Swatches */
+    .swatch-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 9px;
     }
 
-    .pkg-type-btn {
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line-light);
+      background: #FFFFFF;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .swatch-btn:hover {
+      border-color: rgba(2, 132, 199, 0.5);
+      background: #F9FCFF;
+    }
+
+    .swatch-btn.is-active {
+      border-color: var(--brand-blue);
+      background: #F0F8FF;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.15);
+    }
+
+    .swatch-left {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 2px solid var(--line-light);
-      background: #FFFFFF;
-      text-align: left;
-      transition: all 0.22s ease;
+      min-width: 0;
     }
 
-    .pkg-type-btn:hover {
-      border-color: rgba(2, 132, 199, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .pkg-type-btn.is-active {
-      border-color: var(--brand-blue);
-      background: #F2F9FF;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
-    }
-
-    .pkg-type-icon {
-      width: 38px;
-      height: 38px;
+    .swatch-chip {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      background: #F1F6FC;
-      color: var(--navy-deep);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      position: relative;
+      overflow: hidden;
       flex-shrink: 0;
-      transition: all 0.22s ease;
     }
 
-    .pkg-type-btn.is-active .pkg-type-icon {
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      color: #FFFFFF;
+    .swatch-chip::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 14px;
+      height: 14px;
+      border-top-left-radius: 6px;
     }
 
-    .pkg-type-name {
+    .sw-cream-blue { background: #F8FBFF; }
+    .sw-cream-blue::after { background: #0284C7; }
+
+    .sw-royal-red { background: #8B1A23; }
+    .sw-royal-red::after { background: #E5C278; }
+
+    .sw-deep-navy { background: #132245; }
+    .sw-deep-navy::after { background: #CBD5E1; }
+
+    .sw-charcoal-gold { background: #1E2028; }
+    .sw-charcoal-gold::after { background: #D8B162; }
+
+    .sw-forest-green { background: #183A2C; }
+    .sw-forest-green::after { background: #F4EDE0; }
+
+    .swatch-name {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.2;
-    }
-
-    .pkg-type-sub {
-      display: block;
-      margin-top: 2px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    /* Step 2: 3 Label Mood Selector Cards */
-    .mood-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .mood-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 10px;
-      border-radius: 14px;
-      border: 2px solid var(--line-light);
-      background: #FFFFFF;
-      text-align: center;
-      transition: all 0.22s ease;
-    }
-
-    .mood-btn:hover {
-      border-color: rgba(2, 132, 199, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .mood-btn.is-active {
-      border-color: var(--brand-blue);
-      background: #F2F9FF;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
-    }
-
-    .mood-swatch {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
-    }
-
-    .mood-swatch.sw-black {
-      background: radial-gradient(circle at 30% 30%, #2D303A 0%, #101115 100%);
-      border: 2.5px solid #D8B162;
-    }
-
-    .mood-swatch.sw-blue {
-      background: linear-gradient(135deg, #FFFFFF 0%, #E6F4FD 100%);
-      border: 2.5px solid #0284C7;
-    }
-
-    .mood-swatch.sw-beige {
-      background: linear-gradient(135deg, #FAF3E5 0%, #E4D2B2 100%);
-      border: 2.5px solid #8A6B4F;
-    }
-
-    .mood-name {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-main);
+      color: var(--navy-deep);
       line-height: 1.25;
     }
 
-    .mood-sub {
-      font-size: 0.72rem;
+    .swatch-desc {
+      display: block;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-sub);
     }
 
-    /* Step 4: All 7 Dish Toggle Buttons */
-    .dish-toggle-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .dish-toggle-btn {
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--line-light);
-      background: #F8FAFD;
-      color: var(--navy-deep);
-      font-size: 0.86rem;
-      font-weight: 800;
+    .swatch-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
       transition: all 0.2s ease;
-      white-space: nowrap;
     }
 
-    .dish-toggle-btn:hover {
+    .swatch-btn.is-active .swatch-check {
+      background: var(--brand-blue);
       border-color: var(--brand-blue);
-      color: var(--brand-blue);
-    }
-
-    .dish-toggle-btn.is-active {
-      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-      border-color: transparent;
       color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
     }
 
-    /* Bottom Conversion CTA Bar */
-    .studio-cta-bar {
-      margin-top: 32px;
-      padding: 28px 34px;
+    /* =========================================
+       2. Practical 3-Step Condition Summary & Single CTA
+    ========================================= */
+    .conditions-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--line-light);
+      padding: 68px 0 92px;
+    }
+
+    .conditions-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .condition-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFE 100%);
+      border: 1.5px solid #DCE7F7;
       border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 24px rgba(18, 27, 61, 0.05);
+    }
+
+    .condition-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #E8F4FD;
+      color: var(--brand-blue-dark);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .condition-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .condition-desc {
+      font-size: 0.91rem;
+      color: var(--text-sub);
+      line-height: 1.62;
+    }
+
+    .oem-final-cta-card {
       background:
-        radial-gradient(circle at 88% 18%, rgba(0, 188, 232, 0.26) 0%, rgba(22, 32, 74, 0) 48%),
-        linear-gradient(135deg, #15204B 0%, #243875 56%, #0369A1 100%);
+        radial-gradient(circle at 88% 18%, rgba(0, 188, 232, 0.28) 0%, rgba(22, 32, 74, 0) 48%),
+        linear-gradient(135deg, #131E46 0%, #203470 56%, #0369A1 100%);
+      border-radius: 22px;
+      padding: 34px 38px;
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 20px;
-      box-shadow: 0 20px 44px rgba(18, 27, 61, 0.18);
+      gap: 22px;
+      box-shadow: 0 22px 46px rgba(18, 27, 61, 0.18);
     }
 
-    .studio-cta-copy strong {
+    .oem-final-copy strong {
       display: block;
-      font-size: 1.18rem;
+      font-size: clamp(1.16rem, 2vw, 1.46rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .studio-cta-copy span {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.84);
+    .oem-final-copy span {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.86);
     }
 
-    .studio-quote-btn {
+    .oem-final-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -465,75 +578,97 @@
       border-radius: 999px;
       background: #FFFFFF;
       color: var(--brand-blue-dark);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
       transition: transform var(--transition), box-shadow var(--transition);
       white-space: nowrap;
     }
 
-    .studio-quote-btn:hover {
+    .oem-final-btn:hover {
       transform: translateY(-3px);
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
     }
 
     @media (max-width: 960px) {
-      .studio-shell {
+      .studio-shell,
+      .conditions-grid {
         grid-template-columns: 1fr;
+      }
+
+      .mockup-stage {
+        position: relative;
+        top: 0;
       }
     }
 
     @media (max-width: 768px) {
       .oem-studio-section {
-        padding: 44px 0 72px;
+        padding: 32px 0 56px;
+      }
+
+      .studio-shell {
+        gap: 20px;
       }
 
       .mockup-stage {
-        padding: 16px 14px 22px;
+        padding: 16px 14px 18px;
+        border-radius: 20px;
       }
 
       .mockup-stage-top {
         gap: 6px;
-        margin-bottom: 4px;
       }
 
       .mockup-live-pill,
-      .mockup-dish-pill {
+      .mockup-swatch-pill {
         padding: 4px 10px;
-        font-size: 0.71rem;
+        font-size: 0.7rem;
       }
 
       .package-photo-wrap {
-        width: min(330px, 84vw);
-        margin: 0 auto -4px;
+        width: min(340px, 88vw);
       }
 
       .control-panel {
-        padding: 24px 18px;
-        gap: 22px;
+        padding: 22px 16px;
+        gap: 20px;
+        border-radius: 20px;
       }
 
-      .mood-grid {
-        grid-template-columns: 1fr;
+      .dish-tab-btn {
+        padding: 8px 13px;
+        font-size: 0.81rem;
       }
 
-      .mood-btn {
-        flex-direction: row;
-        text-align: left;
+      .studio-input {
         padding: 12px 14px;
+        font-size: 0.93rem;
       }
 
-      .dish-toggle-btn {
-        padding: 8px 12px;
-        font-size: 0.8rem;
+      .conditions-section {
+        padding: 48px 0 96px;
       }
 
-      .studio-cta-bar {
+      .conditions-grid {
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .condition-card {
+        padding: 20px 18px;
+      }
+
+      .oem-final-cta-card {
         padding: 24px 20px;
       }
 
-      .studio-quote-btn {
+      .oem-final-btn {
         width: 100%;
+        padding: 15px 18px;
+        font-size: 0.92rem;
+        white-space: normal;
+        text-align: center;
       }
     }
   </style>
@@ -595,171 +730,256 @@
   </nav>
 
   <main>
-    <!-- 1. Section Header Copy -->
+    <!-- 1. Page Header (Growth Option Positioning) -->
     <section class="subpage-hero">
       <div class="container subpage-hero-inner">
-        <span class="subpage-kicker">소량 OEM · 맞춤 라벨링 지원</span>
-        <h1 class="subpage-title">위탁으로 시작해,<br />사장님만의 ‘단독 브랜드’로 키우세요.</h1>
+        <span class="subpage-kicker">위탁 판매 그 다음 단계 · 브랜드 확장(OEM/PB)</span>
+        <h1 class="subpage-title">내 스토어 이름이 인쇄된<br />전용 슬리브 패키지 미리보기</h1>
         <p class="subpage-desc">
-          스토어 이름만 입력해보세요. 경매부터 제조·포장까지 다 해드리는 오제이씨푸드 상품에 귀사의 브랜드 라벨을 콕! 붙여 출고해 드립니다.
+          초기에는 본사 기본 패키지로 무재고 위탁 판매를 시작하고, 판매량이 늘면 용기 전체를 감싸 끼우는 내 브랜드 전용 종이 슬리브로 확장할 수 있습니다.
         </p>
       </div>
     </section>
 
-    <!-- 2. Interactive OEM/PB Label Simulator -->
+    <!-- 2. Real-Time Wrap-Around Paper Sleeve Simulator -->
     <section class="oem-studio-section" id="labelSimulator">
       <div class="container">
         <div class="studio-shell">
-          <!-- Left: Real-Time Product Mockup -->
+          <!-- Left: Real-Time Package Mockup (Round Jar Top Lid OR Rect Wrap-Around Sleeve) -->
           <div class="mockup-stage">
             <div class="mockup-stage-top">
               <span class="mockup-live-pill">
                 <span class="mockup-live-dot" aria-hidden="true"></span>
-                실시간 라벨 미리보기
+                <span id="mockupModeLabel">원형 뚜껑 라벨 실시간 미리보기</span>
               </span>
-              <span class="mockup-dish-pill" id="mockupStyleBadge">프리미엄 블랙&amp;골드</span>
+              <span class="mockup-swatch-pill" id="mockupSwatchBadge">로열 레드 &amp; 골드</span>
             </div>
 
-            <div class="package-photo-wrap" id="packagePhotoWrap" aria-label="브랜드 라벨 적용 패키지 미리보기">
-              <img src="simul/package.png" alt="오제이씨푸드 프리미엄 해산물 장류 용기" class="package-photo-img" id="packagePhotoImg" />
-
-              <!-- Real-time 3D Cylindrical / Rectangular Perspective Label Canvas -->
+            <div class="package-photo-wrap is-round-mode" id="packagePhotoWrap" aria-label="브랜드 맞춤 패키지 실시간 미리보기">
+              <img
+                src="simul/package/pac_soycrab.png"
+                alt="블랙 사각 열접착 실링 용기와 투명 필름 속 해산물 장류"
+                class="package-photo-img"
+                id="packagePhotoImg"
+              />
               <canvas
-                id="labelWrapCanvas"
-                class="label-wrap-canvas"
+                id="sleeveCanvas"
+                class="sleeve-canvas"
                 width="1024"
                 height="1024"
-                aria-label="용기에 적용된 맞춤형 브랜드 라벨 미리보기"
+                aria-label="내 브랜드 디자인이 인쇄된 맞춤 패키지 미리보기"
               ></canvas>
             </div>
 
             <div class="mockup-spec-strip" id="mockupSpecStrip">
-              <span class="mockup-spec-chip">✓ 방수 고급 유포지 스티커</span>
-              <span class="mockup-spec-chip">✓ 냉동·냉장 결로 번짐 ZERO</span>
-              <span class="mockup-spec-chip">✓ 귀사 로고·디자인 파일 인쇄 가능</span>
+              <span class="mockup-spec-chip">✓ 블랙 스크류캡 원형 PET 용기</span>
+              <span class="mockup-spec-chip">✓ 뚜껑 원형 방수 라벨 인쇄</span>
+              <span class="mockup-spec-chip">✓ 품목별 맞춤 일러스트 적용</span>
             </div>
           </div>
 
-          <!-- Right: Interactive Control Panel -->
+          <!-- Right: 5-Step Seller Control Panel -->
           <div class="control-panel">
-            <!-- Step 1: Container Type Selector -->
+            <!-- Step 1: Container Type Selector (Round vs Rect) -->
             <div class="control-step">
               <div class="control-step-head">
                 <span class="step-tag">1단계</span>
-                <h2 class="step-heading">용기 타입 선택</h2>
+                <h2 class="step-heading">용기 형태 선택</h2>
               </div>
-              <div class="pkg-type-grid" id="pkgTypeGrid" role="radiogroup" aria-label="용기 타입 선택">
-                <button type="button" class="pkg-type-btn is-active" data-pkg="round" data-pkg-name="라운드 용기" role="radio" aria-checked="true">
+              <div class="pkg-type-grid" id="pkgTypeGrid" role="radiogroup" aria-label="용기 형태 선택">
+                <button type="button" class="pkg-type-btn is-active" data-pkg="round" role="radio" aria-checked="true">
                   <span class="pkg-type-icon" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <ellipse cx="12" cy="7" rx="8" ry="3.2" stroke="currentColor" stroke-width="2"/>
-                      <path d="M4 7v9c0 2.2 3.6 4 8 4s8-1.8 8-4V7" stroke="currentColor" stroke-width="2"/>
+                      <ellipse cx="12" cy="7.5" rx="8" ry="3.4" stroke="currentColor" stroke-width="2"/>
+                      <path d="M4 7.5v8.5c0 2.2 3.6 4 8 4s8-1.8 8-4V7.5" stroke="currentColor" stroke-width="2"/>
                     </svg>
                   </span>
                   <span>
-                    <span class="pkg-type-name">라운드 용기</span>
-                    <span class="pkg-type-sub">투명 원형 · 방수 곡면 라벨</span>
+                    <span class="pkg-type-name">원형 용기</span>
+                    <span class="pkg-type-sub">스크류캡 · 뚜껑 원형 라벨</span>
                   </span>
                 </button>
 
-                <button type="button" class="pkg-type-btn" data-pkg="rect" data-pkg-name="사각 용기" role="radio" aria-checked="false">
+                <button type="button" class="pkg-type-btn" data-pkg="rect" role="radio" aria-checked="false">
                   <span class="pkg-type-icon" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                       <rect x="3" y="6" width="18" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
-                      <path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2"/>
+                      <path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="2"/>
                     </svg>
                   </span>
                   <span>
                     <span class="pkg-type-name">사각 용기</span>
-                    <span class="pkg-type-sub">블랙 실링 트레이 · 고급 띠지</span>
+                    <span class="pkg-type-sub">실링 트레이 · 맞춤 종이 슬리브</span>
                   </span>
                 </button>
               </div>
             </div>
 
-            <!-- Step 2: Store Name Input -->
+            <!-- Step 2: Dish Selection -->
             <div class="control-step">
               <div class="control-step-head">
                 <span class="step-tag">2단계</span>
-                <h2 class="step-heading">내 스토어명 입력</h2>
+                <h2 class="step-heading">품목 선택</h2>
+              </div>
+              <div class="dish-tab-grid" id="dishTabGrid" role="radiogroup" aria-label="품목 선택">
+                <button type="button" class="dish-tab-btn is-active" data-dish-key="soycrab" data-dish="간장게장" data-weight="1kg" data-pac="simul/package/pac_soycrab.png" data-slogan="서해안 암꽃게 비법 간장숙성" role="radio" aria-checked="true">간장게장</button>
+                <button type="button" class="dish-tab-btn" data-dish-key="yangcrab" data-dish="양념게장" data-weight="1kg" data-pac="simul/package/pac_saucecrab.png" data-slogan="통통한 꽃게살 매콤달콤 특제양념" role="radio" aria-checked="false">양념게장</button>
+                <button type="button" class="dish-tab-btn" data-dish-key="ganjangshrimp" data-dish="간장새우장" data-weight="500g" data-pac="simul/package/pac_shrimp.png" data-slogan="탱글한 대하 비린 맛 없는 숙성간장" role="radio" aria-checked="false">간장새우장</button>
+                <button type="button" class="dish-tab-btn" data-dish-key="yangshrimp" data-dish="양념새우장" data-weight="500g" data-pac="simul/package/pac_sauceshrimp.png" data-slogan="손질 생새우 감칠맛 수제양념" role="radio" aria-checked="false">양념새우장</button>
+                <button type="button" class="dish-tab-btn" data-dish-key="salmon" data-dish="연어장" data-weight="500g" data-pac="simul/package/pac_salmon.png" data-slogan="두툼한 슈페리어 생연어 저염숙성" role="radio" aria-checked="false">연어장</button>
+                <button type="button" class="dish-tab-btn" data-dish-key="garibi" data-dish="가리비 부추무침" data-weight="500g" data-pac="simul/package/pac_garibi.png" data-slogan="쫄깃한 가리비살 새콤매콤 특제양념" role="radio" aria-checked="false">가리비 부추무침</button>
+                <button type="button" class="dish-tab-btn" data-dish-key="kkomak" data-dish="꼬막장" data-weight="500g" data-pac="simul/package/pac_kkoma.png" data-slogan="깐깐 해감 탱글 꼬막 비법 간장양념" role="radio" aria-checked="false">꼬막장</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Brand Name -->
+            <div class="control-step">
+              <div class="control-step-head">
+                <span class="step-tag">3단계</span>
+                <h2 class="step-heading">내 스토어(브랜드)명 입력</h2>
               </div>
               <input
                 type="text"
                 id="brandNameInput"
-                class="brand-input"
-                maxlength="16"
-                placeholder="예: 송도댁 밥도둑, 바다식탁 등 입력"
+                class="studio-input"
+                maxlength="14"
+                value="청담밥상"
+                placeholder="예: 청담밥상, 서해미식, 오늘의한끼"
                 autocomplete="off"
-                aria-label="내 스토어명 입력"
+                aria-label="내 스토어 또는 브랜드명 입력"
               />
               <div class="preset-row">
-                <span class="preset-label">추천 예시:</span>
-                <button type="button" class="preset-chip" data-brand="연수댁 밥도둑">연수댁 밥도둑</button>
-                <button type="button" class="preset-chip" data-brand="서해안 만선장">서해안 만선장</button>
-                <button type="button" class="preset-chip" data-brand="프레시 마켓">프레시 마켓</button>
+                <span class="preset-label">빠른 체험:</span>
+                <button type="button" class="preset-chip" data-brand="청담밥상">청담밥상</button>
+                <button type="button" class="preset-chip" data-brand="서해미식">서해미식</button>
+                <button type="button" class="preset-chip" data-brand="오늘의한끼">오늘의한끼</button>
               </div>
             </div>
 
-            <!-- Step 3: Label Design Mood -->
-            <div class="control-step">
-              <div class="control-step-head">
-                <span class="step-tag">3단계</span>
-                <h2 class="step-heading">라벨 디자인 무드 선택</h2>
-              </div>
-              <div class="mood-grid" id="moodGrid" role="radiogroup" aria-label="라벨 디자인 무드 선택">
-                <button type="button" class="mood-btn is-active" data-style="style-black-gold" data-style-name="프리미엄 블랙&골드" data-kicker="PREMIUM SEAFOOD" data-meta="산지직송 · 프리미엄 에디션" role="radio" aria-checked="true">
-                  <span class="mood-swatch sw-black" aria-hidden="true"></span>
-                  <span>
-                    <span class="mood-name">프리미엄 블랙&amp;골드</span><br />
-                    <span class="mood-sub">고급 선물세트 느낌</span>
-                  </span>
-                </button>
-
-                <button type="button" class="mood-btn" data-style="style-white-blue" data-style-name="깔끔한 화이트&블루" data-kicker="FRESH DIRECT" data-meta="초저온 급냉 · 위생 본사제조" role="radio" aria-checked="false">
-                  <span class="mood-swatch sw-blue" aria-hidden="true"></span>
-                  <span>
-                    <span class="mood-name">깔끔한 화이트&amp;블루</span><br />
-                    <span class="mood-sub">신선·위생 강조 느낌</span>
-                  </span>
-                </button>
-
-                <button type="button" class="mood-btn" data-style="style-hanji-beige" data-style-name="전통 한지 베이지" data-kicker="ARTISAN RECIPE" data-meta="비법 간장 숙성 · 수제 정성" role="radio" aria-checked="false">
-                  <span class="mood-swatch sw-beige" aria-hidden="true"></span>
-                  <span>
-                    <span class="mood-name">전통 한지 베이지</span><br />
-                    <span class="mood-sub">수제 장인 느낌</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 4: Dish Toggle -->
+            <!-- Step 4: Sub Copy / Slogan -->
             <div class="control-step">
               <div class="control-step-head">
                 <span class="step-tag">4단계</span>
-                <h2 class="step-heading">품목 선택</h2>
+                <h2 class="step-heading">서브 카피 입력</h2>
               </div>
-              <div class="dish-toggle-grid" id="dishToggleGrid" role="radiogroup" aria-label="품목 선택">
-                <button type="button" class="dish-toggle-btn is-active" data-dish="간장게장" data-pac="simul/package/pac_soycrab.png" role="radio" aria-checked="true">간장게장</button>
-                <button type="button" class="dish-toggle-btn" data-dish="양념게장" data-pac="simul/package/pac_saucecrab.png" role="radio" aria-checked="false">양념게장</button>
-                <button type="button" class="dish-toggle-btn" data-dish="간장새우장" data-pac="simul/package/pac_shrimp.png" role="radio" aria-checked="false">간장새우장</button>
-                <button type="button" class="dish-toggle-btn" data-dish="양념새우장" data-pac="simul/package/pac_sauceshrimp.png" role="radio" aria-checked="false">양념새우장</button>
-                <button type="button" class="dish-toggle-btn" data-dish="연어장" data-pac="simul/package/pac_salmon.png" role="radio" aria-checked="false">연어장</button>
-                <button type="button" class="dish-toggle-btn" data-dish="가리비 부추무침" data-pac="simul/package/pac_garibi.png" role="radio" aria-checked="false">가리비 부추무침</button>
-                <button type="button" class="dish-toggle-btn" data-dish="꼬막장" data-pac="simul/package/pac_kkoma.png" role="radio" aria-checked="false">꼬막장</button>
+              <input
+                type="text"
+                id="sloganInput"
+                class="studio-input"
+                maxlength="24"
+                value="서해안 암꽃게 비법 간장숙성"
+                placeholder="예: 서해안 암꽃게 비법 간장숙성"
+                autocomplete="off"
+                aria-label="브랜드 한 줄 슬로건 입력"
+              />
+            </div>
+
+            <!-- Step 5: 5 Sleeve / Label Color Swatches -->
+            <div class="control-step">
+              <div class="control-step-head">
+                <span class="step-tag">5단계</span>
+                <h2 class="step-heading">라벨 · 슬리브 컬러 테마 선택</h2>
+              </div>
+              <div class="swatch-grid" id="swatchGrid" role="radiogroup" aria-label="슬리브 컬러 선택">
+                <button type="button" class="swatch-btn is-active" data-swatch="royal-red" data-swatch-name="로열 레드 & 골드" role="radio" aria-checked="true">
+                  <span class="swatch-left">
+                    <span class="swatch-chip sw-royal-red" aria-hidden="true"></span>
+                    <span>
+                      <span class="swatch-name">로열 레드 &amp; 골드</span>
+                      <span class="swatch-desc">명절 선물세트 · 프리미엄 한식 감성</span>
+                    </span>
+                  </span>
+                  <span class="swatch-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="swatch-btn" data-swatch="cream-blue" data-swatch-name="크림 화이트 & 오션 블루" role="radio" aria-checked="false">
+                  <span class="swatch-left">
+                    <span class="swatch-chip sw-cream-blue" aria-hidden="true"></span>
+                    <span>
+                      <span class="swatch-name">크림 화이트 &amp; 오션 블루</span>
+                      <span class="swatch-desc">깨끗한 신선도 · 모던 수산 브랜드 무드</span>
+                    </span>
+                  </span>
+                  <span class="swatch-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="swatch-btn" data-swatch="deep-navy" data-swatch-name="딥 네이비 & 실버" role="radio" aria-checked="false">
+                  <span class="swatch-left">
+                    <span class="swatch-chip sw-deep-navy" aria-hidden="true"></span>
+                    <span>
+                      <span class="swatch-name">딥 네이비 &amp; 실버</span>
+                      <span class="swatch-desc">신뢰감 있는 셰프·백화점 식품관 스타일</span>
+                    </span>
+                  </span>
+                  <span class="swatch-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="swatch-btn" data-swatch="charcoal-gold" data-swatch-name="차콜 블랙 & 골드" role="radio" aria-checked="false">
+                  <span class="swatch-left">
+                    <span class="swatch-chip sw-charcoal-gold" aria-hidden="true"></span>
+                    <span>
+                      <span class="swatch-name">차콜 블랙 &amp; 골드</span>
+                      <span class="swatch-desc">묵직한 하이엔드 미식·선물용 패키지</span>
+                    </span>
+                  </span>
+                  <span class="swatch-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="swatch-btn" data-swatch="forest-green" data-swatch-name="포레스트 그린 & 아이보리" role="radio" aria-checked="false">
+                  <span class="swatch-left">
+                    <span class="swatch-chip sw-forest-green" aria-hidden="true"></span>
+                    <span>
+                      <span class="swatch-name">포레스트 그린 &amp; 아이보리</span>
+                      <span class="swatch-desc">정갈한 산지 직송·수제 장인 무드</span>
+                    </span>
+                  </span>
+                  <span class="swatch-check" aria-hidden="true">✓</span>
+                </button>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 4. Bottom Conversion CTA Bar -->
-        <div class="studio-cta-bar">
-          <div class="studio-cta-copy">
-            <strong>소량 라벨링부터 전용 패키지 제작까지, 1:1 전담 매니저가 안내해 드립니다.</strong>
-            <span id="studioCtaPreview">현재 설정: 귀사의 브랜드명 · 프리미엄 블랙&amp;골드 · 간장게장</span>
+    <!-- 3. Practical Progression Conditions & Single Conversion CTA -->
+    <section class="conditions-section" id="oemConditions">
+      <div class="container">
+        <div class="conditions-head">
+          <span class="section-eyebrow">CUSTOM SLEEVE ROADMAP</span>
+          <h2 class="section-title">내 브랜드 맞춤 슬리브, 부담 없이 시작하세요</h2>
+          <p class="section-desc">
+            처음부터 대량 발주를 요구하지 않습니다. 위탁으로 검증한 뒤 셀러님만을 위한 맞춤 종이 슬리브로 안전하게 확장할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="conditions-grid">
+          <article class="condition-card">
+            <span class="condition-num">STEP 01</span>
+            <h3 class="condition-title">초기 무재고 위탁</h3>
+            <p class="condition-desc">1건부터 본사 기본 패키지로 즉시 직배송 시작. 사입·재고 부담 없이 시장 반응을 먼저 검증하세요.</p>
+          </article>
+
+          <article class="condition-card">
+            <span class="condition-num">STEP 02</span>
+            <h3 class="condition-title">셀러 맞춤 슬리브 제작</h3>
+            <p class="condition-desc">일정 물량 이상 출고 시 용기를 깔끔하게 감싸는 내 브랜드 맞춤 슬리브 인쇄·조립 출고를 지원합니다.</p>
+          </article>
+
+          <article class="condition-card">
+            <span class="condition-num">STEP 03</span>
+            <h3 class="condition-title">칼선 템플릿 무료 제공</h3>
+            <p class="condition-desc">별도 패키지 설계 없이 본사 전용 용기 규격(칼선) 템플릿으로 원스톱 제작을 도와드립니다.</p>
+          </article>
+        </div>
+
+        <div class="oem-final-cta-card">
+          <div class="oem-final-copy">
+            <strong>방금 체험한 내 브랜드 맞춤 슬리브 그대로 바로 문의하세요</strong>
+            <span id="ctaPreviewSummary">현재 선택: 청담밥상 · 간장게장 · 로열 레드 &amp; 골드</span>
           </div>
-          <a href="partners.html#applyForm" class="studio-quote-btn" id="oemQuoteCtaBtn">
-            <span>이 라벨 그대로 도매·OEM 견적 받기</span>
+          <a href="partners.html#applyForm" class="oem-final-btn" id="oemInquiryBtn">
+            <span>내 브랜드 전용 슬리브 · 도매 단가 문의하기</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -846,7 +1066,7 @@
           도매 공급가표, 예상 마진율, 맞춤 라벨링(OEM/PB) 조건 등 궁금한 점을 편하신 채널로 바로 문의해 주세요.
         </p>
         <div class="modal-action-stack">
-          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20OEM%20%EB%AC%B8%EC%9D%98%5D%20%EB%A7%9E%EC%B6%A4%20%EB%9D%BC%EB%B2%A8%EB%A7%81%20%EB%B0%8F%20%EB%8F%84%EB%A7%A4%EA%B0%80%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
+          <a href="sms:01024024950?body=%5B%EC%98%A4%EC%A0%9C%EC%9D%B4%EC%94%A8%ED%91%B8%EB%93%9C%20B2B%20%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%20%EA%B3%B5%EA%B8%89%EA%B0%80%ED%91%9C%20%EB%B0%8F%20%EB%A7%88%EC%A7%84%ED%91%9C%20%EC%95%88%EB%82%B4%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." class="modal-action-btn is-yellow">문자(SMS)로 빠른 단가 문의</a>
           <a href="tel:01024024950" class="modal-action-btn is-blue">010-2402-4950 바로 전화 연결</a>
           <a href="partners.html#applyForm" class="modal-action-btn is-outline">도매 공급가 · 마진표 신청 폼 이동 →</a>
         </div>
@@ -857,77 +1077,177 @@
   <script src="assets/site.js"></script>
   <script>
     (function () {
-      const pkgBtns = Array.from(document.querySelectorAll('#pkgTypeGrid .pkg-type-btn'));
-      const brandInput = document.getElementById('brandNameInput');
-      const presetBtns = Array.from(document.querySelectorAll('.preset-chip'));
-      const moodBtns = Array.from(document.querySelectorAll('#moodGrid .mood-btn'));
-      const dishBtns = Array.from(document.querySelectorAll('#dishToggleGrid .dish-toggle-btn'));
-
       const packagePhotoWrap = document.getElementById('packagePhotoWrap');
       const packagePhotoImg = document.getElementById('packagePhotoImg');
-      const canvas = document.getElementById('labelWrapCanvas');
+      const canvas = document.getElementById('sleeveCanvas');
       const ctx = canvas ? canvas.getContext('2d') : null;
-      const mockupStyleBadge = document.getElementById('mockupStyleBadge');
+      const mockupModeLabel = document.getElementById('mockupModeLabel');
+      const mockupSwatchBadge = document.getElementById('mockupSwatchBadge');
       const mockupSpecStrip = document.getElementById('mockupSpecStrip');
-      const studioCtaPreview = document.getElementById('studioCtaPreview');
-      const oemQuoteCtaBtn = document.getElementById('oemQuoteCtaBtn');
+      const pkgTypeBtns = Array.from(document.querySelectorAll('#pkgTypeGrid .pkg-type-btn'));
+      const brandInput = document.getElementById('brandNameInput');
+      const sloganInput = document.getElementById('sloganInput');
+      const presetChips = Array.from(document.querySelectorAll('.preset-chip'));
+      const dishBtns = Array.from(document.querySelectorAll('#dishTabGrid .dish-tab-btn'));
+      const swatchBtns = Array.from(document.querySelectorAll('#swatchGrid .swatch-btn'));
+      const ctaPreviewSummary = document.getElementById('ctaPreviewSummary');
+      const oemInquiryBtn = document.getElementById('oemInquiryBtn');
 
-      const ROUND_BASE_SRC = 'simul/package.png';
+      // High-res offscreen canvases
+      const topCanvas = document.createElement('canvas');
+      topCanvas.width = 960;
+      topCanvas.height = 760;
+      const tctx = topCanvas.getContext('2d');
 
-      // High-res offscreen flat canvases
-      const flatCanvas = document.createElement('canvas');
-      flatCanvas.width = 1120;
-      flatCanvas.height = 420;
-      const fctx = flatCanvas.getContext('2d');
+      const frontCanvas = document.createElement('canvas');
+      frontCanvas.width = 960;
+      frontCanvas.height = 250;
+      const fctx = frontCanvas.getContext('2d');
 
-      const rectTopCanvas = document.createElement('canvas');
-      rectTopCanvas.width = 640;
-      rectTopCanvas.height = 900;
-      const rtctx = rectTopCanvas.getContext('2d');
+      // Offscreen circular top-lid sticker canvas for Round Screw-Cap Jar
+      const roundLidCanvas = document.createElement('canvas');
+      roundLidCanvas.width = 900;
+      roundLidCanvas.height = 900;
+      const rlctx = roundLidCanvas.getContext('2d');
 
-      const rectFrontCanvas = document.createElement('canvas');
-      rectFrontCanvas.width = 640;
-      rectFrontCanvas.height = 280;
-      const rfctx = rectFrontCanvas.getContext('2d');
+      // Cache loaded dish images for jar body content rendering
+      const pacImageCache = {};
+      function getPacImage(src, onLoadCb) {
+        if (pacImageCache[src]) return pacImageCache[src];
+        const im = new Image();
+        im.onload = function () {
+          if (typeof onLoadCb === 'function') onLoadCb();
+        };
+        im.src = src;
+        pacImageCache[src] = im;
+        return im;
+      }
+
+      // Subtle cardstock paper fiber noise pattern (cached once)
+      const paperNoise = document.createElement('canvas');
+      paperNoise.width = 128;
+      paperNoise.height = 128;
+      const nctx = paperNoise.getContext('2d');
+      const imgData = nctx.createImageData(128, 128);
+      for (let i = 0; i < imgData.data.length; i += 4) {
+        const v = 120 + Math.floor((Math.random() - 0.5) * 48);
+        imgData.data[i] = v;
+        imgData.data[i + 1] = v;
+        imgData.data[i + 2] = v;
+        imgData.data[i + 3] = 16;
+      }
+      nctx.putImageData(imgData, 0, 0);
+
+      // 5 Bespoke Original Wrap-Around Sleeve Palettes (seamless top -> side continuous print)
+      const PALETTES = {
+        'royal-red': {
+          name: '로열 레드 & 골드',
+          topBg1: '#9B1E29',
+          topBg2: '#6A1019',
+          frontBg1: '#681018',
+          frontBg2: '#480A10',
+          accent: '#E7C47A',
+          accentSoft: 'rgba(231, 196, 122, 0.48)',
+          pattern: 'rgba(231, 196, 122, 0.08)',
+          paperEdge: '#F2E7D2',
+          titleColor: '#FCEBC4',
+          sloganColor: 'rgba(252, 235, 196, 0.88)',
+          pillBg: 'rgba(231, 196, 122, 0.2)',
+          pillText: '#FFF3D4',
+          frontText: '#FCEBC4',
+          frontSub: 'rgba(252, 235, 196, 0.84)',
+          kicker: 'ROYAL RECIPE · PREMIUM GIFT',
+          serif: true
+        },
+        'cream-blue': {
+          name: '크림 화이트 & 오션 블루',
+          topBg1: '#FFFFFF',
+          topBg2: '#F2F7FD',
+          frontBg1: '#EDF5FC',
+          frontBg2: '#DFECF8',
+          accent: '#0284C7',
+          accentSoft: 'rgba(2, 132, 199, 0.28)',
+          pattern: 'rgba(2, 132, 199, 0.07)',
+          paperEdge: '#FFFFFF',
+          titleColor: '#13244C',
+          sloganColor: '#48608E',
+          pillBg: '#0284C7',
+          pillText: '#FFFFFF',
+          frontText: '#13244C',
+          frontSub: '#0369A1',
+          kicker: 'OCEAN FRESH · SEAFOOD SELECTION',
+          serif: false
+        },
+        'deep-navy': {
+          name: '딥 네이비 & 실버',
+          topBg1: '#1A2D59',
+          topBg2: '#0E1935',
+          frontBg1: '#0D1732',
+          frontBg2: '#081023',
+          accent: '#CBD8EA',
+          accentSoft: 'rgba(203, 216, 234, 0.4)',
+          pattern: 'rgba(203, 216, 234, 0.07)',
+          paperEdge: '#E8EEF5',
+          titleColor: '#F8FAFC',
+          sloganColor: 'rgba(226, 232, 240, 0.85)',
+          pillBg: 'rgba(203, 216, 234, 0.16)',
+          pillText: '#F1F5F9',
+          frontText: '#F8FAFC',
+          frontSub: 'rgba(203, 216, 234, 0.84)',
+          kicker: 'CHEF STANDARD · DIRECT EDITION',
+          serif: false
+        },
+        'charcoal-gold': {
+          name: '차콜 블랙 & 골드',
+          topBg1: '#262831',
+          topBg2: '#13141A',
+          frontBg1: '#13141A',
+          frontBg2: '#0A0B0F',
+          accent: '#DCB669',
+          accentSoft: 'rgba(220, 182, 105, 0.46)',
+          pattern: 'rgba(220, 182, 105, 0.07)',
+          paperEdge: '#EAE4D8',
+          titleColor: '#F9E3B0',
+          sloganColor: 'rgba(249, 227, 176, 0.84)',
+          pillBg: 'rgba(220, 182, 105, 0.18)',
+          pillText: '#FFF0C8',
+          frontText: '#F9E3B0',
+          frontSub: 'rgba(249, 227, 176, 0.82)',
+          kicker: 'SIGNATURE BLACK · ARTISAN RESERVE',
+          serif: true
+        },
+        'forest-green': {
+          name: '포레스트 그린 & 아이보리',
+          topBg1: '#1E4636',
+          topBg2: '#122C22',
+          frontBg1: '#112A20',
+          frontBg2: '#0B1E16',
+          accent: '#F1E7D2',
+          accentSoft: 'rgba(241, 231, 210, 0.44)',
+          pattern: 'rgba(241, 231, 210, 0.07)',
+          paperEdge: '#F2ECE0',
+          titleColor: '#FAF4E8',
+          sloganColor: 'rgba(241, 231, 210, 0.86)',
+          pillBg: 'rgba(241, 231, 210, 0.16)',
+          pillText: '#FAF4E8',
+          frontText: '#FAF4E8',
+          frontSub: 'rgba(241, 231, 210, 0.82)',
+          kicker: 'NATURE HARVEST · CRAFTED SEAFOOD',
+          serif: true
+        }
+      };
 
       const state = {
         pkgType: 'round',
-        pkgName: '라운드 용기',
-        brand: '',
-        styleClass: 'style-black-gold',
-        styleName: '프리미엄 블랙&골드',
-        kicker: 'PREMIUM SEAFOOD',
-        meta: '산지직송 · 프리미엄 에디션',
+        dishKey: 'soycrab',
         dish: '간장게장',
-        pacSrc: 'simul/package/pac_soycrab.png'
+        weight: '1kg',
+        pacSrc: 'simul/package/pac_soycrab.png',
+        brand: '청담밥상',
+        slogan: '서해안 암꽃게 비법 간장숙성',
+        sloganEdited: false,
+        swatch: 'royal-red'
       };
-
-      // Preload all 7 real packaged food images from simul/package/
-      const pacImages = {};
-      dishBtns.forEach(function (btn) {
-        const src = btn.getAttribute('data-pac');
-        if (!src) return;
-        const img = new Image();
-        img.onload = function () {
-          if (state.pacSrc === src) renderCurrentMockup();
-        };
-        img.src = src;
-        pacImages[src] = img;
-      });
-
-      // Extract clean center seafood texture from simul/package/pac_*.png (no black tray walls)
-      function drawPacFoodCore(targetCtx, img, dx, dy, dw, dh, zoom) {
-        if (!img || !img.complete || !img.naturalWidth) return;
-        const iw = img.naturalWidth;
-        const ih = img.naturalHeight;
-        // Center food area inside the isometric tray sits around x=50%, y=49%
-        const z = zoom || 1.0;
-        const cropW = iw * (0.42 / z);
-        const cropH = ih * (0.30 / z);
-        const sx = iw * 0.50 - cropW * 0.5;
-        const sy = ih * 0.49 - cropH * 0.5;
-        targetCtx.drawImage(img, sx, sy, cropW, cropH, dx, dy, dw, dh);
-      }
 
       function roundRectPath(c, x, y, w, h, r) {
         c.beginPath();
@@ -943,748 +1263,299 @@
         c.closePath();
       }
 
-      // Draw crisp flat waterproof label artwork
-      function drawFlatLabel() {
-        const W = flatCanvas.width;
-        const H = flatCanvas.height;
-        const brandText = state.brand || '귀사의 브랜드명';
+      // Draw original full-top cardstock sleeve artwork
+      function drawFullTopSleeveArtwork() {
+        const pal = PALETTES[state.swatch] || PALETTES['cream-blue'];
+        const brandText = state.brand || '청담밥상';
+        const sloganText = state.slogan || '서해안 산지직송 비법 숙성';
+        const TW = topCanvas.width;
+        const TH = topCanvas.height;
+        const FW = frontCanvas.width;
+        const FH = frontCanvas.height;
 
-        fctx.clearRect(0, 0, W, H);
-        fctx.save();
-        roundRectPath(fctx, 4, 4, W - 8, H - 8, 22);
-        fctx.clip();
+        // ----- TOP PANEL -----
+        tctx.clearRect(0, 0, TW, TH);
+        const topGrad = tctx.createLinearGradient(0, 0, TW, TH);
+        topGrad.addColorStop(0, pal.topBg1);
+        topGrad.addColorStop(1, pal.topBg2);
+        tctx.fillStyle = topGrad;
+        tctx.fillRect(0, 0, TW, TH);
 
-        if (state.styleClass === 'style-black-gold') {
-          const bg = fctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, '#23252D');
-          bg.addColorStop(0.5, '#15161B');
-          bg.addColorStop(1, '#0C0D11');
-          fctx.fillStyle = bg;
-          fctx.fillRect(0, 0, W, H);
-
-          // Metallic gold outer & inner frames
-          fctx.strokeStyle = '#C9A152';
-          fctx.lineWidth = 6;
-          roundRectPath(fctx, 7, 7, W - 14, H - 14, 20);
-          fctx.stroke();
-
-          fctx.strokeStyle = 'rgba(231, 197, 122, 0.42)';
-          fctx.lineWidth = 2.2;
-          roundRectPath(fctx, 22, 22, W - 44, H - 44, 14);
-          fctx.stroke();
-
-          // Subtle ornamental side lines (looks ultra-authentic when wrapping around sides!)
-          fctx.strokeStyle = 'rgba(231, 197, 122, 0.25)';
-          fctx.lineWidth = 1.6;
-          fctx.beginPath();
-          fctx.moveTo(64, H * 0.5); fctx.lineTo(195, H * 0.5);
-          fctx.moveTo(W - 195, H * 0.5); fctx.lineTo(W - 64, H * 0.5);
-          fctx.stroke();
-
-          // Side vertical origin marks (wrap cleanly onto curved tub edges)
-          fctx.fillStyle = 'rgba(231, 197, 122, 0.62)';
-          fctx.font = '700 18px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.textAlign = 'center';
-          fctx.fillText('100% 산지직송', 128, H * 0.44);
-          fctx.fillText('HACCP 제조', 128, H * 0.59);
-          fctx.fillText('냉동 -18℃ 보관', W - 128, H * 0.44);
-          fctx.fillText('당일 보냉출고', W - 128, H * 0.59);
-
-          // Top kicker
-          fctx.fillStyle = '#E0BB6E';
-          fctx.font = '800 22px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.fillText(state.kicker, W / 2, 84);
-
-          // Brand Name
-          const fontSize = brandText.length > 11 ? 64 : (brandText.length > 8 ? 74 : 84);
-          fctx.fillStyle = '#F8E0A6';
-          fctx.font = '900 ' + fontSize + 'px Georgia, "AppleMyungjo", "Batang", serif';
-          fctx.fillText(brandText, W / 2, 186);
-
-          // Divider
-          fctx.fillStyle = 'rgba(231, 197, 122, 0.52)';
-          fctx.fillRect(W / 2 - 48, 214, 96, 2.5);
-
-          // Product Pill
-          fctx.font = '800 34px "Pretendard Variable", Pretendard, sans-serif';
-          const pw = Math.max(196, fctx.measureText(state.dish).width + 64);
-          const ph = 56;
-          roundRectPath(fctx, W / 2 - pw / 2, 240, pw, ph, 28);
-          fctx.fillStyle = 'rgba(216, 177, 98, 0.18)';
-          fctx.fill();
-          fctx.strokeStyle = 'rgba(231, 197, 122, 0.65)';
-          fctx.lineWidth = 2.4;
-          fctx.stroke();
-          fctx.fillStyle = '#FCECC0';
-          fctx.textBaseline = 'middle';
-          fctx.fillText(state.dish, W / 2, 240 + ph / 2 + 1);
-          fctx.textBaseline = 'alphabetic';
-
-          // Bottom Meta
-          fctx.fillStyle = 'rgba(231, 197, 122, 0.72)';
-          fctx.font = '700 21px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.fillText(state.meta, W / 2, 350);
-
-        } else if (state.styleClass === 'style-white-blue') {
-          const bg = fctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, '#FFFFFF');
-          bg.addColorStop(1, '#F1F8FE');
-          fctx.fillStyle = bg;
-          fctx.fillRect(0, 0, W, H);
-
-          // Clean brand-blue top & bottom accent bands
-          const barGrad = fctx.createLinearGradient(0, 0, W, 0);
-          barGrad.addColorStop(0, '#485DAB');
-          barGrad.addColorStop(0.5, '#0284C7');
-          barGrad.addColorStop(1, '#00BCE8');
-          fctx.fillStyle = barGrad;
-          fctx.fillRect(0, 0, W, 16);
-          fctx.fillRect(0, H - 16, W, 16);
-
-          // Inner blue hairline border
-          fctx.strokeStyle = 'rgba(2, 132, 199, 0.28)';
-          fctx.lineWidth = 2.4;
-          roundRectPath(fctx, 20, 28, W - 40, H - 56, 14);
-          fctx.stroke();
-
-          // Side hygiene badges
-          fctx.fillStyle = '#5A76A8';
-          fctx.font = '800 18px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.textAlign = 'center';
-          fctx.fillText('FRESH SEAFOOD', 132, H * 0.44);
-          fctx.fillText('초저온 급냉선도', 132, H * 0.58);
-          fctx.fillText('SANITARY PACK', W - 132, H * 0.44);
-          fctx.fillText('보냉 3중 직배송', W - 132, H * 0.58);
-
-          // Top Kicker
-          fctx.fillStyle = '#0284C7';
-          fctx.font = '800 22px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.fillText(state.kicker, W / 2, 86);
-
-          // Brand Name
-          const fontSize = brandText.length > 11 ? 66 : (brandText.length > 8 ? 76 : 86);
-          fctx.fillStyle = '#162452';
-          fctx.font = '900 ' + fontSize + 'px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.fillText(brandText, W / 2, 188);
-
-          // Blue pill for dish
-          fctx.font = '800 34px "Pretendard Variable", Pretendard, sans-serif';
-          const pw = Math.max(200, fctx.measureText(state.dish).width + 68);
-          const ph = 56;
-          roundRectPath(fctx, W / 2 - pw / 2, 224, pw, ph, 28);
-          fctx.fillStyle = barGrad;
-          fctx.fill();
-          fctx.fillStyle = '#FFFFFF';
-          fctx.textBaseline = 'middle';
-          fctx.fillText(state.dish, W / 2, 224 + ph / 2 + 1);
-          fctx.textBaseline = 'alphabetic';
-
-          // Meta
-          fctx.fillStyle = '#485DAB';
-          fctx.font = '700 22px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.fillText(state.meta, W / 2, 342);
-
-        } else {
-          // 전통 한지 베이지
-          const bg = fctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, '#FBF6EC');
-          bg.addColorStop(0.55, '#F1E6D2');
-          bg.addColorStop(1, '#E5D5B8');
-          fctx.fillStyle = bg;
-          fctx.fillRect(0, 0, W, H);
-
-          // Subtle hanji fiber lines
-          fctx.strokeStyle = 'rgba(122, 92, 62, 0.06)';
-          fctx.lineWidth = 2;
-          for (let i = -H; i < W + H; i += 18) {
-            fctx.beginPath();
-            fctx.moveTo(i, 0);
-            fctx.lineTo(i + H * 0.45, H);
-            fctx.stroke();
+        // Subtle original geometric coastal wave-arc watermark pattern
+        tctx.save();
+        tctx.strokeStyle = pal.pattern;
+        tctx.lineWidth = 2;
+        for (let row = -1; row <= 6; row++) {
+          for (let col = -1; col <= 8; col++) {
+            const cx = col * 140 + (row % 2 === 0 ? 0 : 70);
+            const cy = row * 120 + 60;
+            tctx.beginPath();
+            tctx.arc(cx, cy, 46, Math.PI * 1.15, Math.PI * 1.85);
+            tctx.stroke();
           }
-
-          // Traditional double brown border
-          fctx.strokeStyle = '#7E5E42';
-          fctx.lineWidth = 6;
-          roundRectPath(fctx, 8, 8, W - 16, H - 16, 18);
-          fctx.stroke();
-
-          fctx.strokeStyle = 'rgba(92, 66, 44, 0.42)';
-          fctx.lineWidth = 2.2;
-          roundRectPath(fctx, 24, 24, W - 48, H - 48, 12);
-          fctx.stroke();
-
-          // Side artisanal notes
-          fctx.fillStyle = 'rgba(74, 53, 37, 0.68)';
-          fctx.font = '700 18px Georgia, "AppleMyungjo", serif';
-          fctx.textAlign = 'center';
-          fctx.fillText('수제 비법숙성', 132, H * 0.45);
-          fctx.fillText('정성 한 상', 132, H * 0.59);
-          fctx.fillText('산지 엄선원물', W - 132, H * 0.45);
-          fctx.fillText('전통 장맛', W - 132, H * 0.59);
-
-          // Vermilion traditional stamp (特)
-          roundRectPath(fctx, W / 2 - 22, 46, 44, 44, 7);
-          fctx.strokeStyle = '#B8372C';
-          fctx.lineWidth = 3;
-          fctx.stroke();
-          fctx.fillStyle = '#B8372C';
-          fctx.font = '900 24px Georgia, "AppleMyungjo", serif';
-          fctx.textBaseline = 'middle';
-          fctx.fillText('特', W / 2, 69);
-          fctx.textBaseline = 'alphabetic';
-
-          // Brand Name
-          const fontSize = brandText.length > 11 ? 64 : (brandText.length > 8 ? 74 : 84);
-          fctx.fillStyle = '#2C1D12';
-          fctx.font = '900 ' + fontSize + 'px Georgia, "AppleMyungjo", "Batang", serif';
-          fctx.fillText(brandText, W / 2, 188);
-
-          // Divider
-          fctx.fillStyle = 'rgba(74, 53, 37, 0.42)';
-          fctx.fillRect(W / 2 - 48, 214, 96, 2.5);
-
-          // Dish pill
-          fctx.font = '800 34px "Pretendard Variable", Pretendard, sans-serif';
-          const pw = Math.max(196, fctx.measureText(state.dish).width + 64);
-          const ph = 56;
-          roundRectPath(fctx, W / 2 - pw / 2, 238, pw, ph, 28);
-          fctx.fillStyle = 'rgba(74, 53, 37, 0.11)';
-          fctx.fill();
-          fctx.strokeStyle = 'rgba(74, 53, 37, 0.42)';
-          fctx.lineWidth = 2.2;
-          fctx.stroke();
-          fctx.fillStyle = '#362316';
-          fctx.textBaseline = 'middle';
-          fctx.fillText(state.dish, W / 2, 238 + ph / 2 + 1);
-          fctx.textBaseline = 'alphabetic';
-
-          // Bottom Meta
-          fctx.fillStyle = 'rgba(74, 53, 37, 0.74)';
-          fctx.font = '700 21px "Pretendard Variable", Pretendard, sans-serif';
-          fctx.fillText(state.meta, W / 2, 350);
         }
+        tctx.restore();
 
+        // Subtle edge trim bars & refined double hairline frame
+        tctx.fillStyle = pal.accent;
+        tctx.fillRect(0, 0, 14, TH);
+        tctx.fillRect(TW - 14, 0, 14, TH);
+
+        tctx.strokeStyle = pal.accentSoft;
+        tctx.lineWidth = 3;
+        tctx.strokeRect(42, 42, TW - 84, TH - 84);
+        tctx.lineWidth = 1.4;
+        tctx.strokeRect(56, 56, TW - 112, TH - 112);
+
+        // Minimal corner L-brackets for executive stationery feel
+        tctx.strokeStyle = pal.accent;
+        tctx.lineWidth = 4;
+        const cs = 24;
+        [[42, 42, 1, 1], [TW - 42, 42, -1, 1], [42, TH - 42, 1, -1], [TW - 42, TH - 42, -1, -1]].forEach(function (pt) {
+          tctx.beginPath();
+          tctx.moveTo(pt[0], pt[1] + pt[3] * cs);
+          tctx.lineTo(pt[0], pt[1]);
+          tctx.lineTo(pt[0] + pt[2] * cs, pt[1]);
+          tctx.stroke();
+        });
+
+        // Kicker text
+        tctx.fillStyle = pal.accent;
+        tctx.font = '800 22px "Pretendard Variable", Pretendard, sans-serif';
+        tctx.textAlign = 'center';
+        tctx.fillText(pal.kicker, TW / 2, 166);
+
+        // Subtle diamond ornament above brand title
+        tctx.save();
+        tctx.translate(TW / 2, 206);
+        tctx.rotate(Math.PI / 4);
+        tctx.fillStyle = pal.accent;
+        tctx.fillRect(-6, -6, 12, 12);
+        tctx.restore();
+
+        // Main Brand Title (dynamic sizing for crisp fit)
+        const brandSize = brandText.length > 10 ? 74 : (brandText.length > 6 ? 90 : 108);
+        tctx.fillStyle = pal.titleColor;
+        tctx.font = pal.serif
+          ? ('900 ' + brandSize + 'px Georgia, "AppleMyungjo", "Batang", serif')
+          : ('900 ' + brandSize + 'px "Pretendard Variable", Pretendard, sans-serif');
+        tctx.fillText(brandText, TW / 2, 338);
+
+        // Slogan / Sub Copy
+        const sloganSize = sloganText.length > 19 ? 28 : 32;
+        tctx.fillStyle = pal.sloganColor;
+        tctx.font = '700 ' + sloganSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+        tctx.fillText(sloganText, TW / 2, 412);
+
+        // Clean horizontal rule with center gap
+        tctx.fillStyle = pal.accentSoft;
+        tctx.fillRect(TW / 2 - 190, 456, 380, 2.5);
+
+        // Product Name Pill
+        tctx.font = '800 40px "Pretendard Variable", Pretendard, sans-serif';
+        const pillW = Math.max(250, Math.min(TW - 180, tctx.measureText(state.dish).width + 92));
+        const pillH = 74;
+        const pillY = 496;
+        roundRectPath(tctx, TW / 2 - pillW / 2, pillY, pillW, pillH, 37);
+        tctx.fillStyle = pal.pillBg;
+        tctx.fill();
+        if (state.swatch !== 'cream-blue') {
+          tctx.strokeStyle = pal.accent;
+          tctx.lineWidth = 2.4;
+          tctx.stroke();
+        }
+        tctx.fillStyle = pal.pillText;
+        tctx.textBaseline = 'middle';
+        tctx.fillText(state.dish, TW / 2, pillY + pillH / 2 + 1);
+        tctx.textBaseline = 'alphabetic';
+
+        // Bottom compliance/trust micro-metadata
+        tctx.fillStyle = pal.sloganColor;
+        tctx.font = '700 22px "Pretendard Variable", Pretendard, sans-serif';
+        tctx.fillText('산지 경매 직송 · HACCP 위생 제조 · 냉동(-18℃) 보관', TW / 2, 650);
+
+        // Paper grain overlay on top panel
+        tctx.save();
+        const patTop = tctx.createPattern(paperNoise, 'repeat');
+        if (patTop) {
+          tctx.fillStyle = patTop;
+          tctx.fillRect(0, 0, TW, TH);
+        }
+        tctx.restore();
+
+        // ----- FRONT FOLDED WALL PANEL (Continuous wrap-around design flowing seamlessly over the 90° fold!) -----
+        fctx.clearRect(0, 0, FW, FH);
+        const frontGrad = fctx.createLinearGradient(0, 0, FW, 0);
+        frontGrad.addColorStop(0, pal.frontBg1);
+        frontGrad.addColorStop(1, pal.frontBg2);
+        fctx.fillStyle = frontGrad;
+        fctx.fillRect(0, 0, FW, FH);
+
+        // Continue subtle wave watermark onto the folded side wall
+        fctx.save();
+        fctx.strokeStyle = pal.pattern;
+        fctx.lineWidth = 2;
+        for (let col = -1; col <= 8; col++) {
+          const cx = col * 140 + 70;
+          fctx.beginPath();
+          fctx.arc(cx, 128, 46, Math.PI * 1.15, Math.PI * 1.85);
+          fctx.stroke();
+        }
         fctx.restore();
+
+        // Continuous side trim bands matching top panel's x=0..14 & x=TW-14..TW
+        fctx.fillStyle = pal.accent;
+        fctx.fillRect(0, 0, 14, FH);
+        fctx.fillRect(FW - 14, 0, 14, FH);
+        fctx.fillRect(0, FH - 12, FW, 12);
+
+        // Continuous vertical rail lines extending straight down from top panel's x=42 & x=TW-42
+        fctx.strokeStyle = pal.accentSoft;
+        fctx.lineWidth = 3;
+        fctx.beginPath();
+        fctx.moveTo(42, 0);
+        fctx.lineTo(42, FH - 26);
+        fctx.lineTo(FW - 42, FH - 26);
+        fctx.lineTo(FW - 42, 0);
+        fctx.stroke();
+
+        fctx.fillStyle = pal.frontText;
+        fctx.font = pal.serif
+          ? '900 44px Georgia, "AppleMyungjo", serif'
+          : '900 44px "Pretendard Variable", Pretendard, sans-serif';
+        fctx.textAlign = 'center';
+        fctx.fillText(brandText + '  ·  ' + state.dish, FW / 2, 114);
+
+        fctx.fillStyle = pal.frontSub;
+        fctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
+        fctx.fillText(sloganText, FW / 2, 174);
+
+        const patFront = fctx.createPattern(paperNoise, 'repeat');
+        if (patFront) {
+          fctx.fillStyle = patFront;
+          fctx.fillRect(0, 0, FW, FH);
+        }
       }
 
-      // Draw selected pac_* seafood cleanly recessed inside the translucent round tub (tasteful headroom, not overstuffed)
-      function drawRoundTubContents(CW, CH) {
-        // Keep the original studio soy-crab photo untouched when 간장게장 is selected
-        if (state.dish === '간장게장') return;
-        const foodImg = pacImages[state.pacSrc];
-        if (!foodImg || !foodImg.complete || !foodImg.naturalWidth) return;
+      // Exact 4-corner perspective-accurate quad mapper (eliminates parallelogram drift on real camera photos!)
+      function drawPerspectiveQuad(targetCtx, srcCanvas, pTL, pTR, pBR, pBL, steps) {
+        const N = steps || 28;
+        const SW = srcCanvas.width;
+        const SH = srcCanvas.height;
 
-        // 1. Lower translucent tub body (softly tinted marinade & seafood depth behind smoky plastic)
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(0.186 * CW, 0.480 * CH);
-        ctx.lineTo(0.214 * CW, 0.725 * CH);
-        ctx.quadraticCurveTo(0.245 * CW, 0.852 * CH, 0.502 * CW, 0.858 * CH);
-        ctx.quadraticCurveTo(0.758 * CW, 0.852 * CH, 0.788 * CW, 0.725 * CH);
-        ctx.lineTo(0.816 * CW, 0.480 * CH);
-        ctx.quadraticCurveTo(0.502 * CW, 0.585 * CH, 0.186 * CW, 0.480 * CH);
-        ctx.closePath();
-        ctx.clip();
-
-        // Dark marinade base first so no stray original crab shows through
-        ctx.fillStyle = '#241811';
-        ctx.fillRect(0.16 * CW, 0.44 * CH, 0.68 * CW, 0.44 * CH);
-
-        ctx.globalAlpha = 0.82;
-        drawPacFoodCore(ctx, foodImg, 0.17 * CW, 0.46 * CH, 0.66 * CW, 0.40 * CH, 0.96);
-        ctx.globalAlpha = 1.0;
-
-        // Translucent plastic wall depth + curved rim speculars
-        const bodyShade = ctx.createLinearGradient(0.18 * CW, 0, 0.82 * CW, 0);
-        bodyShade.addColorStop(0.0, 'rgba(18, 12, 8, 0.58)');
-        bodyShade.addColorStop(0.12, 'rgba(255, 255, 255, 0.15)');
-        bodyShade.addColorStop(0.28, 'rgba(18, 12, 8, 0.24)');
-        bodyShade.addColorStop(0.50, 'rgba(24, 16, 10, 0.30)');
-        bodyShade.addColorStop(0.76, 'rgba(255, 255, 255, 0.11)');
-        bodyShade.addColorStop(0.90, 'rgba(18, 12, 8, 0.40)');
-        bodyShade.addColorStop(1.0, 'rgba(12, 8, 6, 0.64)');
-        ctx.fillStyle = bodyShade;
-        ctx.fillRect(0.16 * CW, 0.44 * CH, 0.68 * CW, 0.44 * CH);
-
-        const botOccl = ctx.createLinearGradient(0, 0.48 * CH, 0, 0.86 * CH);
-        botOccl.addColorStop(0.0, 'rgba(255, 255, 255, 0.22)');
-        botOccl.addColorStop(0.16, 'rgba(0, 0, 0, 0.08)');
-        botOccl.addColorStop(0.76, 'rgba(0, 0, 0, 0.28)');
-        botOccl.addColorStop(1.0, 'rgba(0, 0, 0, 0.54)');
-        ctx.fillStyle = botOccl;
-        ctx.fillRect(0.16 * CW, 0.44 * CH, 0.68 * CW, 0.44 * CH);
-        ctx.restore();
-
-        // 2. Upper mouth opening — seamless food surface with realistic subtle frosted plastic rim (no awkward empty gap)
-        ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(0.502 * CW, 0.380 * CH, 0.314 * CW, 0.114 * CH, 0, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
-
-        // Soft milky-white frosted back inner wall (matches the exact translucent plastic of simul/package.png)
-        const backWall = ctx.createLinearGradient(0, 0.264 * CH, 0, 0.345 * CH);
-        backWall.addColorStop(0.0, 'rgba(242, 244, 246, 0.96)');
-        backWall.addColorStop(0.45, 'rgba(230, 232, 235, 0.92)');
-        backWall.addColorStop(0.85, 'rgba(182, 168, 158, 0.78)');
-        backWall.addColorStop(1.0, 'rgba(72, 46, 32, 0.92)');
-        ctx.fillStyle = backWall;
-        ctx.fillRect(0.17 * CW, 0.26 * CH, 0.66 * CW, 0.24 * CH);
-
-        // Draw food into an offscreen buffer with a soft feathered top edge so there is ZERO harsh cut line
-        const mouthBuf = document.createElement('canvas');
-        mouthBuf.width = CW;
-        mouthBuf.height = CH;
-        const mctx = mouthBuf.getContext('2d');
-        mctx.save();
-        mctx.beginPath();
-        mctx.ellipse(0.502 * CW, 0.392 * CH, 0.310 * CW, 0.105 * CH, 0, 0, Math.PI * 2);
-        mctx.closePath();
-        mctx.clip();
-        drawPacFoodCore(mctx, foodImg, 0.18 * CW, 0.275 * CH, 0.64 * CW, 0.24 * CH, 0.96);
-
-        // Soft warm depth shading along the outer edge where seafood meets the clear container wall
-        const poolShade = mctx.createRadialGradient(
-          0.502 * CW, 0.398 * CH, 0.15 * CW,
-          0.502 * CW, 0.392 * CH, 0.315 * CW
-        );
-        poolShade.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
-        poolShade.addColorStop(0.70, 'rgba(0, 0, 0, 0.05)');
-        poolShade.addColorStop(0.92, 'rgba(38, 22, 14, 0.34)');
-        poolShade.addColorStop(1.0, 'rgba(220, 224, 228, 0.45)');
-        mctx.fillStyle = poolShade;
-        mctx.fillRect(0.17 * CW, 0.27 * CH, 0.66 * CW, 0.25 * CH);
-        mctx.restore();
-
-        // Feather only the very top back meniscus softly into the frosted plastic rim
-        mctx.save();
-        mctx.globalCompositeOperation = 'destination-in';
-        const featherMask = mctx.createLinearGradient(0, 0.280 * CH, 0, 0.312 * CH);
-        featherMask.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
-        featherMask.addColorStop(0.45, 'rgba(0, 0, 0, 0.72)');
-        featherMask.addColorStop(1.0, 'rgba(0, 0, 0, 1)');
-        mctx.fillStyle = featherMask;
-        mctx.fillRect(0, 0, CW, CH);
-        mctx.restore();
-
-        ctx.drawImage(mouthBuf, 0, 0);
-
-        // Translucent plastic lid gloss & soft rim condensation sheen across the whole opening
-        const lidGloss = ctx.createLinearGradient(0.20 * CW, 0.26 * CH, 0.80 * CW, 0.49 * CH);
-        lidGloss.addColorStop(0.0, 'rgba(255, 255, 255, 0.32)');
-        lidGloss.addColorStop(0.24, 'rgba(255, 255, 255, 0.10)');
-        lidGloss.addColorStop(0.58, 'rgba(255, 255, 255, 0.02)');
-        lidGloss.addColorStop(0.86, 'rgba(255, 255, 255, 0.08)');
-        lidGloss.addColorStop(1.0, 'rgba(255, 255, 255, 0.24)');
-        ctx.fillStyle = lidGloss;
-        ctx.fillRect(0.17 * CW, 0.25 * CH, 0.66 * CW, 0.26 * CH);
-
-        // Subtle curved translucent inner rim highlight
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.ellipse(0.502 * CW, 0.380 * CH, 0.312 * CW, 0.112 * CH, 0, 0.12, Math.PI - 0.12);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Project flat label onto the exact tapered cylindrical front wall of simul/package.png
-      function renderWrappedLabel() {
-        if (!ctx) return;
-        drawFlatLabel();
-
-        const CW = canvas.width;
-        const CH = canvas.height;
-        const FW = flatCanvas.width;
-        const FH = flatCanvas.height;
-
-        ctx.clearRect(0, 0, CW, CH);
-
-        // Composite live dish contents inside the round tub first
-        drawRoundTubContents(CW, CH);
-
-        // Exact calibrated tapered-cylinder parameters matching simul/package.png (2048x2048)
-        const cx = 0.502 * CW;
-        const rTop = 0.312 * CW;     // container wall radius at label top
-        const rBot = 0.281 * CW;     // inward tapered radius at label bottom
-        const yTopBase = 0.440 * CH; // ellipse center Y at label top
-        const yBotBase = 0.680 * CH; // ellipse center Y at label bottom
-        const ryTop = 0.132 * CH;    // elliptical smile-curve drop at label top
-        const ryBot = 0.120 * CH;    // elliptical smile-curve drop at label bottom
-        const maxAngle = 1.18;       // +-67.6 deg wrap around front curved body
-
-        function ptTop(theta) {
-          return {
-            x: cx + rTop * Math.sin(theta),
-            y: yTopBase + ryTop * Math.cos(theta)
-          };
+        function lerpPt(a, b, t) {
+          return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
         }
 
-        function ptBot(theta) {
-          return {
-            x: cx + rBot * Math.sin(theta),
-            y: yBotBase + ryBot * Math.cos(theta)
-          };
-        }
-
-        // First render subtle curved drop shadow under the wrapped sticker
-        ctx.save();
-        ctx.beginPath();
-        const shadowSegs = 48;
-        for (let i = 0; i <= shadowSegs; i++) {
-          const th = -maxAngle + (2 * maxAngle * i) / shadowSegs;
-          const p = ptTop(th);
-          if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-        }
-        for (let i = shadowSegs; i >= 0; i--) {
-          const th = -maxAngle + (2 * maxAngle * i) / shadowSegs;
-          const p = ptBot(th);
-          ctx.lineTo(p.x, p.y);
-        }
-        ctx.closePath();
-        ctx.shadowColor = 'rgba(10, 14, 24, 0.34)';
-        ctx.shadowBlur = 18;
-        ctx.shadowOffsetY = 8;
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-        ctx.fill();
-        ctx.restore();
-
-        // Render 160 tapered, curved vertical slices with true sin(theta) foreshortening
-        const N = 160;
-        const offscreenWrap = document.createElement('canvas');
-        offscreenWrap.width = CW;
-        offscreenWrap.height = CH;
-        const wctx = offscreenWrap.getContext('2d');
-        wctx.imageSmoothingEnabled = true;
-        wctx.imageSmoothingQuality = 'high';
-
+        // Subdivide into N vertical strips with 0.6px overlap pad to prevent sub-pixel seams
         for (let i = 0; i < N; i++) {
           const u0 = i / N;
           const u1 = (i + 1) / N;
-          const th0 = -maxAngle + 2 * maxAngle * u0;
-          const th1 = -maxAngle + 2 * maxAngle * u1;
+          const u1Pad = Math.min(1, u1 + 0.004);
 
-          const tl = ptTop(th0);
-          const tr = ptTop(th1);
-          const bl = ptBot(th0);
-          const br = ptBot(th1);
+          const tl = lerpPt(pTL, pTR, u0);
+          const tr = lerpPt(pTL, pTR, u1Pad);
+          const bl = lerpPt(pBL, pBR, u0);
+          const br = lerpPt(pBL, pBR, u1Pad);
 
-          // Tiny horizontal pad (+0.7px) prevents sub-pixel hairline seams between slices
-          const dxTop = tr.x - tl.x;
-          const dyTop = tr.y - tl.y;
-          const dxBot = br.x - bl.x;
-          const dyBot = br.y - bl.y;
-          const pad = i < N - 1 ? 0.12 : 0;
+          const sx = u0 * SW;
+          const sw = (u1Pad - u0) * SW;
 
-          wctx.save();
-          wctx.beginPath();
-          wctx.moveTo(tl.x, tl.y);
-          wctx.lineTo(tr.x + dxTop * pad, tr.y + dyTop * pad);
-          wctx.lineTo(br.x + dxBot * pad, br.y + dyBot * pad);
-          wctx.lineTo(bl.x, bl.y);
-          wctx.closePath();
-          wctx.clip();
-
-          // Exact affine warp of slice [u0*FW .. u1*FW, 0..FH] onto tapered quad
-          const sx = u0 * FW;
-          const sw = (u1 - u0) * FW;
-          wctx.setTransform(
-            (dxTop * (1 + pad)),
-            (dyTop * (1 + pad)),
-            (bl.x - tl.x),
-            (bl.y - tl.y),
-            tl.x,
-            tl.y
+          // Split each strip into 2 exact affine triangles (TL-TR-BL and TR-BR-BL) for true projective accuracy
+          // Triangle 1: (sx,0)->tl, (sx+sw,0)->tr, (sx,SH)->bl
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.moveTo(tl.x, tl.y);
+          targetCtx.lineTo(tr.x, tr.y);
+          targetCtx.lineTo(bl.x, bl.y);
+          targetCtx.closePath();
+          targetCtx.clip();
+          targetCtx.setTransform(
+            (tr.x - tl.x) / sw,
+            (tr.y - tl.y) / sw,
+            (bl.x - tl.x) / SH,
+            (bl.y - tl.y) / SH,
+            tl.x - ((tr.x - tl.x) / sw) * sx,
+            tl.y - ((tr.y - tl.y) / sw) * sx
           );
-          wctx.drawImage(flatCanvas, sx, 0, sw, FH, 0, 0, 1, 1);
-          wctx.restore();
-        }
+          targetCtx.drawImage(srcCanvas, 0, 0);
+          targetCtx.restore();
 
-        // Apply realistic 3D cylindrical studio lighting & glossy plastic wrap highlight
-        wctx.save();
-        wctx.globalCompositeOperation = 'source-atop';
-        const leftX = cx - rTop * Math.sin(maxAngle);
-        const rightX = cx + rTop * Math.sin(maxAngle);
-        const shade = wctx.createLinearGradient(leftX, 0, rightX, 0);
-        shade.addColorStop(0.0, 'rgba(8, 12, 22, 0.42)');
-        shade.addColorStop(0.14, 'rgba(8, 12, 22, 0.16)');
-        shade.addColorStop(0.30, 'rgba(255, 255, 255, 0.14)');
-        shade.addColorStop(0.42, 'rgba(255, 255, 255, 0.04)');
-        shade.addColorStop(0.68, 'rgba(255, 255, 255, 0.02)');
-        shade.addColorStop(0.86, 'rgba(8, 12, 22, 0.18)');
-        shade.addColorStop(1.0, 'rgba(8, 12, 22, 0.46)');
-        wctx.fillStyle = shade;
-        wctx.fillRect(0, 0, CW, CH);
-
-        // Subtle vertical top-to-bottom ambient occlusion under the lid rim
-        const vShade = wctx.createLinearGradient(0, yTopBase + ryTop * 0.4, 0, yBotBase + ryBot);
-        vShade.addColorStop(0.0, 'rgba(0, 0, 0, 0.16)');
-        vShade.addColorStop(0.14, 'rgba(0, 0, 0, 0)');
-        vShade.addColorStop(0.86, 'rgba(0, 0, 0, 0)');
-        vShade.addColorStop(1.0, 'rgba(0, 0, 0, 0.18)');
-        wctx.fillStyle = vShade;
-        wctx.fillRect(0, 0, CW, CH);
-        wctx.restore();
-
-        ctx.drawImage(offscreenWrap, 0, 0);
-      }
-
-      // Draw crisp sleeve artwork for Isometric Sealed Black Tray (simul/package/pac_*.png)
-      function drawRectSleeveArtwork() {
-        const brandText = state.brand || '귀사의 브랜드명';
-        const TW = rectTopCanvas.width;
-        const TH = rectTopCanvas.height;
-        const FW = rectFrontCanvas.width;
-        const FH = rectFrontCanvas.height;
-
-        rtctx.clearRect(0, 0, TW, TH);
-        rfctx.clearRect(0, 0, FW, FH);
-
-        if (state.styleClass === 'style-black-gold') {
-          const tbg = rtctx.createLinearGradient(0, 0, 0, TH);
-          tbg.addColorStop(0, '#24262E');
-          tbg.addColorStop(0.55, '#16171C');
-          tbg.addColorStop(1, '#0F1014');
-          rtctx.fillStyle = tbg;
-          rtctx.fillRect(0, 0, TW, TH);
-
-          rtctx.fillStyle = '#C9A152';
-          rtctx.fillRect(0, 0, 12, TH);
-          rtctx.fillRect(TW - 12, 0, 12, TH);
-          rtctx.strokeStyle = 'rgba(231, 197, 122, 0.42)';
-          rtctx.lineWidth = 3;
-          rtctx.strokeRect(32, 34, TW - 64, TH - 68);
-
-          rtctx.fillStyle = '#E0BB6E';
-          rtctx.font = '800 24px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.textAlign = 'center';
-          rtctx.fillText(state.kicker, TW / 2, 230);
-
-          const fs = brandText.length > 10 ? 54 : (brandText.length > 7 ? 64 : 74);
-          rtctx.fillStyle = '#F8E0A6';
-          rtctx.font = '900 ' + fs + 'px Georgia, "AppleMyungjo", "Batang", serif';
-          rtctx.fillText(brandText, TW / 2, 380);
-
-          rtctx.fillStyle = 'rgba(231, 197, 122, 0.52)';
-          rtctx.fillRect(TW / 2 - 58, 424, 116, 3);
-
-          rtctx.font = '800 36px "Pretendard Variable", Pretendard, sans-serif';
-          const pw = Math.max(220, Math.min(TW - 96, rtctx.measureText(state.dish).width + 72));
-          const ph = 66;
-          roundRectPath(rtctx, TW / 2 - pw / 2, 474, pw, ph, 33);
-          rtctx.fillStyle = 'rgba(216, 177, 98, 0.18)';
-          rtctx.fill();
-          rtctx.strokeStyle = 'rgba(231, 197, 122, 0.68)';
-          rtctx.lineWidth = 2.6;
-          rtctx.stroke();
-          rtctx.fillStyle = '#FCECC0';
-          rtctx.textBaseline = 'middle';
-          rtctx.fillText(state.dish, TW / 2, 474 + ph / 2 + 1);
-          rtctx.textBaseline = 'alphabetic';
-
-          rtctx.fillStyle = 'rgba(231, 197, 122, 0.72)';
-          rtctx.font = '700 23px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.fillText(state.meta, TW / 2, 640);
-          rtctx.fillStyle = 'rgba(231, 197, 122, 0.5)';
-          rtctx.font = '700 20px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.fillText('100% 산지직송 · HACCP 제조', TW / 2, 700);
-
-          // Front folded wall
-          rfctx.fillStyle = '#121318';
-          rfctx.fillRect(0, 0, FW, FH);
-          rfctx.fillStyle = '#C9A152';
-          rfctx.fillRect(0, 0, 12, FH);
-          rfctx.fillRect(FW - 12, 0, 12, FH);
-          rfctx.fillRect(0, FH - 12, FW, 12);
-          rfctx.fillStyle = '#F6DC9D';
-          rfctx.font = '900 36px Georgia, "AppleMyungjo", serif';
-          rfctx.textAlign = 'center';
-          rfctx.fillText(brandText, FW / 2, 124);
-          rfctx.fillStyle = 'rgba(231, 197, 122, 0.78)';
-          rfctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
-          rfctx.fillText(state.dish + ' · 냉동 -18℃ 보관', FW / 2, 196);
-
-        } else if (state.styleClass === 'style-white-blue') {
-          const barGrad = rtctx.createLinearGradient(0, 0, TW, 0);
-          barGrad.addColorStop(0, '#485DAB');
-          barGrad.addColorStop(0.5, '#0284C7');
-          barGrad.addColorStop(1, '#00BCE8');
-
-          const tbg = rtctx.createLinearGradient(0, 0, 0, TH);
-          tbg.addColorStop(0, '#FFFFFF');
-          tbg.addColorStop(1, '#EFF7FE');
-          rtctx.fillStyle = tbg;
-          rtctx.fillRect(0, 0, TW, TH);
-
-          rtctx.fillStyle = barGrad;
-          rtctx.fillRect(0, 0, 14, TH);
-          rtctx.fillRect(TW - 14, 0, 14, TH);
-          rtctx.strokeStyle = 'rgba(2, 132, 199, 0.24)';
-          rtctx.lineWidth = 3;
-          rtctx.strokeRect(34, 34, TW - 68, TH - 68);
-
-          rtctx.fillStyle = '#0284C7';
-          rtctx.font = '800 24px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.textAlign = 'center';
-          rtctx.fillText(state.kicker, TW / 2, 230);
-
-          const fs = brandText.length > 10 ? 54 : (brandText.length > 7 ? 66 : 76);
-          rtctx.fillStyle = '#162452';
-          rtctx.font = '900 ' + fs + 'px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.fillText(brandText, TW / 2, 380);
-
-          rtctx.font = '800 36px "Pretendard Variable", Pretendard, sans-serif';
-          const pw = Math.max(226, Math.min(TW - 96, rtctx.measureText(state.dish).width + 76));
-          const ph = 66;
-          roundRectPath(rtctx, TW / 2 - pw / 2, 464, pw, ph, 33);
-          rtctx.fillStyle = barGrad;
-          rtctx.fill();
-          rtctx.fillStyle = '#FFFFFF';
-          rtctx.textBaseline = 'middle';
-          rtctx.fillText(state.dish, TW / 2, 464 + ph / 2 + 1);
-          rtctx.textBaseline = 'alphabetic';
-
-          rtctx.fillStyle = '#485DAB';
-          rtctx.font = '700 23px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.fillText(state.meta, TW / 2, 636);
-          rtctx.fillStyle = '#6B82B0';
-          rtctx.font = '700 20px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.fillText('초저온 급냉 · 보냉 3중 직배송', TW / 2, 696);
-
-          // Front folded wall
-          const fbg = rfctx.createLinearGradient(0, 0, FW, 0);
-          fbg.addColorStop(0, '#1E3A8A');
-          fbg.addColorStop(0.55, '#0284C7');
-          fbg.addColorStop(1, '#00A8E8');
-          rfctx.fillStyle = fbg;
-          rfctx.fillRect(0, 0, FW, FH);
-          rfctx.fillStyle = '#FFFFFF';
-          rfctx.font = '900 36px "Pretendard Variable", Pretendard, sans-serif';
-          rfctx.textAlign = 'center';
-          rfctx.fillText(brandText, FW / 2, 126);
-          rfctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-          rfctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
-          rfctx.fillText(state.dish + ' · FRESH DIRECT', FW / 2, 198);
-
-        } else {
-          // 전통 한지 베이지
-          const tbg = rtctx.createLinearGradient(0, 0, 0, TH);
-          tbg.addColorStop(0, '#FBF6EC');
-          tbg.addColorStop(0.6, '#F1E6D2');
-          tbg.addColorStop(1, '#E7D8BE');
-          rtctx.fillStyle = tbg;
-          rtctx.fillRect(0, 0, TW, TH);
-
-          rtctx.strokeStyle = 'rgba(122, 92, 62, 0.06)';
-          rtctx.lineWidth = 2;
-          for (let i = -TH; i < TW + TH; i += 22) {
-            rtctx.beginPath();
-            rtctx.moveTo(i, 0);
-            rtctx.lineTo(i + TH * 0.4, TH);
-            rtctx.stroke();
-          }
-
-          rtctx.fillStyle = '#7E5E42';
-          rtctx.fillRect(0, 0, 12, TH);
-          rtctx.fillRect(TW - 12, 0, 12, TH);
-          rtctx.strokeStyle = 'rgba(92, 66, 44, 0.45)';
-          rtctx.lineWidth = 3;
-          rtctx.strokeRect(32, 34, TW - 64, TH - 68);
-
-          roundRectPath(rtctx, TW / 2 - 28, 178, 56, 56, 8);
-          rtctx.strokeStyle = '#B8372C';
-          rtctx.lineWidth = 3.5;
-          rtctx.stroke();
-          rtctx.fillStyle = '#B8372C';
-          rtctx.font = '900 30px Georgia, "AppleMyungjo", serif';
-          rtctx.textAlign = 'center';
-          rtctx.textBaseline = 'middle';
-          rtctx.fillText('特', TW / 2, 207);
-          rtctx.textBaseline = 'alphabetic';
-
-          const fs = brandText.length > 10 ? 54 : (brandText.length > 7 ? 64 : 74);
-          rtctx.fillStyle = '#2C1D12';
-          rtctx.font = '900 ' + fs + 'px Georgia, "AppleMyungjo", "Batang", serif';
-          rtctx.fillText(brandText, TW / 2, 380);
-
-          rtctx.fillStyle = 'rgba(74, 53, 37, 0.42)';
-          rtctx.fillRect(TW / 2 - 58, 424, 116, 3);
-
-          rtctx.font = '800 36px "Pretendard Variable", Pretendard, sans-serif';
-          const pw = Math.max(220, Math.min(TW - 96, rtctx.measureText(state.dish).width + 72));
-          const ph = 66;
-          roundRectPath(rtctx, TW / 2 - pw / 2, 474, pw, ph, 33);
-          rtctx.fillStyle = 'rgba(74, 53, 37, 0.1)';
-          rtctx.fill();
-          rtctx.strokeStyle = 'rgba(74, 53, 37, 0.42)';
-          rtctx.lineWidth = 2.6;
-          rtctx.stroke();
-          rtctx.fillStyle = '#362316';
-          rtctx.textBaseline = 'middle';
-          rtctx.fillText(state.dish, TW / 2, 474 + ph / 2 + 1);
-          rtctx.textBaseline = 'alphabetic';
-
-          rtctx.fillStyle = 'rgba(74, 53, 37, 0.74)';
-          rtctx.font = '700 23px "Pretendard Variable", Pretendard, sans-serif';
-          rtctx.fillText(state.meta, TW / 2, 640);
-          rtctx.fillStyle = 'rgba(74, 53, 37, 0.56)';
-          rtctx.font = '700 20px Georgia, "AppleMyungjo", serif';
-          rtctx.fillText('수제 비법 숙성 · 산지 엄선 원물', TW / 2, 700);
-
-          // Front folded wall
-          rfctx.fillStyle = '#E6D6B8';
-          rfctx.fillRect(0, 0, FW, FH);
-          rfctx.fillStyle = '#7E5E42';
-          rfctx.fillRect(0, 0, 12, FH);
-          rfctx.fillRect(FW - 12, 0, 12, FH);
-          rfctx.fillRect(0, FH - 12, FW, 12);
-          rfctx.fillStyle = '#2C1D12';
-          rfctx.font = '900 36px Georgia, "AppleMyungjo", serif';
-          rfctx.textAlign = 'center';
-          rfctx.fillText(brandText, FW / 2, 124);
-          rfctx.fillStyle = 'rgba(74, 53, 37, 0.78)';
-          rfctx.font = '700 24px "Pretendard Variable", Pretendard, sans-serif';
-          rfctx.fillText(state.dish + ' · 수제 장인의 맛', FW / 2, 196);
+          // Triangle 2: (sx+sw,0)->tr, (sx+sw,SH)->br, (sx,SH)->bl
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.moveTo(tr.x, tr.y);
+          targetCtx.lineTo(br.x, br.y);
+          targetCtx.lineTo(bl.x, bl.y);
+          targetCtx.closePath();
+          targetCtx.clip();
+          const a2 = (br.x - bl.x) / sw;
+          const b2 = (br.y - bl.y) / sw;
+          const c2 = (br.x - tr.x) / SH;
+          const d2 = (br.y - tr.y) / SH;
+          targetCtx.setTransform(
+            a2,
+            b2,
+            c2,
+            d2,
+            bl.x - a2 * sx - c2 * SH,
+            bl.y - b2 * sx - d2 * SH
+          );
+          targetCtx.drawImage(srcCanvas, 0, 0);
+          targetCtx.restore();
         }
       }
 
-      // Draw crisp affine-mapped parallelogram plane (exact isometric 3D alignment!)
-      function drawAffineQuad(targetCtx, srcCanvas, p0, p1, p3) {
-        targetCtx.save();
-        targetCtx.setTransform(
-          (p1.x - p0.x) / srcCanvas.width,
-          (p1.y - p0.y) / srcCanvas.width,
-          (p3.x - p0.x) / srcCanvas.height,
-          (p3.y - p0.y) / srcCanvas.height,
-          p0.x,
-          p0.y
-        );
-        targetCtx.drawImage(srcCanvas, 0, 0);
-        targetCtx.restore();
-      }
-
-      // Wrap sleek 3D isometric paper sleeve across the middle 36% of simul/package/pac_*.png
-      function renderRectSleeve() {
+      // Render Rigid Wrap-Around (관통형) Paperboard Sleeve slipped completely around the black sealed tray
+      function renderFullTopSleeve() {
         if (!ctx) return;
-        drawRectSleeveArtwork();
+        const pal = PALETTES[state.swatch] || PALETTES['royal-red'];
+        drawFullTopSleeveArtwork();
 
         const CW = canvas.width;
         const CH = canvas.height;
         ctx.clearRect(0, 0, CW, CH);
 
-        // Exact calibrated isometric coordinates of the sealed black tray in simul/package/pac_*.png
-        // Top plane parallelogram (middle ~36% band across tray so left & right food remain tastefully visible!)
-        const pBL = { x: 0.258 * CW, y: 0.376 * CH }; // back-left edge of sleeve
-        const pBR = { x: 0.450 * CW, y: 0.291 * CH }; // back-right edge of sleeve
-        const pFR = { x: 0.735 * CW, y: 0.543 * CH }; // front-right crease of sleeve
-        const pFL = { x: 0.535 * CW, y: 0.642 * CH }; // front-left crease of sleeve
+        // Rigid 400g paperboard wrap-around sleeve geometry:
+        // Spans proud over the top black flange (not recessed like a sticker!) and drops tautly down to the table base
+        // creating an authentic slide-through tunnel gap on the open left & right sides.
+        const pBL = { x: 0.212 * CW, y: 0.373 * CH };
+        const pBR = { x: 0.517 * CW, y: 0.244 * CH };
+        const pFR = { x: 0.800 * CW, y: 0.530 * CH };
+        const pFL = { x: 0.486 * CW, y: 0.689 * CH };
 
-        // Front-right folded vertical wall (tucking cleanly down the black tray side)
-        const pBotL = { x: 0.520 * CW, y: 0.752 * CH };
-        const pBotR = { x: 0.718 * CW, y: 0.652 * CH };
+        // Rigid taut vertical front wall (slightly straighter than the tapered tray wall so it bridges cleanly like a real paperboard sleeve!)
+        const pBotL = { x: 0.474 * CW, y: 0.783 * CH };
+        const pBotR = { x: 0.778 * CW, y: 0.622 * CH };
 
-        // 1. Subtle soft cast drop shadow of sleeve onto the sealed plastic film underneath
+        // Tray inner wall anchor point (tapered inward behind the rigid sleeve's open left edge -> shows authentic tunnel cavity!)
+        const pTrayWallBotL = { x: 0.456 * CW, y: 0.775 * CH };
+
+        // 0. Tunnel Interior Hollow Cavity Shadow (where the black tray slips INSIDE the rigid paperboard sleeve opening!)
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pFL.x, pFL.y);
+        ctx.lineTo(pBotL.x, pBotL.y);
+        ctx.lineTo(pTrayWallBotL.x, pTrayWallBotL.y);
+        ctx.lineTo(pFL.x - 0.012 * CW, pFL.y + 0.008 * CH);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(8, 10, 16, 0.72)';
+        ctx.fill();
+        ctx.restore();
+
+        // 1. Grounded table contact shadow under bottom folded paperboard + soft tunnel cast shadow onto sealed film
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pBotL.x - 4, pBotL.y + 2);
+        ctx.lineTo(pBotR.x + 2, pBotR.y + 2);
+        ctx.lineTo(pBotR.x + 14, pBotR.y + 18);
+        ctx.lineTo(pBotL.x - 10, pBotL.y + 18);
+        ctx.closePath();
+        ctx.filter = 'blur(8px)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
+        ctx.fill();
+        ctx.restore();
+
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(pBL.x, pBL.y);
@@ -1695,14 +1566,14 @@
         ctx.lineTo(pFL.x, pFL.y);
         ctx.closePath();
         ctx.shadowColor = 'rgba(0, 0, 0, 0.34)';
-        ctx.shadowBlur = 20;
-        ctx.shadowOffsetX = -4;
-        ctx.shadowOffsetY = 10;
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetX = -5;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
         ctx.fill();
         ctx.restore();
 
-        // 2. Top Isometric Sleeve Plane
+        // 2. Top Full-Cover Perspective Sleeve Plane
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(pBL.x, pBL.y);
@@ -1711,18 +1582,28 @@
         ctx.lineTo(pFL.x, pFL.y);
         ctx.closePath();
         ctx.clip();
-        drawAffineQuad(ctx, rectTopCanvas, pBL, pBR, pFL);
+        drawPerspectiveQuad(ctx, topCanvas, pBL, pBR, pFR, pFL, 30);
 
-        // Soft studio overhead light falloff across top sleeve
-        const topLight = ctx.createLinearGradient(pBL.x, pBL.y, pFR.x, pFR.y);
-        topLight.addColorStop(0.0, 'rgba(255, 255, 255, 0.12)');
-        topLight.addColorStop(0.55, 'rgba(255, 255, 255, 0.02)');
-        topLight.addColorStop(1.0, 'rgba(0, 0, 0, 0.08)');
-        ctx.fillStyle = topLight;
+        // Directional studio softbox sheen across matte paperboard top
+        const topSheen = ctx.createLinearGradient(pBL.x, pBL.y, pFR.x, pFR.y);
+        topSheen.addColorStop(0.0, 'rgba(255, 255, 255, 0.14)');
+        topSheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
+        topSheen.addColorStop(0.84, 'rgba(0, 0, 0, 0.03)');
+        topSheen.addColorStop(1.0, 'rgba(0, 0, 0, 0.12)');
+        ctx.fillStyle = topSheen;
+        ctx.fillRect(0, 0, CW, CH);
+
+        // Subtle curved paperboard tension shading along both back-wrap & front-fold shoulders
+        const wrapTension = ctx.createLinearGradient(pBL.x, pBL.y, pFL.x, pFL.y);
+        wrapTension.addColorStop(0.0, 'rgba(0, 0, 0, 0.18)');
+        wrapTension.addColorStop(0.055, 'rgba(0, 0, 0, 0)');
+        wrapTension.addColorStop(0.945, 'rgba(0, 0, 0, 0)');
+        wrapTension.addColorStop(1.0, 'rgba(0, 0, 0, 0.1)');
+        ctx.fillStyle = wrapTension;
         ctx.fillRect(0, 0, CW, CH);
         ctx.restore();
 
-        // 3. Front-Right 90-Degree Folded Sleeve Wall
+        // 3. Front-Right 90-Degree Folded Rigid Side Wall
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(pFL.x, pFL.y);
@@ -1731,140 +1612,899 @@
         ctx.lineTo(pBotL.x, pBotL.y);
         ctx.closePath();
         ctx.clip();
-        drawAffineQuad(ctx, rectFrontCanvas, pFL, pFR, pBotL);
+        drawPerspectiveQuad(ctx, frontCanvas, pFL, pFR, pBotR, pBotL, 24);
 
-        // Realistic 90-degree folded wall shading & bottom shadow
+        // Realistic 90-degree vertical side-wall shading + subtle bottom fold-under curve
         const wallShade = ctx.createLinearGradient(pFL.x, pFL.y, pBotL.x, pBotL.y);
-        wallShade.addColorStop(0.0, 'rgba(255, 255, 255, 0.10)');
-        wallShade.addColorStop(0.10, 'rgba(0, 0, 0, 0.16)');
-        wallShade.addColorStop(0.80, 'rgba(0, 0, 0, 0.22)');
-        wallShade.addColorStop(1.0, 'rgba(0, 0, 0, 0.34)');
+        wallShade.addColorStop(0.0, 'rgba(255, 255, 255, 0.08)');
+        wallShade.addColorStop(0.08, 'rgba(0, 0, 0, 0.12)');
+        wallShade.addColorStop(0.84, 'rgba(0, 0, 0, 0.2)');
+        wallShade.addColorStop(1.0, 'rgba(0, 0, 0, 0.36)');
         ctx.fillStyle = wallShade;
         ctx.fillRect(0, 0, CW, CH);
         ctx.restore();
 
-        // 4. Crisp folded paper crease highlight along front rim
+        // 4. Visible 400g Cardstock Paper Thickness Edge along open left cut (pBL -> pFL -> pBotL)
         ctx.save();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.strokeStyle = pal.paperEdge;
+        ctx.lineWidth = 2.6;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pBL.x, pBL.y);
+        ctx.lineTo(pFL.x, pFL.y);
+        ctx.lineTo(pBotL.x, pBotL.y);
+        ctx.stroke();
+
+        // Subtle dark outer hairline next to paperboard cut edge for crisp tactile separation
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pBL.x - 1.5, pBL.y + 1);
+        ctx.lineTo(pFL.x - 1.5, pFL.y + 1);
+        ctx.lineTo(pBotL.x - 1.5, pBotL.y + 1);
+        ctx.stroke();
+
+        // Subtle paper thickness on open right cut edge (pBR -> pFR -> pBotR)
+        ctx.strokeStyle = 'rgba(245, 242, 235, 0.72)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(pBR.x, pBR.y);
+        ctx.lineTo(pFR.x, pFR.y);
+        ctx.lineTo(pBotR.x, pBotR.y);
+        ctx.stroke();
+
+        // 5. Crisp 2-tone paperboard fold crease along front-right shoulder (pFL -> pFR)
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(pFL.x, pFL.y);
-        ctx.lineTo(pFR.x, pFR.y);
+        ctx.moveTo(pFL.x, pFL.y - 0.8);
+        ctx.lineTo(pFR.x, pFR.y - 0.8);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.24)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(pFL.x, pFL.y + 1.4);
+        ctx.lineTo(pFR.x, pFR.y + 1.4);
         ctx.stroke();
         ctx.restore();
       }
 
-      function syncBaseImage() {
-        if (!packagePhotoImg) return;
-        const targetSrc = state.pkgType === 'rect' ? state.pacSrc : ROUND_BASE_SRC;
-        if (packagePhotoImg.getAttribute('src') !== targetSrc) {
-          packagePhotoImg.src = targetSrc;
-        }
-        packagePhotoImg.alt = '오제이씨푸드 ' + state.pkgName + ' ' + state.dish;
-        if (packagePhotoWrap) {
-          packagePhotoWrap.classList.toggle('is-rect-mode', state.pkgType === 'rect');
-        }
+      // =====================================================
+      // Round Screw-Cap PET Jar + Illustrated Circular Top Lid
+      // =====================================================
+      function drawGarnishRing(c, x, y, r, color, rot) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot || 0);
+        c.scale(1.18, 0.82);
+        c.strokeStyle = color;
+        c.lineWidth = 4.5;
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.stroke();
+        c.lineWidth = 2;
+        c.globalAlpha = 0.65;
+        c.beginPath();
+        c.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
       }
 
-      function renderCurrentMockup() {
-        syncBaseImage();
-        if (state.pkgType === 'rect') {
-          renderRectSleeve();
+      // Draw charming custom editorial illustration per dish inside circular lid (centered at 450, 488)
+      function drawDishIllustration(c, dishKey, pal) {
+        const isLight = state.swatch === 'cream-blue';
+        const strokeCol = isLight ? '#13244C' : '#FAF3E4';
+        const redAccent = isLight ? '#D94B38' : '#F47E60';
+        const greenAccent = isLight ? '#4A9C5D' : '#9ED17B';
+
+        c.save();
+        c.translate(450, 488);
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+
+        if (dishKey === 'soycrab' || dishKey === 'yangcrab') {
+          const isSpicy = dishKey === 'yangcrab';
+          const bodyFill = isSpicy ? '#DF5239' : '#D5A24C';
+          const bodyHi = isSpicy ? '#F27C5A' : '#ECC371';
+
+          // Floating garnish chili & green pepper rings
+          drawGarnishRing(c, -210, -108, 17, redAccent, 0.4);
+          drawGarnishRing(c, -242, -74, 12, greenAccent, -0.3);
+          drawGarnishRing(c, 218, -96, 17, redAccent, -0.5);
+          drawGarnishRing(c, 166, -124, 11, greenAccent, 0.6);
+          drawGarnishRing(c, -172, 116, 13, redAccent, 0.2);
+          drawGarnishRing(c, 224, 92, 15, redAccent, -0.2);
+          drawGarnishRing(c, 180, 122, 10, greenAccent, 0.5);
+
+          // 3 pairs of articulated crab legs (left & right mirrored)
+          [-1, 1].forEach(function (dir) {
+            const legSpecs = [
+              { y0: -18, x1: 164, y1: -26, x2: 244, y2: 18 },
+              { y0: 14, x1: 166, y1: 24, x2: 236, y2: 74 },
+              { y0: 46, x1: 146, y1: 68, x2: 196, y2: 122 }
+            ];
+            legSpecs.forEach(function (lg) {
+              c.beginPath();
+              c.moveTo(dir * 96, lg.y0);
+              c.lineTo(dir * lg.x1, lg.y1);
+              c.lineTo(dir * lg.x2, lg.y2);
+              c.strokeStyle = strokeCol;
+              c.lineWidth = 22;
+              c.stroke();
+              c.strokeStyle = bodyFill;
+              c.lineWidth = 15;
+              c.stroke();
+              // Joint lines
+              c.beginPath();
+              c.moveTo(dir * (lg.x1 - 4), lg.y1 - 8);
+              c.lineTo(dir * (lg.x1 + 4), lg.y1 + 8);
+              c.strokeStyle = strokeCol;
+              c.lineWidth = 3;
+              c.stroke();
+            });
+
+            // Raised curved pincer arms
+            c.beginPath();
+            c.moveTo(dir * 78, -50);
+            c.quadraticCurveTo(dir * 138, -88, dir * 132, -126);
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 24;
+            c.stroke();
+            c.strokeStyle = bodyFill;
+            c.lineWidth = 17;
+            c.stroke();
+
+            // Pincer claw
+            c.save();
+            c.translate(dir * 116, -138);
+            c.rotate(dir * -0.28);
+            c.beginPath();
+            c.moveTo(0, 14);
+            c.quadraticCurveTo(dir * -62, -2, dir * -88, -24);
+            c.quadraticCurveTo(dir * -42, -30, dir * -26, -12);
+            c.quadraticCurveTo(dir * -46, -42, dir * -86, -46);
+            c.quadraticCurveTo(dir * -32, -62, dir * 18, -16);
+            c.closePath();
+            c.fillStyle = bodyFill;
+            c.fill();
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 4;
+            c.stroke();
+            c.restore();
+          });
+
+          // Cute crab carapace shell
+          c.beginPath();
+          c.ellipse(0, 14, 118, 90, 0, 0, Math.PI * 2);
+          const cg = c.createRadialGradient(-24, -18, 12, 0, 14, 122);
+          cg.addColorStop(0, bodyHi);
+          cg.addColorStop(1, bodyFill);
+          c.fillStyle = cg;
+          c.fill();
+          c.strokeStyle = strokeCol;
+          c.lineWidth = 4.5;
+          c.stroke();
+
+          // Subtle shell contour arcs
+          c.strokeStyle = 'rgba(0,0,0,0.16)';
+          c.lineWidth = 3.5;
+          c.beginPath();
+          c.arc(-34, 24, 52, -0.5, 0.9);
+          c.stroke();
+          c.beginPath();
+          c.arc(34, 24, 52, Math.PI - 0.9, Math.PI + 0.5);
+          c.stroke();
+
+          // Sesame speckles if spicy crab
+          if (isSpicy) {
+            c.fillStyle = '#FFF5D6';
+            [[-46, 0], [-18, 36], [24, 12], [52, 42], [-6, -24], [38, -18]].forEach(function (pt) {
+              c.beginPath();
+              c.ellipse(pt[0], pt[1], 4.5, 2.5, 0.5, 0, Math.PI * 2);
+              c.fill();
+            });
+          }
+
+          // Expressive cute crab eyes
+          [-16, 16].forEach(function (ex) {
+            c.beginPath();
+            c.ellipse(ex, -76, 13, 18, 0, 0, Math.PI * 2);
+            c.fillStyle = '#FFFFFF';
+            c.fill();
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 3.5;
+            c.stroke();
+            c.beginPath();
+            c.arc(ex, -74, 6.2, 0, Math.PI * 2);
+            c.fillStyle = '#18181B';
+            c.fill();
+            c.beginPath();
+            c.arc(ex - 2, -77, 2.2, 0, Math.PI * 2);
+            c.fillStyle = '#FFFFFF';
+            c.fill();
+          });
+
+        } else if (dishKey === 'ganjangshrimp' || dishKey === 'yangshrimp') {
+          const isSpicy = dishKey === 'yangshrimp';
+          const fillA = isSpicy ? '#E55A3C' : '#E3A454';
+          const fillB = isSpicy ? '#F58A65' : '#F3CA85';
+
+          drawGarnishRing(c, -210, -86, 16, redAccent, 0.3);
+          drawGarnishRing(c, 212, -92, 14, greenAccent, -0.4);
+          drawGarnishRing(c, -190, 96, 13, greenAccent, 0.5);
+          drawGarnishRing(c, 200, 92, 16, redAccent, -0.2);
+
+          // Symmetrical pair of curled jumbo shrimp
+          [-1, 1].forEach(function (dir) {
+            c.save();
+            c.scale(dir, 1);
+            c.translate(-76, 4);
+
+            // Whiskers
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 3;
+            c.beginPath();
+            c.moveTo(46, -86);
+            c.quadraticCurveTo(106, -138, 152, -98);
+            c.moveTo(52, -74);
+            c.quadraticCurveTo(118, -108, 148, -62);
+            c.stroke();
+
+            // Plump C-curved shrimp body
+            c.beginPath();
+            c.moveTo(48, -96);
+            c.bezierCurveTo(-92, -124, -134, 42, -32, 110);
+            c.bezierCurveTo(6, 130, 56, 114, 70, 82);
+            c.bezierCurveTo(28, 76, -8, 66, -16, 22);
+            c.bezierCurveTo(-24, -22, 14, -46, 56, -42);
+            c.closePath();
+            const sg = c.createLinearGradient(-90, -80, 60, 100);
+            sg.addColorStop(0, fillB);
+            sg.addColorStop(1, fillA);
+            c.fillStyle = sg;
+            c.fill();
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 4.5;
+            c.stroke();
+
+            // Segmented shell curves
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 3.2;
+            [[-46, -48, -8, -20], [-68, -2, -16, 12], [-56, 48, -4, 48], [-22, 86, 20, 74]].forEach(function (ln) {
+              c.beginPath();
+              c.moveTo(ln[0], ln[1]);
+              c.lineTo(ln[2], ln[3]);
+              c.stroke();
+            });
+
+            // Tail fan
+            c.beginPath();
+            c.moveTo(64, 82);
+            c.lineTo(104, 62);
+            c.lineTo(94, 98);
+            c.lineTo(108, 122);
+            c.lineTo(66, 104);
+            c.closePath();
+            c.fillStyle = isSpicy ? '#C63824' : '#C96B3B';
+            c.fill();
+            c.stroke();
+
+            // Cute shrimp eye
+            c.beginPath();
+            c.arc(28, -72, 6.5, 0, Math.PI * 2);
+            c.fillStyle = '#18181B';
+            c.fill();
+            c.beginPath();
+            c.arc(26, -74, 2.2, 0, Math.PI * 2);
+            c.fillStyle = '#FFFFFF';
+            c.fill();
+            c.restore();
+          });
+
+        } else if (dishKey === 'salmon') {
+          drawGarnishRing(c, -218, -76, 16, greenAccent, 0.2);
+          drawGarnishRing(c, 214, 78, 16, greenAccent, -0.3);
+
+          // Lemon slice accent behind salmon
+          c.save();
+          c.translate(148, -68);
+          c.beginPath();
+          c.arc(0, 0, 56, 0, Math.PI * 2);
+          c.fillStyle = '#F7D75C';
+          c.fill();
+          c.strokeStyle = strokeCol;
+          c.lineWidth = 4;
+          c.stroke();
+          c.beginPath();
+          c.arc(0, 0, 44, 0, Math.PI * 2);
+          c.fillStyle = '#FFF3B8';
+          c.fill();
+          for (let a = 0; a < 8; a++) {
+            const ang = (a / 8) * Math.PI * 2;
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.lineTo(Math.cos(ang) * 42, Math.sin(ang) * 42);
+            c.strokeStyle = '#EAB308';
+            c.lineWidth = 2.4;
+            c.stroke();
+          }
+          c.restore();
+
+          // 3 layered thick marbled salmon fillet slices
+          [
+            { x: -72, y: -26, rot: -0.22 },
+            { x: -10, y: 12, rot: -0.06 },
+            { x: 56, y: 46, rot: 0.1 }
+          ].forEach(function (sl) {
+            c.save();
+            c.translate(sl.x, sl.y);
+            c.rotate(sl.rot);
+            roundRectPath(c, -124, -48, 248, 96, 36);
+            const lg = c.createLinearGradient(-120, -40, 120, 40);
+            lg.addColorStop(0, '#FA8B61');
+            lg.addColorStop(1, '#E6633D');
+            c.fillStyle = lg;
+            c.fill();
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 4.5;
+            c.stroke();
+
+            // Iconic cream salmon fat marbling stripes
+            c.strokeStyle = 'rgba(255, 245, 232, 0.85)';
+            c.lineWidth = 6.5;
+            for (let x = -82; x <= 82; x += 38) {
+              c.beginPath();
+              c.moveTo(x - 16, -34);
+              c.quadraticCurveTo(x + 6, 0, x - 12, 34);
+              c.stroke();
+            }
+            c.restore();
+          });
+
+        } else if (dishKey === 'garibi') {
+          // Chive leaf sprigs behind scallop
+          c.strokeStyle = greenAccent;
+          c.lineWidth = 9;
+          [[-160, 74, -40, -104], [160, 74, 40, -104], [-196, 26, -68, -72], [196, 26, 68, -72]].forEach(function (l) {
+            c.beginPath();
+            c.moveTo(l[0], l[1]);
+            c.quadraticCurveTo((l[0] + l[2]) / 2, l[1] - 42, l[2], l[3]);
+            c.stroke();
+          });
+          drawGarnishRing(c, -198, -72, 15, redAccent, 0.4);
+          drawGarnishRing(c, 202, -62, 15, redAccent, -0.3);
+
+          // Sculpted fan scallop shell
+          c.beginPath();
+          c.moveTo(-66, 98);
+          c.lineTo(66, 98);
+          c.lineTo(44, 62);
+          c.quadraticCurveTo(152, 22, 134, -54);
+          c.quadraticCurveTo(96, -128, 0, -132);
+          c.quadraticCurveTo(-96, -128, -134, -54);
+          c.quadraticCurveTo(-152, 22, -44, 62);
+          c.closePath();
+          const scg = c.createRadialGradient(0, -34, 20, 0, 0, 150);
+          scg.addColorStop(0, '#F5D2A2');
+          scg.addColorStop(1, '#D88255');
+          c.fillStyle = scg;
+          c.fill();
+          c.strokeStyle = strokeCol;
+          c.lineWidth = 4.5;
+          c.stroke();
+
+          // Radiating shell flutes
+          c.strokeStyle = strokeCol;
+          c.lineWidth = 3.2;
+          [-0.78, -0.48, -0.22, 0, 0.22, 0.48, 0.78].forEach(function (ang) {
+            c.beginPath();
+            c.moveTo(0, 72);
+            c.lineTo(Math.sin(ang) * 124, 72 - Math.cos(ang) * 184);
+            c.stroke();
+          });
+
         } else {
-          renderWrappedLabel();
+          // 꼬막장 (Ribbed Cockle Shells Duo)
+          drawGarnishRing(c, -214, -70, 15, redAccent, 0.3);
+          drawGarnishRing(c, 214, -64, 15, greenAccent, -0.4);
+          drawGarnishRing(c, 180, 96, 13, redAccent, 0.2);
+
+          [
+            { x: -64, y: -12, rot: -0.22, sc: 1.02 },
+            { x: 68, y: 24, rot: 0.22, sc: 0.96 }
+          ].forEach(function (ck) {
+            c.save();
+            c.translate(ck.x, ck.y);
+            c.rotate(ck.rot);
+            c.scale(ck.sc, ck.sc);
+
+            c.beginPath();
+            c.ellipse(0, 0, 108, 92, 0, 0, Math.PI * 2);
+            const kg = c.createRadialGradient(-20, -24, 14, 0, 0, 110);
+            kg.addColorStop(0, '#E8BA7A');
+            kg.addColorStop(1, '#BA6E3E');
+            c.fillStyle = kg;
+            c.fill();
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 4.5;
+            c.stroke();
+
+            // Ribbed ridges
+            c.strokeStyle = strokeCol;
+            c.lineWidth = 3;
+            [-0.75, -0.45, -0.15, 0.15, 0.45, 0.75].forEach(function (a) {
+              c.beginPath();
+              c.moveTo(0, 78);
+              c.lineTo(Math.sin(a) * 94, -Math.cos(a) * 82);
+              c.stroke();
+            });
+            c.restore();
+          });
         }
+
+        c.restore();
       }
 
-      function updateSpecChips() {
-        if (!mockupSpecStrip) return;
-        if (state.pkgType === 'rect') {
-          mockupSpecStrip.innerHTML =
-            '<span class="mockup-spec-chip">✓ 블랙 사각 트레이 + 맞춤 띠지 슬리브</span>' +
-            '<span class="mockup-spec-chip">✓ 선물세트·밀키트 고급 패키징</span>' +
-            '<span class="mockup-spec-chip">✓ 귀사 로고·디자인 파일 인쇄 가능</span>';
-        } else {
-          mockupSpecStrip.innerHTML =
-            '<span class="mockup-spec-chip">✓ 방수 고급 유포지 스티커</span>' +
-            '<span class="mockup-spec-chip">✓ 냉동·냉장 결로 번짐 ZERO</span>' +
-            '<span class="mockup-spec-chip">✓ 귀사 로고·디자인 파일 인쇄 가능</span>';
+      // Draw circular waterproof label artwork (inspired by top-lid sticker structure, 100% original)
+      function drawRoundLidArtwork() {
+        const pal = PALETTES[state.swatch] || PALETTES['royal-red'];
+        const brandText = state.brand || '청담밥상';
+        const sloganText = state.slogan || '서해안 암꽃게 비법 간장숙성';
+        const S = roundLidCanvas.width;
+        const cx = S / 2;
+        const cy = S / 2;
+        const R = 442;
+
+        rlctx.clearRect(0, 0, S, S);
+        rlctx.save();
+        rlctx.beginPath();
+        rlctx.arc(cx, cy, R, 0, Math.PI * 2);
+        rlctx.clip();
+
+        // Matte background gradient
+        const bg = rlctx.createRadialGradient(cx - 120, cy - 140, 40, cx, cy, R);
+        bg.addColorStop(0, pal.topBg1);
+        bg.addColorStop(1, pal.topBg2);
+        rlctx.fillStyle = bg;
+        rlctx.fillRect(0, 0, S, S);
+
+        // Subtle outer circular hairline ring
+        rlctx.strokeStyle = pal.accentSoft;
+        rlctx.lineWidth = 3.5;
+        rlctx.beginPath();
+        rlctx.arc(cx, cy, R - 26, 0, Math.PI * 2);
+        rlctx.stroke();
+
+        // Top Brand Stamp Box (clean contrasting pill/square like artisan food seal)
+        rlctx.font = '900 32px "Pretendard Variable", Pretendard, sans-serif';
+        const stampW = Math.max(136, Math.min(340, rlctx.measureText(brandText).width + 52));
+        const stampH = 56;
+        roundRectPath(rlctx, cx - stampW / 2, 72, stampW, stampH, 12);
+        rlctx.fillStyle = state.swatch === 'cream-blue' ? '#0284C7' : pal.titleColor;
+        rlctx.fill();
+        rlctx.fillStyle = state.swatch === 'cream-blue' ? '#FFFFFF' : pal.topBg2;
+        rlctx.textAlign = 'center';
+        rlctx.textBaseline = 'middle';
+        rlctx.fillText(brandText, cx, 72 + stampH / 2 + 1);
+        rlctx.textBaseline = 'alphabetic';
+
+        // Sub-slogan above dish title
+        const slSize = sloganText.length > 18 ? 25 : 28;
+        rlctx.fillStyle = pal.sloganColor;
+        rlctx.font = '700 ' + slSize + 'px "Pretendard Variable", Pretendard, sans-serif';
+        rlctx.fillText(sloganText, cx, 178);
+
+        // Bold Hero Dish Title
+        const dishSize = state.dish.length > 5 ? 64 : 78;
+        rlctx.fillStyle = pal.titleColor;
+        rlctx.font = pal.serif
+          ? ('900 ' + dishSize + 'px Georgia, "AppleMyungjo", "Batang", serif')
+          : ('900 ' + dishSize + 'px "Pretendard Variable", Pretendard, sans-serif');
+        rlctx.fillText(state.dish, cx, 266);
+
+        // Center Custom Per-Dish Seafood Illustration
+        drawDishIllustration(rlctx, state.dishKey, pal);
+
+        // Bottom 3-Part Info Metadata Bar (산지직송 100% | 냉동 보관 | 1kg)
+        const barY = 742;
+        rlctx.strokeStyle = pal.accentSoft;
+        rlctx.lineWidth = 2.5;
+        rlctx.beginPath();
+        rlctx.moveTo(cx - 26, barY - 36);
+        rlctx.lineTo(cx - 26, barY + 22);
+        rlctx.moveTo(cx + 92, barY - 36);
+        rlctx.lineTo(cx + 92, barY + 22);
+        rlctx.stroke();
+
+        rlctx.fillStyle = pal.titleColor;
+        rlctx.textAlign = 'right';
+        rlctx.font = '800 25px "Pretendard Variable", Pretendard, sans-serif';
+        rlctx.fillText('산지직송 100%', cx - 44, barY - 10);
+        rlctx.fillStyle = pal.sloganColor;
+        rlctx.font = '700 22px "Pretendard Variable", Pretendard, sans-serif';
+        rlctx.fillText('HACCP 본사제조', cx - 44, barY + 18);
+
+        rlctx.fillStyle = pal.titleColor;
+        rlctx.textAlign = 'center';
+        rlctx.font = '800 24px "Pretendard Variable", Pretendard, sans-serif';
+        rlctx.fillText('냉동', cx + 33, barY - 10);
+        rlctx.fillText('보관', cx + 33, barY + 18);
+
+        rlctx.fillStyle = pal.titleColor;
+        rlctx.textAlign = 'left';
+        rlctx.font = '900 54px "Pretendard Variable", Pretendard, sans-serif';
+        rlctx.fillText(state.weight, cx + 110, barY + 12);
+
+        // Matte paper grain overlay
+        const pat = rlctx.createPattern(paperNoise, 'repeat');
+        if (pat) {
+          rlctx.fillStyle = pat;
+          rlctx.fillRect(0, 0, S, S);
         }
+        rlctx.restore();
       }
 
-      function triggerStickerPop() {
+      // Render Photorealistic 3D High-Angle Glossy Black Screw-Cap Round PET Jar
+      function renderRoundJarMockup() {
+        if (!ctx) return;
+        drawRoundLidArtwork();
+
+        const CW = canvas.width;
+        const CH = canvas.height;
+        ctx.clearRect(0, 0, CW, CH);
+
+        // Balanced high-angle 3D cylinder proportions (matching real screw-cap PET seafood jar)
+        const cx = CW * 0.5;
+        const lidCy = CH * 0.352;
+        const lidRx = CW * 0.344;
+        const lidRy = lidRx * 0.69;       // consistent high-angle perspective ratio (~0.69)
+        const skirtH = CH * 0.086;
+
+        // Subtle recessed shoulder below cap + gently tapered PET body with smooth rounded bottom heel
+        const bodyTopY = lidCy + skirtH - 6;
+        const bodyBotY = CH * 0.688;
+        const bodyRxTop = lidRx * 0.942;
+        const bodyRxBot = lidRx * 0.892;
+        const bodyRyBot = bodyRxBot * 0.68; // matches top ellipse perspective curvature smoothly!
+
+        // Helper: smooth rounded-heel PET cylinder silhouette path
+        function traceJarBodyPath(c, inset) {
+          const d = inset || 0;
+          const rxT = bodyRxTop - d;
+          const rxB = bodyRxBot - d;
+          const ryB = bodyRyBot - d * 0.68;
+          const yBot = bodyBotY - d * 0.35;
+          const heelH = 26;
+          c.beginPath();
+          c.moveTo(cx - rxT, bodyTopY);
+          // Smooth straight-to-heel left wall
+          c.lineTo(cx - rxB - 4, yBot - heelH);
+          c.quadraticCurveTo(cx - rxB - 2, yBot, cx - rxB, yBot);
+          // Smooth perspective-matched curved bottom arc
+          c.ellipse(cx, yBot, rxB, ryB, 0, Math.PI, 0, true);
+          // Smooth heel-to-shoulder right wall
+          c.quadraticCurveTo(cx + rxB + 2, yBot, cx + rxB + 4, yBot - heelH);
+          c.lineTo(cx + rxT, bodyTopY);
+          c.closePath();
+        }
+
+        // 1. Soft grounded studio shadow underneath the rounded PET jar base
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx + 10, bodyBotY + 34, bodyRxBot * 1.08, bodyRyBot * 0.98, 0, 0, Math.PI * 2);
+        ctx.filter = 'blur(26px)';
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+        ctx.fill();
+        ctx.restore();
+
+        // Tighter contact ambient occlusion right under jar base
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, bodyBotY + 12, bodyRxBot * 0.98, bodyRyBot * 0.95, 0, 0, Math.PI * 2);
+        ctx.filter = 'blur(10px)';
+        ctx.fillStyle = 'rgba(10, 14, 24, 0.28)';
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Transparent Cylindrical PET Jar Body packed edge-to-edge with pure dish contents
+        ctx.save();
+        traceJarBodyPath(ctx, 0);
+        ctx.clip();
+
+        const isSpicyDish = state.dishKey === 'yangcrab' || state.dishKey === 'yangshrimp' || state.dishKey === 'garibi';
+        const jarBg = ctx.createLinearGradient(cx - bodyRxTop, bodyTopY, cx + bodyRxTop, bodyBotY + bodyRyBot);
+        jarBg.addColorStop(0, isSpicyDish ? '#4A120C' : '#24170B');
+        jarBg.addColorStop(0.5, isSpicyDish ? '#7C2215' : '#3B2714');
+        jarBg.addColorStop(1, isSpicyDish ? '#320B07' : '#180F07');
+        ctx.fillStyle = jarBg;
+        ctx.fillRect(0, bodyTopY - 20, CW, CH);
+
+        // Composite PURE interior seafood patch (strictly inside the tray contents — zero black tray edges!)
+        // Mapped in curved cylindrical vertical strips so food wraps naturally from left edge to right edge!
+        const pacImg = getPacImage(state.pacSrc, function () {
+          if (state.pkgType === 'round') renderRoundJarMockup();
+        });
+        if (pacImg && pacImg.complete && pacImg.naturalWidth > 0) {
+          // Pure food-only interior core of pac_*.png (zero tray rim/wall pixels!)
+          const iw = pacImg.naturalWidth;
+          const ih = pacImg.naturalHeight;
+          const coreX = iw * 0.30;
+          const coreY = ih * 0.35;
+          const coreW = iw * 0.36;
+          const coreH = ih * 0.26;
+
+          // Build a seamless wide food strip (mirrored seamlessly left-center-right so there's zero empty corner!)
+          const stripCanvas = document.createElement('canvas');
+          stripCanvas.width = 720;
+          stripCanvas.height = 440;
+          const sctx = stripCanvas.getContext('2d');
+          // Center tile
+          sctx.drawImage(pacImg, coreX, coreY, coreW, coreH, 160, 0, 400, 440);
+          // Mirrored left fill
+          sctx.save();
+          sctx.translate(220, 0);
+          sctx.scale(-1, 1);
+          sctx.drawImage(pacImg, coreX, coreY, coreW, coreH, 0, 0, 240, 440);
+          sctx.restore();
+          // Mirrored right fill
+          sctx.save();
+          sctx.translate(740, 0);
+          sctx.scale(-1, 1);
+          sctx.drawImage(pacImg, coreX, coreY, coreW, coreH, 0, 0, 240, 440);
+          sctx.restore();
+
+          // Project wide food strip onto the curved cylindrical jar wall using 36 perspective-foreshortened slices
+          const slices = 36;
+          const wallTop = bodyTopY + 4;
+          const wallSpan = (bodyBotY + bodyRyBot) - wallTop + 6;
+          ctx.save();
+          ctx.globalAlpha = 0.88;
+          for (let i = 0; i < slices; i++) {
+            const t0 = i / slices;
+            const t1 = (i + 1) / slices;
+            // Cosine mapping gives realistic cylindrical foreshortening near left & right curved edges
+            const a0 = -Math.PI / 2 + t0 * Math.PI;
+            const a1 = -Math.PI / 2 + t1 * Math.PI;
+            const x0 = cx + Math.sin(a0) * bodyRxTop;
+            const x1 = cx + Math.sin(a1) * bodyRxTop;
+            const curveDrop = Math.cos((a0 + a1) * 0.5) * 44; // follows the curved cylinder arc!
+            const sx = t0 * stripCanvas.width;
+            const sw = (t1 - t0) * stripCanvas.width;
+            ctx.drawImage(
+              stripCanvas,
+              sx, 0, sw, stripCanvas.height,
+              x0 - 0.8, wallTop + curveDrop - 40, (x1 - x0) + 1.8, wallSpan
+            );
+          }
+          ctx.restore();
+        }
+
+        // Rich sauce glaze + curved 3D cylindrical PET lighting & glossy reflections
+        const cylShade = ctx.createLinearGradient(cx - bodyRxTop, 0, cx + bodyRxTop, 0);
+        cylShade.addColorStop(0.0, 'rgba(6, 10, 18, 0.72)');
+        cylShade.addColorStop(0.11, 'rgba(6, 10, 18, 0.24)');
+        cylShade.addColorStop(0.20, 'rgba(255, 255, 255, 0.28)');
+        cylShade.addColorStop(0.26, 'rgba(255, 255, 255, 0.05)');
+        cylShade.addColorStop(0.54, 'rgba(0, 0, 0, 0.04)');
+        cylShade.addColorStop(0.76, 'rgba(255, 255, 255, 0.06)');
+        cylShade.addColorStop(0.84, 'rgba(255, 255, 255, 0.24)');
+        cylShade.addColorStop(0.92, 'rgba(6, 10, 18, 0.42)');
+        cylShade.addColorStop(1.0, 'rgba(6, 10, 18, 0.78)');
+        ctx.fillStyle = cylShade;
+        ctx.fillRect(0, bodyTopY - 20, CW, CH);
+
+        // Soft glossy curved specular streak following the left cylinder contour
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - bodyRxTop * 0.62, bodyTopY + 34);
+        ctx.quadraticCurveTo(cx - bodyRxBot * 0.62, (bodyTopY + bodyBotY) * 0.56, cx - bodyRxBot * 0.58, bodyBotY + bodyRyBot * 0.54);
+        ctx.stroke();
+        ctx.restore();
+
+        // Deep realistic neck shadow directly under the screw-cap lid overhang
+        const neckShadow = ctx.createLinearGradient(0, bodyTopY, 0, bodyTopY + 115);
+        neckShadow.addColorStop(0, 'rgba(0, 0, 0, 0.78)');
+        neckShadow.addColorStop(0.48, 'rgba(0, 0, 0, 0.26)');
+        neckShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = neckShadow;
+        ctx.fillRect(0, bodyTopY, CW, 125);
+
+        // Realistic thick PET base refraction rim along the curved bottom edge
+        const baseShade = ctx.createLinearGradient(0, bodyBotY + bodyRyBot - 52, 0, bodyBotY + bodyRyBot + 4);
+        baseShade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        baseShade.addColorStop(0.7, 'rgba(0, 0, 0, 0.34)');
+        baseShade.addColorStop(1, 'rgba(0, 0, 0, 0.56)');
+        ctx.fillStyle = baseShade;
+        ctx.fillRect(0, bodyBotY + bodyRyBot - 52, CW, 60);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, bodyBotY - 3, bodyRxBot - 5, bodyRyBot - 4, 0, 0.16, Math.PI - 0.16);
+        ctx.stroke();
+        ctx.restore();
+
+        // Crisp subtle PET outer glass wall outline
+        ctx.save();
+        traceJarBodyPath(ctx, 0);
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Glossy Black Ribbed Screw-Cap Skirt (with authentic vertical grip knurling!)
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx - lidRx, lidCy);
+        ctx.lineTo(cx - lidRx * 0.99, lidCy + skirtH);
+        ctx.ellipse(cx, lidCy + skirtH, lidRx * 0.99, lidRy * 0.99, 0, Math.PI, 0, true);
+        ctx.lineTo(cx + lidRx, lidCy);
+        ctx.closePath();
+        ctx.clip();
+
+        const skirtGrad = ctx.createLinearGradient(cx - lidRx, 0, cx + lidRx, 0);
+        skirtGrad.addColorStop(0.0, '#07080B');
+        skirtGrad.addColorStop(0.18, '#20242C');
+        skirtGrad.addColorStop(0.30, '#363C49');
+        skirtGrad.addColorStop(0.46, '#14171D');
+        skirtGrad.addColorStop(0.74, '#0D0F14');
+        skirtGrad.addColorStop(0.86, '#2A2F3A');
+        skirtGrad.addColorStop(1.0, '#050608');
+        ctx.fillStyle = skirtGrad;
+        ctx.fillRect(cx - lidRx - 4, lidCy, lidRx * 2 + 8, lidRy + skirtH + 10);
+
+        // Authentic curved screw-cap grip ribs around the front perimeter
+        const numRibs = 60;
+        for (let i = 1; i < numRibs; i++) {
+          const theta = (i / numRibs) * Math.PI;
+          const rxPos = cx - Math.cos(theta) * lidRx * 0.988;
+          const ryTop = lidCy + Math.sin(theta) * lidRy * 0.985;
+          const ryBot = ryTop + skirtH * 0.8;
+          const facing = Math.sin(theta);
+          ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.04 + facing * 0.13).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1.2, facing * 2.6);
+          ctx.beginPath();
+          ctx.moveTo(rxPos, ryTop + 12);
+          ctx.lineTo(rxPos, ryBot);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.56)';
+          ctx.lineWidth = Math.max(1, facing * 2.1);
+          ctx.beginPath();
+          ctx.moveTo(rxPos + 2.3, ryTop + 12);
+          ctx.lineTo(rxPos + 2.3, ryBot);
+          ctx.stroke();
+        }
+
+        // Bottom glossy lip ridge on the screw cap
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(cx, lidCy + skirtH - 4, lidRx * 0.986, lidRy * 0.984, 0, 0.08, Math.PI - 0.08);
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Glossy Jet-Black Lid Top Bezel Surface
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, lidCy, lidRx, lidRy, 0, 0, Math.PI * 2);
+        const topLidGrad = ctx.createLinearGradient(cx - lidRx, lidCy - lidRy, cx + lidRx, lidCy + lidRy);
+        topLidGrad.addColorStop(0.0, '#2E333E');
+        topLidGrad.addColorStop(0.28, '#14171D');
+        topLidGrad.addColorStop(0.68, '#0A0C10');
+        topLidGrad.addColorStop(1.0, '#1E222B');
+        ctx.fillStyle = topLidGrad;
+        ctx.fill();
+
+        // Glossy specular rim highlight on top bezel edge
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.ellipse(cx, lidCy, lidRx - 3, lidRy - 3, 0, Math.PI * 0.85, Math.PI * 1.92);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, lidCy, lidRx - 14, lidRy - 10, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 5. Project Circular Matte Waterproof Top-Lid Sticker onto the high-angle lid ellipse!
+        const labelRx = lidRx * 0.84;
+        const labelRy = lidRy * 0.84;
+        ctx.save();
+        ctx.translate(cx, lidCy - 2);
+        ctx.scale(1, labelRy / labelRx);
+        ctx.beginPath();
+        ctx.arc(0, 0, labelRx, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(roundLidCanvas, -labelRx, -labelRx, labelRx * 2, labelRx * 2);
+
+        // Soft overhead studio softbox sheen across the circular sticker
+        const lidSheen = ctx.createLinearGradient(-labelRx, -labelRx, labelRx, labelRx);
+        lidSheen.addColorStop(0.0, 'rgba(255, 255, 255, 0.13)');
+        lidSheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
+        lidSheen.addColorStop(1.0, 'rgba(0, 0, 0, 0.12)');
+        ctx.fillStyle = lidSheen;
+        ctx.fillRect(-labelRx, -labelRx, labelRx * 2, labelRx * 2);
+        ctx.restore();
+      }
+
+      function triggerPop() {
         if (!canvas) return;
         canvas.classList.remove('is-popping');
         void canvas.offsetWidth;
         canvas.classList.add('is-popping');
       }
 
-      function syncQuoteLink() {
-        const displayBrand = state.brand || '귀사의 브랜드명';
-        studioCtaPreview.textContent = '현재 설정: ' + state.pkgName + ' · ' + displayBrand + ' · ' + state.styleName + ' · ' + state.dish;
+      function syncUI(withPop) {
+        const pal = PALETTES[state.swatch] || PALETTES['royal-red'];
+        const isRound = state.pkgType === 'round';
+        const pkgLabel = isRound ? '원형 용기 (뚜껑 원형 라벨)' : '사각 용기 (셀러 맞춤 종이 슬리브)';
 
-        const qs = new URLSearchParams();
-        qs.set('pkg', state.pkgName);
-        if (state.brand) qs.set('brand', state.brand);
-        qs.set('style', state.styleName);
-        qs.set('item', state.dish);
-        oemQuoteCtaBtn.href = 'partners.html?' + qs.toString() + '#applyForm';
+        if (packagePhotoWrap) {
+          packagePhotoWrap.classList.toggle('is-round-mode', isRound);
+        }
+        if (mockupModeLabel) {
+          mockupModeLabel.textContent = isRound ? '원형 뚜껑 라벨 실시간 미리보기' : '맞춤 슬리브 실시간 미리보기';
+        }
+        if (mockupSwatchBadge) mockupSwatchBadge.textContent = pal.name;
+        if (mockupSpecStrip) {
+          mockupSpecStrip.innerHTML = isRound
+            ? '<span class="mockup-spec-chip">✓ 블랙 스크류캡 원형 PET 용기</span>' +
+              '<span class="mockup-spec-chip">✓ 뚜껑 원형 방수 라벨 인쇄</span>' +
+              '<span class="mockup-spec-chip">✓ 품목별 맞춤 일러스트 적용</span>'
+            : '<span class="mockup-spec-chip">✓ 용기를 감싸는 맞춤 종이 슬리브</span>' +
+              '<span class="mockup-spec-chip">✓ 상·측·하단 일체형 인쇄</span>' +
+              '<span class="mockup-spec-chip">✓ 개방 모서리 투명 실링 원물 확인</span>';
+        }
+
+        if (packagePhotoImg && packagePhotoImg.getAttribute('src') !== state.pacSrc) {
+          packagePhotoImg.src = state.pacSrc;
+        }
+
+        const displayBrand = state.brand || '청담밥상';
+        if (ctaPreviewSummary) {
+          ctaPreviewSummary.textContent = '현재 선택: ' + (isRound ? '원형 용기' : '사각 용기') + ' · ' + displayBrand + ' · ' + state.dish + ' · ' + pal.name;
+        }
+
+        if (oemInquiryBtn) {
+          const params = new URLSearchParams();
+          params.set('pkg', pkgLabel);
+          params.set('brand', displayBrand);
+          params.set('style', pal.name);
+          params.set('item', state.dish);
+          if (state.slogan) params.set('slogan', state.slogan);
+          oemInquiryBtn.href = 'partners.html?' + params.toString() + '#applyForm';
+        }
+
+        if (isRound) {
+          renderRoundJarMockup();
+        } else {
+          renderFullTopSleeve();
+        }
+        if (withPop) triggerPop();
       }
 
-      // Step 1: Container Type Toggle
-      pkgBtns.forEach(function (btn) {
+      // Step 1: Container type selector (Round vs Rect)
+      pkgTypeBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          pkgBtns.forEach(function (b) {
+          pkgTypeBtns.forEach(function (b) {
             const active = b === btn;
             b.classList.toggle('is-active', active);
             b.setAttribute('aria-checked', String(active));
           });
           state.pkgType = btn.getAttribute('data-pkg') || 'round';
-          state.pkgName = btn.getAttribute('data-pkg-name') || '라운드 용기';
-          updateSpecChips();
-          renderCurrentMockup();
-          triggerStickerPop();
-          syncQuoteLink();
+          syncUI(true);
         });
       });
 
-      function updateBrand(val, pop) {
-        state.brand = (val || '').trim();
-        renderCurrentMockup();
-        if (pop) triggerStickerPop();
-        syncQuoteLink();
-      }
-
-      brandInput.addEventListener('input', function () {
-        updateBrand(brandInput.value, false);
-      });
-
-      presetBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const val = btn.getAttribute('data-brand') || '';
-          brandInput.value = val;
-          updateBrand(val, true);
-        });
-      });
-
-      moodBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          moodBtns.forEach(function (b) {
-            const active = b === btn;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-checked', String(active));
-          });
-
-          state.styleClass = btn.getAttribute('data-style');
-          state.styleName = btn.getAttribute('data-style-name');
-          state.kicker = btn.getAttribute('data-kicker');
-          state.meta = btn.getAttribute('data-meta');
-          mockupStyleBadge.textContent = state.styleName;
-
-          renderCurrentMockup();
-          triggerStickerPop();
-          syncQuoteLink();
-        });
-      });
-
+      // Step 2: Dish tabs
       dishBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           dishBtns.forEach(function (b) {
@@ -1872,20 +2512,67 @@
             b.classList.toggle('is-active', active);
             b.setAttribute('aria-checked', String(active));
           });
-
-          state.dish = btn.getAttribute('data-dish');
+          state.dishKey = btn.getAttribute('data-dish-key') || 'soycrab';
+          state.dish = btn.getAttribute('data-dish') || '간장게장';
+          state.weight = btn.getAttribute('data-weight') || '1kg';
           state.pacSrc = btn.getAttribute('data-pac') || state.pacSrc;
-          renderCurrentMockup();
-          triggerStickerPop();
-          syncQuoteLink();
+          const defaultSlogan = btn.getAttribute('data-slogan') || '';
+          if (!state.sloganEdited && defaultSlogan && sloganInput) {
+            state.slogan = defaultSlogan;
+            sloganInput.value = defaultSlogan;
+          }
+          syncUI(true);
         });
       });
 
-      // Initial render + re-render once webfont finishes loading
-      renderCurrentMockup();
-      syncQuoteLink();
+      // Step 3: Brand input & presets
+      if (brandInput) {
+        brandInput.addEventListener('input', function () {
+          state.brand = brandInput.value.trim();
+          syncUI(false);
+        });
+      }
+
+      presetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const val = chip.getAttribute('data-brand') || '';
+          if (brandInput) brandInput.value = val;
+          state.brand = val;
+          syncUI(true);
+        });
+      });
+
+      // Step 4: Slogan input
+      if (sloganInput) {
+        sloganInput.addEventListener('input', function () {
+          state.slogan = sloganInput.value.trim();
+          state.sloganEdited = true;
+          syncUI(false);
+        });
+      }
+
+      // Step 5: 5 Color swatches
+      swatchBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          swatchBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          state.swatch = btn.getAttribute('data-swatch') || 'royal-red';
+          syncUI(true);
+        });
+      });
+
+      syncUI(false);
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(renderCurrentMockup);
+        document.fonts.ready.then(function () {
+          if (state.pkgType === 'round') {
+            renderRoundJarMockup();
+          } else {
+            renderFullTopSleeve();
+          }
+        });
       }
     })();
   </script>
