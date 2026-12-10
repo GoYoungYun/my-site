@@ -41,6 +41,7 @@
       align-items: center;
       box-shadow: 0 18px 44px rgba(30, 43, 92, 0.08);
       overflow: hidden;
+      min-width: 0;
     }
 
     .mockup-stage-top {
@@ -85,6 +86,36 @@
       font-size: 0.74rem;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    .mockup-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .mobile-zoom-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #EFF6FD;
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      color: var(--brand-blue-dark);
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .mobile-zoom-btn.is-active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #FFFFFF;
     }
 
     .package-photo-wrap {
@@ -193,12 +224,14 @@
       display: flex;
       flex-direction: column;
       gap: 24px;
+      min-width: 0;
     }
 
     .control-step {
       display: flex;
       flex-direction: column;
       gap: 11px;
+      min-width: 0;
     }
 
     .control-step-head {
@@ -462,6 +495,15 @@
       color: var(--text-sub);
     }
 
+    .swatch-short {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
     .swatch-check {
       width: 22px;
       height: 22px;
@@ -593,61 +635,279 @@
     @media (max-width: 960px) {
       .studio-shell,
       .conditions-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .studio-shell {
+        gap: 16px;
       }
 
       .mockup-stage {
-        position: relative;
-        top: 0;
+        position: sticky;
+        top: var(--header-h);
+        z-index: 40;
+        padding: 12px 16px 14px;
+        border-radius: 0 0 20px 20px;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 12px 28px rgba(18, 27, 61, 0.11);
+      }
+
+      .package-photo-wrap {
+        width: min(230px, 44vw);
+        margin: -4px auto -8px;
+        transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mockup-stage.is-zoomed .package-photo-wrap {
+        width: min(330px, 82vw);
+      }
+
+      .mobile-zoom-btn {
+        display: inline-flex;
+      }
+
+      .mockup-spec-strip {
+        display: none;
       }
     }
 
     @media (max-width: 768px) {
+      /* Compact top subpage header on oem.html so simulator enters view immediately */
+      .subpage-hero {
+        padding: calc(var(--header-h) + 20px) 0 20px;
+      }
+
+      .subpage-kicker {
+        font-size: 0.72rem;
+        padding: 4px 11px;
+        margin-bottom: 10px;
+      }
+
+      .subpage-title {
+        font-size: 1.42rem;
+        line-height: 1.28;
+      }
+
+      .subpage-desc {
+        margin-top: 8px;
+        font-size: 0.84rem;
+        line-height: 1.5;
+      }
+
       .oem-studio-section {
-        padding: 32px 0 56px;
+        padding: 0 0 42px;
       }
 
       .studio-shell {
-        gap: 20px;
+        gap: 12px;
       }
 
+      /* Edge-to-edge sticky live preview bar right under fixed header */
       .mockup-stage {
-        padding: 16px 14px 18px;
-        border-radius: 20px;
+        margin: 0 -20px;
+        width: calc(100% + 40px);
+        max-width: calc(100% + 40px);
+        padding: 8px 14px 10px;
+        border-radius: 0 0 18px 18px;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        border-bottom: 1.5px solid #DCE7F7;
+        box-shadow: 0 10px 24px rgba(18, 27, 61, 0.12);
       }
 
       .mockup-stage-top {
         gap: 6px;
+        margin-bottom: 0;
       }
 
-      .mockup-live-pill,
+      .mockup-live-pill {
+        padding: 3px 8px;
+        font-size: 0.66rem;
+        gap: 5px;
+      }
+
+      .mockup-live-dot {
+        width: 6px;
+        height: 6px;
+      }
+
       .mockup-swatch-pill {
-        padding: 4px 10px;
-        font-size: 0.7rem;
+        display: none;
       }
 
       .package-photo-wrap {
-        width: min(340px, 88vw);
+        width: min(184px, 48vw);
+        margin: -6px auto -10px;
+        border-radius: 12px;
       }
 
+      .mockup-stage.is-zoomed .package-photo-wrap {
+        width: min(306px, 82vw);
+        margin: 2px auto 0;
+      }
+
+      /* Ultra-compact mobile controls so Steps 1-5 stay right under the pinned preview */
       .control-panel {
-        padding: 22px 16px;
-        gap: 20px;
-        border-radius: 20px;
+        padding: 14px 14px 18px;
+        gap: 13px;
+        border-radius: 18px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .control-step {
+        gap: 7px;
+      }
+
+      .control-step-head {
+        gap: 7px;
+      }
+
+      .step-tag {
+        padding: 2px 8px;
+        font-size: 0.66rem;
+      }
+
+      .step-heading {
+        font-size: 0.86rem;
+      }
+
+      .pkg-type-grid {
+        gap: 8px;
+      }
+
+      .pkg-type-btn {
+        padding: 8px 10px;
+        gap: 8px;
+        border-radius: 11px;
+      }
+
+      .pkg-type-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+
+      .pkg-type-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .pkg-type-name {
+        font-size: 0.8rem;
+      }
+
+      .pkg-type-sub {
+        font-size: 0.64rem;
+        margin-top: 1px;
+      }
+
+      /* 1-line horizontal scroll dish selector (zero multi-row wrap) */
+      .dish-tab-grid {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      .dish-tab-grid::-webkit-scrollbar {
+        display: none;
       }
 
       .dish-tab-btn {
-        padding: 8px 13px;
-        font-size: 0.81rem;
+        padding: 7px 12px;
+        font-size: 0.78rem;
+        flex-shrink: 0;
       }
 
+      /* 16px font-size prevents iOS Safari auto-zoom when typing */
       .studio-input {
-        padding: 12px 14px;
-        font-size: 0.93rem;
+        padding: 9px 12px;
+        font-size: 16px;
+        border-width: 1.5px;
+        border-radius: 10px;
+      }
+
+      .preset-row {
+        gap: 5px;
+      }
+
+      .preset-label {
+        font-size: 0.7rem;
+      }
+
+      .preset-chip {
+        padding: 4px 10px;
+        font-size: 0.73rem;
+      }
+
+      /* 5-column single-row color theme picker on mobile */
+      .swatch-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .swatch-btn {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 8px 4px 7px;
+        border-radius: 12px;
+        text-align: center;
+      }
+
+      .swatch-left {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .swatch-chip {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+
+      .swatch-name,
+      .swatch-desc,
+      .swatch-check {
+        display: none;
+      }
+
+      .swatch-short {
+        display: block;
+      }
+
+      .swatch-btn.is-active {
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+      }
+
+      .swatch-btn.is-active .swatch-short {
+        color: var(--brand-blue-dark);
+      }
+
+      /* Hide floating CTA on mobile while interacting with simulator so it never covers controls */
+      body.is-simulator-active .floating-cta-dock {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(18px);
+      }
+
+      .floating-cta-dock {
+        transition: opacity 0.24s ease, transform 0.24s ease;
       }
 
       .conditions-section {
-        padding: 48px 0 96px;
+        padding: 44px 0 64px;
       }
 
       .conditions-grid {
@@ -746,13 +1006,16 @@
       <div class="container">
         <div class="studio-shell">
           <!-- Left: Real-Time Package Mockup (Round Jar Top Lid OR Rect Wrap-Around Sleeve) -->
-          <div class="mockup-stage">
+          <div class="mockup-stage" id="mockupStage">
             <div class="mockup-stage-top">
               <span class="mockup-live-pill">
                 <span class="mockup-live-dot" aria-hidden="true"></span>
                 <span id="mockupModeLabel">원형 뚜껑 라벨 실시간 미리보기</span>
               </span>
-              <span class="mockup-swatch-pill" id="mockupSwatchBadge">로열 레드 &amp; 골드</span>
+              <span class="mockup-top-right">
+                <span class="mockup-swatch-pill" id="mockupSwatchBadge">로열 레드 &amp; 골드</span>
+                <button type="button" class="mobile-zoom-btn" id="mobileZoomBtn" aria-pressed="false">크게 보기</button>
+              </span>
             </div>
 
             <div class="package-photo-wrap is-round-mode" id="packagePhotoWrap" aria-label="브랜드 맞춤 패키지 실시간 미리보기">
@@ -887,6 +1150,7 @@
                     <span>
                       <span class="swatch-name">로열 레드 &amp; 골드</span>
                       <span class="swatch-desc">명절 선물세트 · 프리미엄 한식 감성</span>
+                      <span class="swatch-short" aria-hidden="true">로열레드</span>
                     </span>
                   </span>
                   <span class="swatch-check" aria-hidden="true">✓</span>
@@ -898,6 +1162,7 @@
                     <span>
                       <span class="swatch-name">크림 화이트 &amp; 오션 블루</span>
                       <span class="swatch-desc">깨끗한 신선도 · 모던 수산 브랜드 무드</span>
+                      <span class="swatch-short" aria-hidden="true">오션블루</span>
                     </span>
                   </span>
                   <span class="swatch-check" aria-hidden="true">✓</span>
@@ -909,6 +1174,7 @@
                     <span>
                       <span class="swatch-name">딥 네이비 &amp; 실버</span>
                       <span class="swatch-desc">신뢰감 있는 셰프·백화점 식품관 스타일</span>
+                      <span class="swatch-short" aria-hidden="true">딥네이비</span>
                     </span>
                   </span>
                   <span class="swatch-check" aria-hidden="true">✓</span>
@@ -920,6 +1186,7 @@
                     <span>
                       <span class="swatch-name">차콜 블랙 &amp; 골드</span>
                       <span class="swatch-desc">묵직한 하이엔드 미식·선물용 패키지</span>
+                      <span class="swatch-short" aria-hidden="true">차콜골드</span>
                     </span>
                   </span>
                   <span class="swatch-check" aria-hidden="true">✓</span>
@@ -931,6 +1198,7 @@
                     <span>
                       <span class="swatch-name">포레스트 그린 &amp; 아이보리</span>
                       <span class="swatch-desc">정갈한 산지 직송·수제 장인 무드</span>
+                      <span class="swatch-short" aria-hidden="true">포레스트</span>
                     </span>
                   </span>
                   <span class="swatch-check" aria-hidden="true">✓</span>
@@ -2529,7 +2797,61 @@
       if (brandInput) {
         brandInput.addEventListener('input', function () {
           state.brand = brandInput.value.trim();
-          syncUI(false);
+          // Mobile preview zoom toggle (tap button or package preview on mobile to inspect up close)
+      const mockupStage = document.getElementById('mockupStage');
+      const mobileZoomBtn = document.getElementById('mobileZoomBtn');
+      const simulatorSection = document.getElementById('labelSimulator');
+
+      function setMobileZoom(zoomed) {
+        if (!mockupStage || !mobileZoomBtn) return;
+        mockupStage.classList.toggle('is-zoomed', zoomed);
+        mobileZoomBtn.classList.toggle('is-active', zoomed);
+        mobileZoomBtn.setAttribute('aria-pressed', String(zoomed));
+        mobileZoomBtn.textContent = zoomed ? '작게 접기' : '크게 보기';
+      }
+
+      if (mobileZoomBtn) {
+        mobileZoomBtn.addEventListener('click', function () {
+          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
+          setMobileZoom(next);
+        });
+      }
+
+      if (packagePhotoWrap) {
+        packagePhotoWrap.addEventListener('click', function () {
+          if (window.innerWidth > 960) return;
+          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
+          setMobileZoom(next);
+        });
+      }
+
+      // Auto-collapse zoomed mobile preview when user interacts with any control so both preview + controls stay visible
+      [brandInput, sloganInput].forEach(function (inp) {
+        if (inp) {
+          inp.addEventListener('focus', function () {
+            if (window.innerWidth <= 960) setMobileZoom(false);
+          });
+        }
+      });
+
+      // Keep floating CTA out of the way on mobile while user is actively using the simulator
+      function syncMobileFloatingVisibility() {
+        if (!simulatorSection) return;
+        if (window.innerWidth > 768) {
+          document.body.classList.remove('is-simulator-active');
+          return;
+        }
+        const rect = simulatorSection.getBoundingClientRect();
+        // Active while simulator bottom is still occupying more than 160px of the viewport
+        const inSimulator = rect.top < window.innerHeight - 80 && rect.bottom > 160;
+        document.body.classList.toggle('is-simulator-active', inSimulator);
+      }
+
+      window.addEventListener('scroll', syncMobileFloatingVisibility, { passive: true });
+      window.addEventListener('resize', syncMobileFloatingVisibility);
+      syncMobileFloatingVisibility();
+
+      syncUI(false);
         });
       }
 
@@ -2547,7 +2869,61 @@
         sloganInput.addEventListener('input', function () {
           state.slogan = sloganInput.value.trim();
           state.sloganEdited = true;
-          syncUI(false);
+          // Mobile preview zoom toggle (tap button or package preview on mobile to inspect up close)
+      const mockupStage = document.getElementById('mockupStage');
+      const mobileZoomBtn = document.getElementById('mobileZoomBtn');
+      const simulatorSection = document.getElementById('labelSimulator');
+
+      function setMobileZoom(zoomed) {
+        if (!mockupStage || !mobileZoomBtn) return;
+        mockupStage.classList.toggle('is-zoomed', zoomed);
+        mobileZoomBtn.classList.toggle('is-active', zoomed);
+        mobileZoomBtn.setAttribute('aria-pressed', String(zoomed));
+        mobileZoomBtn.textContent = zoomed ? '작게 접기' : '크게 보기';
+      }
+
+      if (mobileZoomBtn) {
+        mobileZoomBtn.addEventListener('click', function () {
+          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
+          setMobileZoom(next);
+        });
+      }
+
+      if (packagePhotoWrap) {
+        packagePhotoWrap.addEventListener('click', function () {
+          if (window.innerWidth > 960) return;
+          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
+          setMobileZoom(next);
+        });
+      }
+
+      // Auto-collapse zoomed mobile preview when user interacts with any control so both preview + controls stay visible
+      [brandInput, sloganInput].forEach(function (inp) {
+        if (inp) {
+          inp.addEventListener('focus', function () {
+            if (window.innerWidth <= 960) setMobileZoom(false);
+          });
+        }
+      });
+
+      // Keep floating CTA out of the way on mobile while user is actively using the simulator
+      function syncMobileFloatingVisibility() {
+        if (!simulatorSection) return;
+        if (window.innerWidth > 768) {
+          document.body.classList.remove('is-simulator-active');
+          return;
+        }
+        const rect = simulatorSection.getBoundingClientRect();
+        // Active while simulator bottom is still occupying more than 160px of the viewport
+        const inSimulator = rect.top < window.innerHeight - 80 && rect.bottom > 160;
+        document.body.classList.toggle('is-simulator-active', inSimulator);
+      }
+
+      window.addEventListener('scroll', syncMobileFloatingVisibility, { passive: true });
+      window.addEventListener('resize', syncMobileFloatingVisibility);
+      syncMobileFloatingVisibility();
+
+      syncUI(false);
         });
       }
 
@@ -2563,6 +2939,60 @@
           syncUI(true);
         });
       });
+
+      // Mobile preview zoom toggle (tap button or package preview on mobile to inspect up close)
+      const mockupStage = document.getElementById('mockupStage');
+      const mobileZoomBtn = document.getElementById('mobileZoomBtn');
+      const simulatorSection = document.getElementById('labelSimulator');
+
+      function setMobileZoom(zoomed) {
+        if (!mockupStage || !mobileZoomBtn) return;
+        mockupStage.classList.toggle('is-zoomed', zoomed);
+        mobileZoomBtn.classList.toggle('is-active', zoomed);
+        mobileZoomBtn.setAttribute('aria-pressed', String(zoomed));
+        mobileZoomBtn.textContent = zoomed ? '작게 접기' : '크게 보기';
+      }
+
+      if (mobileZoomBtn) {
+        mobileZoomBtn.addEventListener('click', function () {
+          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
+          setMobileZoom(next);
+        });
+      }
+
+      if (packagePhotoWrap) {
+        packagePhotoWrap.addEventListener('click', function () {
+          if (window.innerWidth > 960) return;
+          const next = !(mockupStage && mockupStage.classList.contains('is-zoomed'));
+          setMobileZoom(next);
+        });
+      }
+
+      // Auto-collapse zoomed mobile preview when user interacts with any control so both preview + controls stay visible
+      [brandInput, sloganInput].forEach(function (inp) {
+        if (inp) {
+          inp.addEventListener('focus', function () {
+            if (window.innerWidth <= 960) setMobileZoom(false);
+          });
+        }
+      });
+
+      // Keep floating CTA out of the way on mobile while user is actively using the simulator
+      function syncMobileFloatingVisibility() {
+        if (!simulatorSection) return;
+        if (window.innerWidth > 768) {
+          document.body.classList.remove('is-simulator-active');
+          return;
+        }
+        const rect = simulatorSection.getBoundingClientRect();
+        // Active while simulator bottom is still occupying more than 160px of the viewport
+        const inSimulator = rect.top < window.innerHeight - 80 && rect.bottom > 160;
+        document.body.classList.toggle('is-simulator-active', inSimulator);
+      }
+
+      window.addEventListener('scroll', syncMobileFloatingVisibility, { passive: true });
+      window.addEventListener('resize', syncMobileFloatingVisibility);
+      syncMobileFloatingVisibility();
 
       syncUI(false);
       if (document.fonts && document.fonts.ready) {
