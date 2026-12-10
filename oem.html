@@ -34,25 +34,24 @@
       background: #FFFFFF;
       border: 1.5px solid var(--line-light);
       border-radius: 24px;
-      padding: 46px 24px 28px;
+      padding: 20px 24px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       box-shadow: 0 18px 44px rgba(30, 43, 92, 0.08);
       overflow: hidden;
     }
 
     .mockup-stage-top {
-      position: absolute;
-      top: 18px;
-      left: 20px;
-      right: 20px;
+      position: relative;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      z-index: 5;
+      margin-bottom: 6px;
+      z-index: 10;
       pointer-events: none;
     }
 
@@ -67,6 +66,7 @@
       color: var(--brand-blue-dark);
       font-size: 0.75rem;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .mockup-live-dot {
@@ -75,6 +75,7 @@
       border-radius: 50%;
       background: #0284C7;
       box-shadow: 0 0 8px rgba(2, 132, 199, 0.8);
+      flex-shrink: 0;
     }
 
     .mockup-dish-pill {
@@ -84,14 +85,16 @@
       color: #FFFFFF;
       font-size: 0.74rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     /* Real Seafood Container Photo + 3D Label Canvas */
     .package-photo-wrap {
       position: relative;
-      width: min(450px, 88vw);
+      z-index: 1;
+      width: min(440px, 86vw);
       aspect-ratio: 1 / 1;
-      margin: -22px auto -12px;
+      margin: 0 auto -6px;
       overflow: hidden;
       border-radius: 16px;
       user-select: none;
@@ -486,12 +489,23 @@
       }
 
       .mockup-stage {
-        padding: 52px 14px 22px;
+        padding: 16px 14px 22px;
+      }
+
+      .mockup-stage-top {
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+
+      .mockup-live-pill,
+      .mockup-dish-pill {
+        padding: 4px 10px;
+        font-size: 0.71rem;
       }
 
       .package-photo-wrap {
-        width: min(350px, 88vw);
-        margin: -18px auto -10px;
+        width: min(330px, 84vw);
+        margin: 0 auto -4px;
       }
 
       .control-panel {
