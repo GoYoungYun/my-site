@@ -876,6 +876,10 @@ body.is-intro-active .floating-cta-dock {
     padding: calc(var(--header-h) + 42px) 0 48px;
   }
 
+  .site-footer {
+    padding: 40px 0 136px;
+  }
+
   .footer-sep {
     display: none;
   }
@@ -887,14 +891,81 @@ body.is-intro-active .floating-cta-dock {
   }
 
   .floating-cta-dock {
-    right: 16px;
-    bottom: 16px;
-    transform: scale(0.75);
-    transform-origin: bottom right;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    max-width: calc(100vw - 24px);
+    transform: none;
   }
 
   body.is-intro-active .floating-cta-dock {
-    transform: translateY(16px) scale(0.75);
+    transform: translateY(16px);
+  }
+
+  .floating-kakao-btn {
+    width: 42px;
+    height: 42px;
+    border-width: 1.5px;
+    box-shadow: 0 6px 14px rgba(18, 27, 61, 0.2);
+  }
+
+  .floating-kakao-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .floating-seller-cta {
+    gap: 5px;
+  }
+
+  .floating-benefit-bubble {
+    padding: 4px 10px;
+    gap: 5px;
+    font-size: 0.68rem;
+    margin-right: 4px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+  }
+
+  .floating-benefit-bubble::after {
+    right: 18px;
+    bottom: -4px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .floating-benefit-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .floating-main-btn {
+    padding: 9px 13px 9px 10px;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34);
+  }
+
+  .floating-main-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .floating-main-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .floating-main-title {
+    font-size: 0.8rem;
+  }
+
+  .floating-main-sub {
+    margin-top: 1px;
+    font-size: 0.64rem;
+  }
+
+  .floating-main-arrow svg {
+    width: 14px;
+    height: 14px;
   }
 
   .floating-kakao-tooltip {
