@@ -113,7 +113,7 @@ button {
   left: 0;
   width: 100%;
   height: var(--header-h);
-  z-index: 1000;
+  z-index: 1050;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -235,25 +235,27 @@ button {
 }
 
 .mobile-menu {
+  display: none;
   position: fixed;
   top: var(--header-h);
   left: 0;
   width: 100%;
   background: #FFFFFF;
   border-bottom: 1px solid var(--line-light);
-  box-shadow: 0 16px 32px rgba(30, 43, 92, 0.14);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.2), 0 0 0 100vmax rgba(12, 20, 44, 0.48);
   padding: 16px 24px 24px;
-  z-index: 995;
-  opacity: 0;
-  transform: translateY(-12px);
-  pointer-events: none;
-  transition: opacity var(--transition), transform var(--transition);
+  z-index: 1040;
+  opacity: 1;
 }
 
 .mobile-menu.is-open {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+  display: block;
+  animation: mobileMenuDrop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mobileMenuDrop {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(0); }
 }
 
 .mobile-menu ul {
@@ -488,18 +490,23 @@ button {
   position: fixed;
   right: 28px;
   bottom: 28px;
-  z-index: 999;
+  z-index: 980;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
 }
 
 body.is-intro-active .floating-cta-dock {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(16px);
+}
+
+body.is-mobile-menu-open .floating-cta-dock {
+  display: none !important;
 }
 
 .floating-kakao-wrap {
@@ -877,7 +884,7 @@ body.is-intro-active .floating-cta-dock {
   }
 
   .site-footer {
-    padding: 40px 0 136px;
+    padding: 40px 0 144px;
   }
 
   .footer-sep {
@@ -898,10 +905,6 @@ body.is-intro-active .floating-cta-dock {
     transform: none;
   }
 
-  body.is-intro-active .floating-cta-dock {
-    transform: translateY(16px);
-  }
-
   .floating-kakao-btn {
     width: 42px;
     height: 42px;
@@ -916,18 +919,19 @@ body.is-intro-active .floating-cta-dock {
 
   .floating-seller-cta {
     gap: 5px;
+    align-items: flex-end;
   }
 
   .floating-benefit-bubble {
     padding: 4px 10px;
     gap: 5px;
     font-size: 0.68rem;
-    margin-right: 4px;
+    margin-right: 6px;
     box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
   }
 
   .floating-benefit-bubble::after {
-    right: 18px;
+    right: 20px;
     bottom: -4px;
     width: 7px;
     height: 7px;
@@ -939,7 +943,7 @@ body.is-intro-active .floating-cta-dock {
   }
 
   .floating-main-btn {
-    padding: 9px 13px 9px 10px;
+    padding: 8px 13px 8px 9px;
     gap: 8px;
     box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34);
   }

@@ -21,17 +21,21 @@
   onScrollHeader();
 
   if (hamburgerBtn && mobileMenu) {
+    function setMobileMenuOpen(open) {
+      mobileMenu.classList.toggle('is-open', open);
+      document.body.classList.toggle('is-mobile-menu-open', open);
+      hamburgerBtn.setAttribute('aria-expanded', String(open));
+      hamburgerBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    }
+
     hamburgerBtn.addEventListener('click', function () {
-      const isOpen = mobileMenu.classList.toggle('is-open');
-      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-      hamburgerBtn.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+      const nextOpen = !mobileMenu.classList.contains('is-open');
+      setMobileMenuOpen(nextOpen);
     });
 
     mobileMenu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        mobileMenu.classList.remove('is-open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
-        hamburgerBtn.setAttribute('aria-label', '메뉴 열기');
+        setMobileMenuOpen(false);
       });
     });
 
@@ -41,10 +45,21 @@
         !mobileMenu.contains(e.target) &&
         !hamburgerBtn.contains(e.target)
       ) {
-        mobileMenu.classList.remove('is-open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        setMobileMenuOpen(false);
       }
     });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && mobileMenu.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+      }
+    }, { passive: true });
   }
 
   // KakaoTalk Quick Inquiry Button & Modal
