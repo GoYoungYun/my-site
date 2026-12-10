@@ -884,7 +884,7 @@ body.is-mobile-menu-open .floating-cta-dock {
   }
 
   .site-footer {
-    padding: 40px 0 144px;
+    padding: 40px 0 148px;
   }
 
   .footer-sep {
@@ -900,76 +900,78 @@ body.is-mobile-menu-open .floating-cta-dock {
   .floating-cta-dock {
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    gap: 6px;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 7px;
     max-width: calc(100vw - 24px);
     transform: none;
   }
 
   .floating-kakao-btn {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-width: 1.5px;
-    box-shadow: 0 6px 14px rgba(18, 27, 61, 0.2);
+    box-shadow: 0 6px 14px rgba(18, 27, 61, 0.22);
   }
 
   .floating-kakao-btn svg {
-    width: 21px;
-    height: 21px;
+    width: 20px;
+    height: 20px;
   }
 
   .floating-seller-cta {
-    gap: 5px;
+    gap: 4px;
     align-items: flex-end;
   }
 
   .floating-benefit-bubble {
-    padding: 4px 10px;
-    gap: 5px;
-    font-size: 0.68rem;
-    margin-right: 6px;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+    padding: 3px 9px;
+    gap: 4px;
+    font-size: 0.65rem;
+    margin-right: 4px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.18);
   }
 
   .floating-benefit-bubble::after {
-    right: 20px;
+    right: 18px;
     bottom: -4px;
-    width: 7px;
-    height: 7px;
-  }
-
-  .floating-benefit-dot {
     width: 6px;
     height: 6px;
   }
 
+  .floating-benefit-dot {
+    width: 5px;
+    height: 5px;
+  }
+
   .floating-main-btn {
-    padding: 8px 13px 8px 9px;
-    gap: 8px;
-    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34);
+    padding: 7px 11px 7px 8px;
+    gap: 7px;
+    box-shadow: 0 8px 18px rgba(2, 132, 199, 0.34);
   }
 
   .floating-main-icon {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 
   .floating-main-icon svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 
   .floating-main-title {
-    font-size: 0.8rem;
+    font-size: 0.77rem;
   }
 
   .floating-main-sub {
     margin-top: 1px;
-    font-size: 0.64rem;
+    font-size: 0.61rem;
   }
 
   .floating-main-arrow svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 
   .floating-kakao-tooltip {
