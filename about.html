@@ -418,6 +418,364 @@
     }
 
     /* =========================================
+       Section 1.5: Global Cold-Chain & Export Map
+    ========================================= */
+    .export-section {
+      background: linear-gradient(180deg, #F6FAFE 0%, #EEF5FC 100%);
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .export-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 44px;
+    }
+
+    .export-board {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .export-map-card {
+      background: linear-gradient(155deg, #0B1220 0%, #101A2E 58%, #0C1526 100%);
+      border: 1.5px solid rgba(0, 188, 232, 0.28);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 22px 52px rgba(9, 16, 30, 0.26);
+    }
+
+    .export-map-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 2px 6px 14px;
+    }
+
+    .export-legend {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #E6F4FF;
+    }
+
+    .export-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot-origin {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0D1628;
+      border: 2px solid #00BCE8;
+      box-shadow: inset 0 0 0 2px #FFFFFF, 0 0 10px rgba(0, 188, 232, 0.6);
+    }
+
+    .legend-dot-dest {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #0D1628;
+      border: 2px solid #00BCE8;
+      box-shadow: inset 0 0 0 1.8px #7A92E3;
+    }
+
+    .export-map-meta {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: #7DD3FC;
+      background: rgba(0, 188, 232, 0.12);
+      border: 1px solid rgba(0, 188, 232, 0.34);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .export-map-canvas {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0D1422;
+      border: 1px solid rgba(0, 188, 232, 0.2);
+    }
+
+    .export-world-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .export-arc {
+      fill: none;
+      stroke: url(#ojRouteGrad);
+      stroke-width: 1.5;
+      stroke-dasharray: 2 5;
+      stroke-linecap: round;
+      opacity: 0.76;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .export-arc.is-focus {
+      opacity: 1;
+      stroke: #00E5FF;
+      stroke-width: 2.4;
+      stroke-dasharray: none;
+    }
+
+    .export-pin-label {
+      font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      fill: #F0F9FF;
+      paint-order: stroke;
+      stroke: #0D1422;
+      stroke-width: 4.8px;
+      stroke-linejoin: round;
+      letter-spacing: -0.02em;
+      transition: fill 0.2s ease;
+    }
+
+    .export-pin-group {
+      cursor: pointer;
+    }
+
+    .export-pin-rings {
+      transition: transform 0.22s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .export-pin-group:hover .export-pin-rings,
+    .export-pin-group.is-focus .export-pin-rings {
+      transform: scale(1.24);
+    }
+
+    .export-pin-group.is-focus .export-pin-outer {
+      stroke: #FFFFFF;
+    }
+
+    .export-pin-group.is-focus .export-pin-inner {
+      stroke: #00E5FF;
+    }
+
+    .export-pin-group.is-focus .export-pin-label {
+      fill: #00D4F5;
+    }
+
+    .export-origin-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: exportKoreaRipple 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .export-origin-ripple.is-delay {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes exportKoreaRipple {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.72;
+      }
+      100% {
+        transform: scale(2.15);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .export-origin-ripple {
+        animation: none;
+        opacity: 0.32;
+      }
+    }
+
+    .export-info-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .export-info-card {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE7F5;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .export-card-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .export-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .region-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .region-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: #F6FAFE;
+      border: 1px solid #E2EEF9;
+    }
+
+    .region-label {
+      flex-shrink: 0;
+      min-width: 98px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      padding-top: 4px;
+    }
+
+    .region-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .country-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #C8E0F4;
+      color: #102A49;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .country-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      flex-shrink: 0;
+    }
+
+    .country-tag:hover,
+    .country-tag.is-focus {
+      background: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .country-tag:hover::before,
+    .country-tag.is-focus::before {
+      background: #5EEAD4;
+    }
+
+    .export-dest-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #EEF7FE 0%, #E5F5FC 100%);
+      border: 1px solid #C6E2F6;
+      color: #0B4C75;
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .export-dest-note-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284C7;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.28);
+      flex-shrink: 0;
+    }
+
+    .export-badge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .export-proof-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F5FAFF 0%, #EDF6FD 100%);
+      border: 1px solid #CFE3F6;
+    }
+
+    .export-proof-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .export-proof-copy strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .export-proof-copy span {
+      display: block;
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* =========================================
        Section 2: Comparison Table
     ========================================= */
     .compare-section {
@@ -640,11 +998,99 @@
 
       .timeline-section {
         padding-top: 64px;
-        padding-bottom: 88px;
+        padding-bottom: 72px;
+      }
+
+      .export-section {
+        padding: 64px 0 72px;
+      }
+
+      .export-head {
+        margin-bottom: 26px;
+      }
+
+      .export-map-card {
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      .export-map-bar {
+        padding: 0 2px 10px;
+        gap: 8px;
+      }
+
+      .export-legend {
+        gap: 10px;
+        font-size: 0.74rem;
+      }
+
+      .export-map-meta {
+        font-size: 0.67rem;
+        padding: 4px 10px;
+      }
+
+      .export-map-canvas {
+        border-radius: 12px;
+      }
+
+      .export-pin-label {
+        font-size: 17px;
+        stroke-width: 5.5px;
+      }
+
+      .export-info-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .export-info-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+        gap: 14px;
+      }
+
+      .region-row {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .region-label {
+        min-width: 0;
+        padding-top: 0;
+        font-size: 0.78rem;
+      }
+
+      .country-tag {
+        padding: 5px 10px;
+        font-size: 0.79rem;
+      }
+
+      .export-dest-note {
+        font-size: 0.75rem;
+        padding: 9px 11px;
+      }
+
+      .export-proof-badge {
+        padding: 12px 13px;
+        gap: 10px;
+      }
+
+      .export-proof-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .export-proof-copy strong {
+        font-size: 0.87rem;
+      }
+
+      .export-proof-copy span {
+        font-size: 0.78rem;
       }
 
       .compare-section {
-        padding-bottom: 108px;
+        padding-bottom: 124px;
       }
 
       .process-film-scenes {
@@ -997,6 +1443,253 @@
               <h3 class="timeline-title">08. 냉장 물류 당일 직배송</h3>
               <p class="timeline-desc">발주서만 넘기면 사입·재고 부담 없이 고객 문 앞까지 당일 신속 직출고</p>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Global Cold-Chain & Export Proof Map -->
+    <section class="section export-section" id="globalExport" aria-label="글로벌 수출 및 콜드체인 실적 지도">
+      <div class="container">
+        <div class="export-head reveal">
+          <span class="section-eyebrow">GLOBAL COLD-CHAIN &amp; EXPORT</span>
+          <h2 class="section-title">해외 수출 검역과 콜드체인 기준까지 통과한<br />신선도 경쟁력</h2>
+          <p class="section-desc">
+            까다로운 해외 수출 검역·포장 기준과 콜드체인·항공(Air) 운송 경험을 바탕으로, 주요 해외 국가에 물량을 공급해 온 오제이씨푸드의 제조·보냉 역량은 국내 셀러님께도 가장 확실한 품질 보증이 됩니다.
+          </p>
+        </div>
+
+        <div class="export-board">
+          <div class="export-map-card reveal">
+            <div class="export-map-bar">
+              <div class="export-legend" aria-label="지도 범례">
+                <span class="export-legend-item"><span class="legend-dot-origin" aria-hidden="true"></span>한국 본사 (인천 직영 출고)</span>
+                <span class="export-legend-item"><span class="legend-dot-dest" aria-hidden="true"></span>주요 해외 공급 9개국</span>
+              </div>
+              <span class="export-map-meta">COLD-CHAIN · AIR EXPORT NETWORK</span>
+            </div>
+
+            <div class="export-map-canvas">
+              <svg
+                class="export-world-svg"
+                viewBox="0 0 1000 540"
+                role="img"
+                aria-label="오제이씨푸드 로고 컬러 그라데이션 도트 매트릭스 세계지도 - 한국 본사 기점 아시아 6개국 및 북미·오세아니아 3개국 총 9개국 수출 네트워크"
+              >
+                <defs>
+                  <!-- Subtle Diagonal Pinstripe Matte Texture Matching Reference -->
+                  <pattern id="dotMapStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#FFFFFF" stroke-opacity="0.032" stroke-width="1.5" />
+                  </pattern>
+                  <!-- OJ SEAFOOD Logo Brand Gradient: #00D2F2 (Aqua) -> #00BCE8 -> #01ABE8 -> #2D7CC7 -> #485DAB (Logo Cobalt Indigo) -->
+                  <linearGradient id="ojDotGrad" x1="0" y1="42" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00D4F5" />
+                    <stop offset="28%" stop-color="#00BCE8" />
+                    <stop offset="56%" stop-color="#01ABE8" />
+                    <stop offset="78%" stop-color="#2D7CC7" />
+                    <stop offset="100%" stop-color="#485DAB" />
+                  </linearGradient>
+                  <linearGradient id="ojRouteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00D4F5" />
+                    <stop offset="55%" stop-color="#01ABE8" />
+                    <stop offset="100%" stop-color="#7A92E3" />
+                  </linearGradient>
+                  <linearGradient id="ojHqPillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#01ABE8" />
+                    <stop offset="100%" stop-color="#485DAB" />
+                  </linearGradient>
+                  <radialGradient id="ojBgHalo" cx="42.5%" cy="44.5%" r="44%">
+                    <stop offset="0%" stop-color="#01ABE8" stop-opacity="0.12" />
+                    <stop offset="55%" stop-color="#485DAB" stop-opacity="0.05" />
+                    <stop offset="100%" stop-color="#0D1422" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Dark Matte Charcoal-Navy Backdrop with Diagonal Texture -->
+                <rect x="0" y="0" width="1000" height="540" fill="#0D1422" />
+                <rect x="0" y="0" width="1000" height="540" fill="url(#dotMapStripes)" />
+                <rect x="0" y="0" width="1000" height="540" fill="url(#ojBgHalo)" />
+
+                <!-- OJ SEAFOOD Logo-Gradient Dot-Matrix World Map (894 Uniform Dots) -->
+                <g fill="url(#ojDotGrad)" aria-hidden="true"><circle cx="822.5" cy="34" r="4.5" /><circle cx="836" cy="34" r="4.5" /><circle cx="849.5" cy="34" r="4.5" /><circle cx="863" cy="34" r="4.5" /><circle cx="876.5" cy="34" r="4.5" /><circle cx="890" cy="34" r="4.5" /><circle cx="903.5" cy="34" r="4.5" /><circle cx="917" cy="34" r="4.5" /><circle cx="930.5" cy="34" r="4.5" /><circle cx="944" cy="34" r="4.5" /><circle cx="957.5" cy="34" r="4.5" /><circle cx="971" cy="34" r="4.5" /><circle cx="120.5" cy="47.5" r="4.5" /><circle cx="134" cy="47.5" r="4.5" /><circle cx="147.5" cy="47.5" r="4.5" /><circle cx="336.5" cy="47.5" r="4.5" /><circle cx="809" cy="47.5" r="4.5" /><circle cx="822.5" cy="47.5" r="4.5" /><circle cx="836" cy="47.5" r="4.5" /><circle cx="849.5" cy="47.5" r="4.5" /><circle cx="863" cy="47.5" r="4.5" /><circle cx="890" cy="47.5" r="4.5" /><circle cx="903.5" cy="47.5" r="4.5" /><circle cx="917" cy="47.5" r="4.5" /><circle cx="930.5" cy="47.5" r="4.5" /><circle cx="944" cy="47.5" r="4.5" /><circle cx="957.5" cy="47.5" r="4.5" /><circle cx="971" cy="47.5" r="4.5" /><circle cx="120.5" cy="61" r="4.5" /><circle cx="134" cy="61" r="4.5" /><circle cx="350" cy="61" r="4.5" /><circle cx="755" cy="61" r="4.5" /><circle cx="782" cy="61" r="4.5" /><circle cx="795.5" cy="61" r="4.5" /><circle cx="822.5" cy="61" r="4.5" /><circle cx="836" cy="61" r="4.5" /><circle cx="849.5" cy="61" r="4.5" /><circle cx="876.5" cy="61" r="4.5" /><circle cx="890" cy="61" r="4.5" /><circle cx="903.5" cy="61" r="4.5" /><circle cx="917" cy="61" r="4.5" /><circle cx="930.5" cy="61" r="4.5" /><circle cx="944" cy="61" r="4.5" /><circle cx="957.5" cy="61" r="4.5" /><circle cx="971" cy="61" r="4.5" /><circle cx="242" cy="74.5" r="4.5" /><circle cx="255.5" cy="74.5" r="4.5" /><circle cx="336.5" cy="74.5" r="4.5" /><circle cx="350" cy="74.5" r="4.5" /><circle cx="363.5" cy="74.5" r="4.5" /><circle cx="377" cy="74.5" r="4.5" /><circle cx="458" cy="74.5" r="4.5" /><circle cx="728" cy="74.5" r="4.5" /><circle cx="741.5" cy="74.5" r="4.5" /><circle cx="755" cy="74.5" r="4.5" /><circle cx="768.5" cy="74.5" r="4.5" /><circle cx="782" cy="74.5" r="4.5" /><circle cx="809" cy="74.5" r="4.5" /><circle cx="836" cy="74.5" r="4.5" /><circle cx="903.5" cy="74.5" r="4.5" /><circle cx="917" cy="74.5" r="4.5" /><circle cx="930.5" cy="74.5" r="4.5" /><circle cx="944" cy="74.5" r="4.5" /><circle cx="957.5" cy="74.5" r="4.5" /><circle cx="971" cy="74.5" r="4.5" /><circle cx="228.5" cy="88" r="4.5" /><circle cx="296" cy="88" r="4.5" /><circle cx="309.5" cy="88" r="4.5" /><circle cx="323" cy="88" r="4.5" /><circle cx="336.5" cy="88" r="4.5" /><circle cx="350" cy="88" r="4.5" /><circle cx="363.5" cy="88" r="4.5" /><circle cx="377" cy="88" r="4.5" /><circle cx="390.5" cy="88" r="4.5" /><circle cx="417.5" cy="88" r="4.5" /><circle cx="458" cy="88" r="4.5" /><circle cx="728" cy="88" r="4.5" /><circle cx="741.5" cy="88" r="4.5" /><circle cx="809" cy="88" r="4.5" /><circle cx="822.5" cy="88" r="4.5" /><circle cx="836" cy="88" r="4.5" /><circle cx="849.5" cy="88" r="4.5" /><circle cx="917" cy="88" r="4.5" /><circle cx="930.5" cy="88" r="4.5" /><circle cx="944" cy="88" r="4.5" /><circle cx="957.5" cy="88" r="4.5" /><circle cx="971" cy="88" r="4.5" /><circle cx="228.5" cy="101.5" r="4.5" /><circle cx="269" cy="101.5" r="4.5" /><circle cx="282.5" cy="101.5" r="4.5" /><circle cx="296" cy="101.5" r="4.5" /><circle cx="309.5" cy="101.5" r="4.5" /><circle cx="323" cy="101.5" r="4.5" /><circle cx="336.5" cy="101.5" r="4.5" /><circle cx="350" cy="101.5" r="4.5" /><circle cx="363.5" cy="101.5" r="4.5" /><circle cx="377" cy="101.5" r="4.5" /><circle cx="390.5" cy="101.5" r="4.5" /><circle cx="404" cy="101.5" r="4.5" /><circle cx="417.5" cy="101.5" r="4.5" /><circle cx="431" cy="101.5" r="4.5" /><circle cx="444.5" cy="101.5" r="4.5" /><circle cx="458" cy="101.5" r="4.5" /><circle cx="471.5" cy="101.5" r="4.5" /><circle cx="485" cy="101.5" r="4.5" /><circle cx="498.5" cy="101.5" r="4.5" /><circle cx="566" cy="101.5" r="4.5" /><circle cx="633.5" cy="101.5" r="4.5" /><circle cx="741.5" cy="101.5" r="4.5" /><circle cx="755" cy="101.5" r="4.5" /><circle cx="768.5" cy="101.5" r="4.5" /><circle cx="822.5" cy="101.5" r="4.5" /><circle cx="836" cy="101.5" r="4.5" /><circle cx="849.5" cy="101.5" r="4.5" /><circle cx="863" cy="101.5" r="4.5" /><circle cx="930.5" cy="101.5" r="4.5" /><circle cx="944" cy="101.5" r="4.5" /><circle cx="957.5" cy="101.5" r="4.5" /><circle cx="971" cy="101.5" r="4.5" /><circle cx="120.5" cy="115" r="4.5" /><circle cx="134" cy="115" r="4.5" /><circle cx="147.5" cy="115" r="4.5" /><circle cx="161" cy="115" r="4.5" /><circle cx="174.5" cy="115" r="4.5" /><circle cx="228.5" cy="115" r="4.5" /><circle cx="242" cy="115" r="4.5" /><circle cx="255.5" cy="115" r="4.5" /><circle cx="269" cy="115" r="4.5" /><circle cx="282.5" cy="115" r="4.5" /><circle cx="296" cy="115" r="4.5" /><circle cx="309.5" cy="115" r="4.5" /><circle cx="323" cy="115" r="4.5" /><circle cx="336.5" cy="115" r="4.5" /><circle cx="350" cy="115" r="4.5" /><circle cx="363.5" cy="115" r="4.5" /><circle cx="377" cy="115" r="4.5" /><circle cx="390.5" cy="115" r="4.5" /><circle cx="404" cy="115" r="4.5" /><circle cx="417.5" cy="115" r="4.5" /><circle cx="431" cy="115" r="4.5" /><circle cx="444.5" cy="115" r="4.5" /><circle cx="458" cy="115" r="4.5" /><circle cx="471.5" cy="115" r="4.5" /><circle cx="485" cy="115" r="4.5" /><circle cx="498.5" cy="115" r="4.5" /><circle cx="512" cy="115" r="4.5" /><circle cx="525.5" cy="115" r="4.5" /><circle cx="539" cy="115" r="4.5" /><circle cx="552.5" cy="115" r="4.5" /><circle cx="566" cy="115" r="4.5" /><circle cx="606.5" cy="115" r="4.5" /><circle cx="620" cy="115" r="4.5" /><circle cx="633.5" cy="115" r="4.5" /><circle cx="647" cy="115" r="4.5" /><circle cx="660.5" cy="115" r="4.5" /><circle cx="674" cy="115" r="4.5" /><circle cx="687.5" cy="115" r="4.5" /><circle cx="701" cy="115" r="4.5" /><circle cx="714.5" cy="115" r="4.5" /><circle cx="728" cy="115" r="4.5" /><circle cx="741.5" cy="115" r="4.5" /><circle cx="755" cy="115" r="4.5" /><circle cx="768.5" cy="115" r="4.5" /><circle cx="795.5" cy="115" r="4.5" /><circle cx="809" cy="115" r="4.5" /><circle cx="836" cy="115" r="4.5" /><circle cx="863" cy="115" r="4.5" /><circle cx="876.5" cy="115" r="4.5" /><circle cx="930.5" cy="115" r="4.5" /><circle cx="944" cy="115" r="4.5" /><circle cx="957.5" cy="115" r="4.5" /><circle cx="971" cy="115" r="4.5" /><circle cx="120.5" cy="128.5" r="4.5" /><circle cx="134" cy="128.5" r="4.5" /><circle cx="147.5" cy="128.5" r="4.5" /><circle cx="161" cy="128.5" r="4.5" /><circle cx="188" cy="128.5" r="4.5" /><circle cx="201.5" cy="128.5" r="4.5" /><circle cx="215" cy="128.5" r="4.5" /><circle cx="228.5" cy="128.5" r="4.5" /><circle cx="242" cy="128.5" r="4.5" /><circle cx="255.5" cy="128.5" r="4.5" /><circle cx="269" cy="128.5" r="4.5" /><circle cx="282.5" cy="128.5" r="4.5" /><circle cx="296" cy="128.5" r="4.5" /><circle cx="309.5" cy="128.5" r="4.5" /><circle cx="323" cy="128.5" r="4.5" /><circle cx="336.5" cy="128.5" r="4.5" /><circle cx="350" cy="128.5" r="4.5" /><circle cx="363.5" cy="128.5" r="4.5" /><circle cx="377" cy="128.5" r="4.5" /><circle cx="390.5" cy="128.5" r="4.5" /><circle cx="404" cy="128.5" r="4.5" /><circle cx="417.5" cy="128.5" r="4.5" /><circle cx="431" cy="128.5" r="4.5" /><circle cx="444.5" cy="128.5" r="4.5" /><circle cx="458" cy="128.5" r="4.5" /><circle cx="471.5" cy="128.5" r="4.5" /><circle cx="485" cy="128.5" r="4.5" /><circle cx="498.5" cy="128.5" r="4.5" /><circle cx="512" cy="128.5" r="4.5" /><circle cx="525.5" cy="128.5" r="4.5" /><circle cx="539" cy="128.5" r="4.5" /><circle cx="552.5" cy="128.5" r="4.5" /><circle cx="566" cy="128.5" r="4.5" /><circle cx="579.5" cy="128.5" r="4.5" /><circle cx="593" cy="128.5" r="4.5" /><circle cx="606.5" cy="128.5" r="4.5" /><circle cx="620" cy="128.5" r="4.5" /><circle cx="633.5" cy="128.5" r="4.5" /><circle cx="647" cy="128.5" r="4.5" /><circle cx="660.5" cy="128.5" r="4.5" /><circle cx="674" cy="128.5" r="4.5" /><circle cx="687.5" cy="128.5" r="4.5" /><circle cx="701" cy="128.5" r="4.5" /><circle cx="714.5" cy="128.5" r="4.5" /><circle cx="728" cy="128.5" r="4.5" /><circle cx="741.5" cy="128.5" r="4.5" /><circle cx="755" cy="128.5" r="4.5" /><circle cx="768.5" cy="128.5" r="4.5" /><circle cx="782" cy="128.5" r="4.5" /><circle cx="795.5" cy="128.5" r="4.5" /><circle cx="809" cy="128.5" r="4.5" /><circle cx="822.5" cy="128.5" r="4.5" /><circle cx="863" cy="128.5" r="4.5" /><circle cx="876.5" cy="128.5" r="4.5" /><circle cx="890" cy="128.5" r="4.5" /><circle cx="917" cy="128.5" r="4.5" /><circle cx="930.5" cy="128.5" r="4.5" /><circle cx="944" cy="128.5" r="4.5" /><circle cx="93.5" cy="142" r="4.5" /><circle cx="107" cy="142" r="4.5" /><circle cx="120.5" cy="142" r="4.5" /><circle cx="134" cy="142" r="4.5" /><circle cx="147.5" cy="142" r="4.5" /><circle cx="161" cy="142" r="4.5" /><circle cx="174.5" cy="142" r="4.5" /><circle cx="188" cy="142" r="4.5" /><circle cx="201.5" cy="142" r="4.5" /><circle cx="215" cy="142" r="4.5" /><circle cx="228.5" cy="142" r="4.5" /><circle cx="242" cy="142" r="4.5" /><circle cx="255.5" cy="142" r="4.5" /><circle cx="269" cy="142" r="4.5" /><circle cx="282.5" cy="142" r="4.5" /><circle cx="296" cy="142" r="4.5" /><circle cx="309.5" cy="142" r="4.5" /><circle cx="323" cy="142" r="4.5" /><circle cx="336.5" cy="142" r="4.5" /><circle cx="350" cy="142" r="4.5" /><circle cx="363.5" cy="142" r="4.5" /><circle cx="377" cy="142" r="4.5" /><circle cx="390.5" cy="142" r="4.5" /><circle cx="404" cy="142" r="4.5" /><circle cx="417.5" cy="142" r="4.5" /><circle cx="431" cy="142" r="4.5" /><circle cx="444.5" cy="142" r="4.5" /><circle cx="458" cy="142" r="4.5" /><circle cx="471.5" cy="142" r="4.5" /><circle cx="485" cy="142" r="4.5" /><circle cx="498.5" cy="142" r="4.5" /><circle cx="512" cy="142" r="4.5" /><circle cx="525.5" cy="142" r="4.5" /><circle cx="539" cy="142" r="4.5" /><circle cx="552.5" cy="142" r="4.5" /><circle cx="566" cy="142" r="4.5" /><circle cx="620" cy="142" r="4.5" /><circle cx="633.5" cy="142" r="4.5" /><circle cx="647" cy="142" r="4.5" /><circle cx="660.5" cy="142" r="4.5" /><circle cx="674" cy="142" r="4.5" /><circle cx="687.5" cy="142" r="4.5" /><circle cx="701" cy="142" r="4.5" /><circle cx="714.5" cy="142" r="4.5" /><circle cx="728" cy="142" r="4.5" /><circle cx="741.5" cy="142" r="4.5" /><circle cx="755" cy="142" r="4.5" /><circle cx="768.5" cy="142" r="4.5" /><circle cx="782" cy="142" r="4.5" /><circle cx="795.5" cy="142" r="4.5" /><circle cx="809" cy="142" r="4.5" /><circle cx="876.5" cy="142" r="4.5" /><circle cx="930.5" cy="142" r="4.5" /><circle cx="944" cy="142" r="4.5" /><circle cx="93.5" cy="155.5" r="4.5" /><circle cx="107" cy="155.5" r="4.5" /><circle cx="120.5" cy="155.5" r="4.5" /><circle cx="161" cy="155.5" r="4.5" /><circle cx="174.5" cy="155.5" r="4.5" /><circle cx="188" cy="155.5" r="4.5" /><circle cx="201.5" cy="155.5" r="4.5" /><circle cx="215" cy="155.5" r="4.5" /><circle cx="228.5" cy="155.5" r="4.5" /><circle cx="242" cy="155.5" r="4.5" /><circle cx="255.5" cy="155.5" r="4.5" /><circle cx="269" cy="155.5" r="4.5" /><circle cx="282.5" cy="155.5" r="4.5" /><circle cx="296" cy="155.5" r="4.5" /><circle cx="309.5" cy="155.5" r="4.5" /><circle cx="323" cy="155.5" r="4.5" /><circle cx="336.5" cy="155.5" r="4.5" /><circle cx="350" cy="155.5" r="4.5" /><circle cx="363.5" cy="155.5" r="4.5" /><circle cx="377" cy="155.5" r="4.5" /><circle cx="390.5" cy="155.5" r="4.5" /><circle cx="404" cy="155.5" r="4.5" /><circle cx="417.5" cy="155.5" r="4.5" /><circle cx="431" cy="155.5" r="4.5" /><circle cx="444.5" cy="155.5" r="4.5" /><circle cx="458" cy="155.5" r="4.5" /><circle cx="471.5" cy="155.5" r="4.5" /><circle cx="485" cy="155.5" r="4.5" /><circle cx="498.5" cy="155.5" r="4.5" /><circle cx="606.5" cy="155.5" r="4.5" /><circle cx="620" cy="155.5" r="4.5" /><circle cx="633.5" cy="155.5" r="4.5" /><circle cx="647" cy="155.5" r="4.5" /><circle cx="674" cy="155.5" r="4.5" /><circle cx="687.5" cy="155.5" r="4.5" /><circle cx="701" cy="155.5" r="4.5" /><circle cx="714.5" cy="155.5" r="4.5" /><circle cx="728" cy="155.5" r="4.5" /><circle cx="741.5" cy="155.5" r="4.5" /><circle cx="755" cy="155.5" r="4.5" /><circle cx="768.5" cy="155.5" r="4.5" /><circle cx="782" cy="155.5" r="4.5" /><circle cx="795.5" cy="155.5" r="4.5" /><circle cx="849.5" cy="155.5" r="4.5" /><circle cx="863" cy="155.5" r="4.5" /><circle cx="66.5" cy="169" r="4.5" /><circle cx="120.5" cy="169" r="4.5" /><circle cx="134" cy="169" r="4.5" /><circle cx="147.5" cy="169" r="4.5" /><circle cx="161" cy="169" r="4.5" /><circle cx="174.5" cy="169" r="4.5" /><circle cx="188" cy="169" r="4.5" /><circle cx="201.5" cy="169" r="4.5" /><circle cx="215" cy="169" r="4.5" /><circle cx="228.5" cy="169" r="4.5" /><circle cx="242" cy="169" r="4.5" /><circle cx="255.5" cy="169" r="4.5" /><circle cx="269" cy="169" r="4.5" /><circle cx="282.5" cy="169" r="4.5" /><circle cx="296" cy="169" r="4.5" /><circle cx="309.5" cy="169" r="4.5" /><circle cx="323" cy="169" r="4.5" /><circle cx="336.5" cy="169" r="4.5" /><circle cx="350" cy="169" r="4.5" /><circle cx="363.5" cy="169" r="4.5" /><circle cx="377" cy="169" r="4.5" /><circle cx="390.5" cy="169" r="4.5" /><circle cx="404" cy="169" r="4.5" /><circle cx="417.5" cy="169" r="4.5" /><circle cx="431" cy="169" r="4.5" /><circle cx="444.5" cy="169" r="4.5" /><circle cx="512" cy="169" r="4.5" /><circle cx="701" cy="169" r="4.5" /><circle cx="714.5" cy="169" r="4.5" /><circle cx="728" cy="169" r="4.5" /><circle cx="741.5" cy="169" r="4.5" /><circle cx="755" cy="169" r="4.5" /><circle cx="768.5" cy="169" r="4.5" /><circle cx="782" cy="169" r="4.5" /><circle cx="795.5" cy="169" r="4.5" /><circle cx="809" cy="169" r="4.5" /><circle cx="863" cy="169" r="4.5" /><circle cx="876.5" cy="169" r="4.5" /><circle cx="890" cy="169" r="4.5" /><circle cx="53" cy="182.5" r="4.5" /><circle cx="66.5" cy="182.5" r="4.5" /><circle cx="93.5" cy="182.5" r="4.5" /><circle cx="107" cy="182.5" r="4.5" /><circle cx="120.5" cy="182.5" r="4.5" /><circle cx="134" cy="182.5" r="4.5" /><circle cx="147.5" cy="182.5" r="4.5" /><circle cx="161" cy="182.5" r="4.5" /><circle cx="174.5" cy="182.5" r="4.5" /><circle cx="188" cy="182.5" r="4.5" /><circle cx="201.5" cy="182.5" r="4.5" /><circle cx="215" cy="182.5" r="4.5" /><circle cx="228.5" cy="182.5" r="4.5" /><circle cx="242" cy="182.5" r="4.5" /><circle cx="255.5" cy="182.5" r="4.5" /><circle cx="269" cy="182.5" r="4.5" /><circle cx="282.5" cy="182.5" r="4.5" /><circle cx="296" cy="182.5" r="4.5" /><circle cx="309.5" cy="182.5" r="4.5" /><circle cx="323" cy="182.5" r="4.5" /><circle cx="336.5" cy="182.5" r="4.5" /><circle cx="350" cy="182.5" r="4.5" /><circle cx="363.5" cy="182.5" r="4.5" /><circle cx="377" cy="182.5" r="4.5" /><circle cx="390.5" cy="182.5" r="4.5" /><circle cx="404" cy="182.5" r="4.5" /><circle cx="417.5" cy="182.5" r="4.5" /><circle cx="431" cy="182.5" r="4.5" /><circle cx="444.5" cy="182.5" r="4.5" /><circle cx="458" cy="182.5" r="4.5" /><circle cx="714.5" cy="182.5" r="4.5" /><circle cx="728" cy="182.5" r="4.5" /><circle cx="741.5" cy="182.5" r="4.5" /><circle cx="755" cy="182.5" r="4.5" /><circle cx="768.5" cy="182.5" r="4.5" /><circle cx="782" cy="182.5" r="4.5" /><circle cx="795.5" cy="182.5" r="4.5" /><circle cx="809" cy="182.5" r="4.5" /><circle cx="822.5" cy="182.5" r="4.5" /><circle cx="836" cy="182.5" r="4.5" /><circle cx="849.5" cy="182.5" r="4.5" /><circle cx="863" cy="182.5" r="4.5" /><circle cx="876.5" cy="182.5" r="4.5" /><circle cx="890" cy="182.5" r="4.5" /><circle cx="903.5" cy="182.5" r="4.5" /><circle cx="80" cy="196" r="4.5" /><circle cx="93.5" cy="196" r="4.5" /><circle cx="107" cy="196" r="4.5" /><circle cx="120.5" cy="196" r="4.5" /><circle cx="134" cy="196" r="4.5" /><circle cx="147.5" cy="196" r="4.5" /><circle cx="161" cy="196" r="4.5" /><circle cx="174.5" cy="196" r="4.5" /><circle cx="188" cy="196" r="4.5" /><circle cx="201.5" cy="196" r="4.5" /><circle cx="215" cy="196" r="4.5" /><circle cx="228.5" cy="196" r="4.5" /><circle cx="242" cy="196" r="4.5" /><circle cx="255.5" cy="196" r="4.5" /><circle cx="269" cy="196" r="4.5" /><circle cx="282.5" cy="196" r="4.5" /><circle cx="296" cy="196" r="4.5" /><circle cx="309.5" cy="196" r="4.5" /><circle cx="323" cy="196" r="4.5" /><circle cx="336.5" cy="196" r="4.5" /><circle cx="350" cy="196" r="4.5" /><circle cx="363.5" cy="196" r="4.5" /><circle cx="377" cy="196" r="4.5" /><circle cx="390.5" cy="196" r="4.5" /><circle cx="404" cy="196" r="4.5" /><circle cx="417.5" cy="196" r="4.5" /><circle cx="431" cy="196" r="4.5" /><circle cx="444.5" cy="196" r="4.5" /><circle cx="458" cy="196" r="4.5" /><circle cx="498.5" cy="196" r="4.5" /><circle cx="714.5" cy="196" r="4.5" /><circle cx="728" cy="196" r="4.5" /><circle cx="741.5" cy="196" r="4.5" /><circle cx="755" cy="196" r="4.5" /><circle cx="768.5" cy="196" r="4.5" /><circle cx="782" cy="196" r="4.5" /><circle cx="795.5" cy="196" r="4.5" /><circle cx="809" cy="196" r="4.5" /><circle cx="822.5" cy="196" r="4.5" /><circle cx="836" cy="196" r="4.5" /><circle cx="849.5" cy="196" r="4.5" /><circle cx="863" cy="196" r="4.5" /><circle cx="876.5" cy="196" r="4.5" /><circle cx="903.5" cy="196" r="4.5" /><circle cx="80" cy="209.5" r="4.5" /><circle cx="93.5" cy="209.5" r="4.5" /><circle cx="107" cy="209.5" r="4.5" /><circle cx="120.5" cy="209.5" r="4.5" /><circle cx="134" cy="209.5" r="4.5" /><circle cx="147.5" cy="209.5" r="4.5" /><circle cx="188" cy="209.5" r="4.5" /><circle cx="201.5" cy="209.5" r="4.5" /><circle cx="228.5" cy="209.5" r="4.5" /><circle cx="242" cy="209.5" r="4.5" /><circle cx="255.5" cy="209.5" r="4.5" /><circle cx="269" cy="209.5" r="4.5" /><circle cx="282.5" cy="209.5" r="4.5" /><circle cx="296" cy="209.5" r="4.5" /><circle cx="309.5" cy="209.5" r="4.5" /><circle cx="323" cy="209.5" r="4.5" /><circle cx="336.5" cy="209.5" r="4.5" /><circle cx="350" cy="209.5" r="4.5" /><circle cx="363.5" cy="209.5" r="4.5" /><circle cx="377" cy="209.5" r="4.5" /><circle cx="390.5" cy="209.5" r="4.5" /><circle cx="404" cy="209.5" r="4.5" /><circle cx="417.5" cy="209.5" r="4.5" /><circle cx="431" cy="209.5" r="4.5" /><circle cx="444.5" cy="209.5" r="4.5" /><circle cx="728" cy="209.5" r="4.5" /><circle cx="741.5" cy="209.5" r="4.5" /><circle cx="755" cy="209.5" r="4.5" /><circle cx="768.5" cy="209.5" r="4.5" /><circle cx="782" cy="209.5" r="4.5" /><circle cx="795.5" cy="209.5" r="4.5" /><circle cx="809" cy="209.5" r="4.5" /><circle cx="822.5" cy="209.5" r="4.5" /><circle cx="836" cy="209.5" r="4.5" /><circle cx="849.5" cy="209.5" r="4.5" /><circle cx="863" cy="209.5" r="4.5" /><circle cx="876.5" cy="209.5" r="4.5" /><circle cx="890" cy="209.5" r="4.5" /><circle cx="53" cy="223" r="4.5" /><circle cx="66.5" cy="223" r="4.5" /><circle cx="80" cy="223" r="4.5" /><circle cx="107" cy="223" r="4.5" /><circle cx="134" cy="223" r="4.5" /><circle cx="147.5" cy="223" r="4.5" /><circle cx="188" cy="223" r="4.5" /><circle cx="201.5" cy="223" r="4.5" /><circle cx="228.5" cy="223" r="4.5" /><circle cx="242" cy="223" r="4.5" /><circle cx="255.5" cy="223" r="4.5" /><circle cx="269" cy="223" r="4.5" /><circle cx="282.5" cy="223" r="4.5" /><circle cx="296" cy="223" r="4.5" /><circle cx="309.5" cy="223" r="4.5" /><circle cx="323" cy="223" r="4.5" /><circle cx="336.5" cy="223" r="4.5" /><circle cx="350" cy="223" r="4.5" /><circle cx="363.5" cy="223" r="4.5" /><circle cx="377" cy="223" r="4.5" /><circle cx="390.5" cy="223" r="4.5" /><circle cx="404" cy="223" r="4.5" /><circle cx="417.5" cy="223" r="4.5" /><circle cx="431" cy="223" r="4.5" /><circle cx="458" cy="223" r="4.5" /><circle cx="728" cy="223" r="4.5" /><circle cx="741.5" cy="223" r="4.5" /><circle cx="755" cy="223" r="4.5" /><circle cx="768.5" cy="223" r="4.5" /><circle cx="782" cy="223" r="4.5" /><circle cx="795.5" cy="223" r="4.5" /><circle cx="809" cy="223" r="4.5" /><circle cx="849.5" cy="223" r="4.5" /><circle cx="863" cy="223" r="4.5" /><circle cx="53" cy="236.5" r="4.5" /><circle cx="66.5" cy="236.5" r="4.5" /><circle cx="134" cy="236.5" r="4.5" /><circle cx="147.5" cy="236.5" r="4.5" /><circle cx="161" cy="236.5" r="4.5" /><circle cx="174.5" cy="236.5" r="4.5" /><circle cx="188" cy="236.5" r="4.5" /><circle cx="201.5" cy="236.5" r="4.5" /><circle cx="228.5" cy="236.5" r="4.5" /><circle cx="242" cy="236.5" r="4.5" /><circle cx="255.5" cy="236.5" r="4.5" /><circle cx="269" cy="236.5" r="4.5" /><circle cx="282.5" cy="236.5" r="4.5" /><circle cx="296" cy="236.5" r="4.5" /><circle cx="309.5" cy="236.5" r="4.5" /><circle cx="323" cy="236.5" r="4.5" /><circle cx="336.5" cy="236.5" r="4.5" /><circle cx="350" cy="236.5" r="4.5" /><circle cx="363.5" cy="236.5" r="4.5" /><circle cx="377" cy="236.5" r="4.5" /><circle cx="390.5" cy="236.5" r="4.5" /><circle cx="404" cy="236.5" r="4.5" /><circle cx="417.5" cy="236.5" r="4.5" /><circle cx="458" cy="236.5" r="4.5" /><circle cx="728" cy="236.5" r="4.5" /><circle cx="741.5" cy="236.5" r="4.5" /><circle cx="755" cy="236.5" r="4.5" /><circle cx="768.5" cy="236.5" r="4.5" /><circle cx="782" cy="236.5" r="4.5" /><circle cx="795.5" cy="236.5" r="4.5" /><circle cx="809" cy="236.5" r="4.5" /><circle cx="822.5" cy="236.5" r="4.5" /><circle cx="836" cy="236.5" r="4.5" /><circle cx="849.5" cy="236.5" r="4.5" /><circle cx="53" cy="250" r="4.5" /><circle cx="66.5" cy="250" r="4.5" /><circle cx="80" cy="250" r="4.5" /><circle cx="93.5" cy="250" r="4.5" /><circle cx="107" cy="250" r="4.5" /><circle cx="174.5" cy="250" r="4.5" /><circle cx="188" cy="250" r="4.5" /><circle cx="201.5" cy="250" r="4.5" /><circle cx="215" cy="250" r="4.5" /><circle cx="228.5" cy="250" r="4.5" /><circle cx="242" cy="250" r="4.5" /><circle cx="255.5" cy="250" r="4.5" /><circle cx="269" cy="250" r="4.5" /><circle cx="282.5" cy="250" r="4.5" /><circle cx="296" cy="250" r="4.5" /><circle cx="309.5" cy="250" r="4.5" /><circle cx="323" cy="250" r="4.5" /><circle cx="336.5" cy="250" r="4.5" /><circle cx="350" cy="250" r="4.5" /><circle cx="363.5" cy="250" r="4.5" /><circle cx="377" cy="250" r="4.5" /><circle cx="390.5" cy="250" r="4.5" /><circle cx="404" cy="250" r="4.5" /><circle cx="431" cy="250" r="4.5" /><circle cx="444.5" cy="250" r="4.5" /><circle cx="741.5" cy="250" r="4.5" /><circle cx="755" cy="250" r="4.5" /><circle cx="768.5" cy="250" r="4.5" /><circle cx="782" cy="250" r="4.5" /><circle cx="795.5" cy="250" r="4.5" /><circle cx="809" cy="250" r="4.5" /><circle cx="822.5" cy="250" r="4.5" /><circle cx="836" cy="250" r="4.5" /><circle cx="26" cy="263.5" r="4.5" /><circle cx="39.5" cy="263.5" r="4.5" /><circle cx="53" cy="263.5" r="4.5" /><circle cx="66.5" cy="263.5" r="4.5" /><circle cx="80" cy="263.5" r="4.5" /><circle cx="93.5" cy="263.5" r="4.5" /><circle cx="107" cy="263.5" r="4.5" /><circle cx="120.5" cy="263.5" r="4.5" /><circle cx="134" cy="263.5" r="4.5" /><circle cx="147.5" cy="263.5" r="4.5" /><circle cx="161" cy="263.5" r="4.5" /><circle cx="174.5" cy="263.5" r="4.5" /><circle cx="188" cy="263.5" r="4.5" /><circle cx="201.5" cy="263.5" r="4.5" /><circle cx="215" cy="263.5" r="4.5" /><circle cx="228.5" cy="263.5" r="4.5" /><circle cx="242" cy="263.5" r="4.5" /><circle cx="255.5" cy="263.5" r="4.5" /><circle cx="269" cy="263.5" r="4.5" /><circle cx="282.5" cy="263.5" r="4.5" /><circle cx="296" cy="263.5" r="4.5" /><circle cx="309.5" cy="263.5" r="4.5" /><circle cx="323" cy="263.5" r="4.5" /><circle cx="336.5" cy="263.5" r="4.5" /><circle cx="350" cy="263.5" r="4.5" /><circle cx="363.5" cy="263.5" r="4.5" /><circle cx="377" cy="263.5" r="4.5" /><circle cx="390.5" cy="263.5" r="4.5" /><circle cx="404" cy="263.5" r="4.5" /><circle cx="755" cy="263.5" r="4.5" /><circle cx="768.5" cy="263.5" r="4.5" /><circle cx="782" cy="263.5" r="4.5" /><circle cx="795.5" cy="263.5" r="4.5" /><circle cx="836" cy="263.5" r="4.5" /><circle cx="26" cy="277" r="4.5" /><circle cx="39.5" cy="277" r="4.5" /><circle cx="53" cy="277" r="4.5" /><circle cx="66.5" cy="277" r="4.5" /><circle cx="80" cy="277" r="4.5" /><circle cx="93.5" cy="277" r="4.5" /><circle cx="107" cy="277" r="4.5" /><circle cx="120.5" cy="277" r="4.5" /><circle cx="134" cy="277" r="4.5" /><circle cx="147.5" cy="277" r="4.5" /><circle cx="161" cy="277" r="4.5" /><circle cx="188" cy="277" r="4.5" /><circle cx="201.5" cy="277" r="4.5" /><circle cx="215" cy="277" r="4.5" /><circle cx="228.5" cy="277" r="4.5" /><circle cx="269" cy="277" r="4.5" /><circle cx="282.5" cy="277" r="4.5" /><circle cx="296" cy="277" r="4.5" /><circle cx="309.5" cy="277" r="4.5" /><circle cx="323" cy="277" r="4.5" /><circle cx="336.5" cy="277" r="4.5" /><circle cx="350" cy="277" r="4.5" /><circle cx="363.5" cy="277" r="4.5" /><circle cx="377" cy="277" r="4.5" /><circle cx="390.5" cy="277" r="4.5" /><circle cx="755" cy="277" r="4.5" /><circle cx="768.5" cy="277" r="4.5" /><circle cx="782" cy="277" r="4.5" /><circle cx="26" cy="290.5" r="4.5" /><circle cx="39.5" cy="290.5" r="4.5" /><circle cx="53" cy="290.5" r="4.5" /><circle cx="66.5" cy="290.5" r="4.5" /><circle cx="80" cy="290.5" r="4.5" /><circle cx="93.5" cy="290.5" r="4.5" /><circle cx="107" cy="290.5" r="4.5" /><circle cx="120.5" cy="290.5" r="4.5" /><circle cx="134" cy="290.5" r="4.5" /><circle cx="147.5" cy="290.5" r="4.5" /><circle cx="161" cy="290.5" r="4.5" /><circle cx="174.5" cy="290.5" r="4.5" /><circle cx="188" cy="290.5" r="4.5" /><circle cx="201.5" cy="290.5" r="4.5" /><circle cx="215" cy="290.5" r="4.5" /><circle cx="228.5" cy="290.5" r="4.5" /><circle cx="282.5" cy="290.5" r="4.5" /><circle cx="296" cy="290.5" r="4.5" /><circle cx="309.5" cy="290.5" r="4.5" /><circle cx="336.5" cy="290.5" r="4.5" /><circle cx="350" cy="290.5" r="4.5" /><circle cx="363.5" cy="290.5" r="4.5" /><circle cx="782" cy="290.5" r="4.5" /><circle cx="795.5" cy="290.5" r="4.5" /><circle cx="822.5" cy="290.5" r="4.5" /><circle cx="849.5" cy="290.5" r="4.5" /><circle cx="39.5" cy="304" r="4.5" /><circle cx="53" cy="304" r="4.5" /><circle cx="66.5" cy="304" r="4.5" /><circle cx="80" cy="304" r="4.5" /><circle cx="93.5" cy="304" r="4.5" /><circle cx="107" cy="304" r="4.5" /><circle cx="120.5" cy="304" r="4.5" /><circle cx="134" cy="304" r="4.5" /><circle cx="147.5" cy="304" r="4.5" /><circle cx="161" cy="304" r="4.5" /><circle cx="174.5" cy="304" r="4.5" /><circle cx="201.5" cy="304" r="4.5" /><circle cx="215" cy="304" r="4.5" /><circle cx="282.5" cy="304" r="4.5" /><circle cx="296" cy="304" r="4.5" /><circle cx="336.5" cy="304" r="4.5" /><circle cx="350" cy="304" r="4.5" /><circle cx="363.5" cy="304" r="4.5" /><circle cx="404" cy="304" r="4.5" /><circle cx="795.5" cy="304" r="4.5" /><circle cx="809" cy="304" r="4.5" /><circle cx="822.5" cy="304" r="4.5" /><circle cx="39.5" cy="317.5" r="4.5" /><circle cx="53" cy="317.5" r="4.5" /><circle cx="66.5" cy="317.5" r="4.5" /><circle cx="80" cy="317.5" r="4.5" /><circle cx="93.5" cy="317.5" r="4.5" /><circle cx="107" cy="317.5" r="4.5" /><circle cx="120.5" cy="317.5" r="4.5" /><circle cx="134" cy="317.5" r="4.5" /><circle cx="147.5" cy="317.5" r="4.5" /><circle cx="161" cy="317.5" r="4.5" /><circle cx="174.5" cy="317.5" r="4.5" /><circle cx="188" cy="317.5" r="4.5" /><circle cx="215" cy="317.5" r="4.5" /><circle cx="282.5" cy="317.5" r="4.5" /><circle cx="363.5" cy="317.5" r="4.5" /><circle cx="404" cy="317.5" r="4.5" /><circle cx="417.5" cy="317.5" r="4.5" /><circle cx="863" cy="317.5" r="4.5" /><circle cx="53" cy="331" r="4.5" /><circle cx="66.5" cy="331" r="4.5" /><circle cx="80" cy="331" r="4.5" /><circle cx="93.5" cy="331" r="4.5" /><circle cx="107" cy="331" r="4.5" /><circle cx="120.5" cy="331" r="4.5" /><circle cx="134" cy="331" r="4.5" /><circle cx="147.5" cy="331" r="4.5" /><circle cx="161" cy="331" r="4.5" /><circle cx="174.5" cy="331" r="4.5" /><circle cx="188" cy="331" r="4.5" /><circle cx="201.5" cy="331" r="4.5" /><circle cx="296" cy="331" r="4.5" /><circle cx="350" cy="331" r="4.5" /><circle cx="417.5" cy="331" r="4.5" /><circle cx="849.5" cy="331" r="4.5" /><circle cx="863" cy="331" r="4.5" /><circle cx="876.5" cy="331" r="4.5" /><circle cx="890" cy="331" r="4.5" /><circle cx="903.5" cy="331" r="4.5" /><circle cx="107" cy="344.5" r="4.5" /><circle cx="120.5" cy="344.5" r="4.5" /><circle cx="134" cy="344.5" r="4.5" /><circle cx="147.5" cy="344.5" r="4.5" /><circle cx="161" cy="344.5" r="4.5" /><circle cx="174.5" cy="344.5" r="4.5" /><circle cx="188" cy="344.5" r="4.5" /><circle cx="350" cy="344.5" r="4.5" /><circle cx="377" cy="344.5" r="4.5" /><circle cx="390.5" cy="344.5" r="4.5" /><circle cx="849.5" cy="344.5" r="4.5" /><circle cx="863" cy="344.5" r="4.5" /><circle cx="876.5" cy="344.5" r="4.5" /><circle cx="890" cy="344.5" r="4.5" /><circle cx="903.5" cy="344.5" r="4.5" /><circle cx="917" cy="344.5" r="4.5" /><circle cx="107" cy="358" r="4.5" /><circle cx="120.5" cy="358" r="4.5" /><circle cx="134" cy="358" r="4.5" /><circle cx="147.5" cy="358" r="4.5" /><circle cx="161" cy="358" r="4.5" /><circle cx="174.5" cy="358" r="4.5" /><circle cx="363.5" cy="358" r="4.5" /><circle cx="390.5" cy="358" r="4.5" /><circle cx="404" cy="358" r="4.5" /><circle cx="431" cy="358" r="4.5" /><circle cx="444.5" cy="358" r="4.5" /><circle cx="458" cy="358" r="4.5" /><circle cx="849.5" cy="358" r="4.5" /><circle cx="863" cy="358" r="4.5" /><circle cx="876.5" cy="358" r="4.5" /><circle cx="890" cy="358" r="4.5" /><circle cx="903.5" cy="358" r="4.5" /><circle cx="917" cy="358" r="4.5" /><circle cx="930.5" cy="358" r="4.5" /><circle cx="944" cy="358" r="4.5" /><circle cx="120.5" cy="371.5" r="4.5" /><circle cx="134" cy="371.5" r="4.5" /><circle cx="147.5" cy="371.5" r="4.5" /><circle cx="161" cy="371.5" r="4.5" /><circle cx="174.5" cy="371.5" r="4.5" /><circle cx="377" cy="371.5" r="4.5" /><circle cx="390.5" cy="371.5" r="4.5" /><circle cx="458" cy="371.5" r="4.5" /><circle cx="471.5" cy="371.5" r="4.5" /><circle cx="849.5" cy="371.5" r="4.5" /><circle cx="863" cy="371.5" r="4.5" /><circle cx="876.5" cy="371.5" r="4.5" /><circle cx="890" cy="371.5" r="4.5" /><circle cx="903.5" cy="371.5" r="4.5" /><circle cx="917" cy="371.5" r="4.5" /><circle cx="930.5" cy="371.5" r="4.5" /><circle cx="944" cy="371.5" r="4.5" /><circle cx="957.5" cy="371.5" r="4.5" /><circle cx="120.5" cy="385" r="4.5" /><circle cx="134" cy="385" r="4.5" /><circle cx="147.5" cy="385" r="4.5" /><circle cx="161" cy="385" r="4.5" /><circle cx="174.5" cy="385" r="4.5" /><circle cx="444.5" cy="385" r="4.5" /><circle cx="849.5" cy="385" r="4.5" /><circle cx="863" cy="385" r="4.5" /><circle cx="876.5" cy="385" r="4.5" /><circle cx="890" cy="385" r="4.5" /><circle cx="903.5" cy="385" r="4.5" /><circle cx="917" cy="385" r="4.5" /><circle cx="930.5" cy="385" r="4.5" /><circle cx="944" cy="385" r="4.5" /><circle cx="957.5" cy="385" r="4.5" /><circle cx="107" cy="398.5" r="4.5" /><circle cx="120.5" cy="398.5" r="4.5" /><circle cx="134" cy="398.5" r="4.5" /><circle cx="147.5" cy="398.5" r="4.5" /><circle cx="161" cy="398.5" r="4.5" /><circle cx="174.5" cy="398.5" r="4.5" /><circle cx="201.5" cy="398.5" r="4.5" /><circle cx="417.5" cy="398.5" r="4.5" /><circle cx="431" cy="398.5" r="4.5" /><circle cx="444.5" cy="398.5" r="4.5" /><circle cx="471.5" cy="398.5" r="4.5" /><circle cx="876.5" cy="398.5" r="4.5" /><circle cx="890" cy="398.5" r="4.5" /><circle cx="903.5" cy="398.5" r="4.5" /><circle cx="917" cy="398.5" r="4.5" /><circle cx="930.5" cy="398.5" r="4.5" /><circle cx="944" cy="398.5" r="4.5" /><circle cx="120.5" cy="412" r="4.5" /><circle cx="134" cy="412" r="4.5" /><circle cx="147.5" cy="412" r="4.5" /><circle cx="161" cy="412" r="4.5" /><circle cx="201.5" cy="412" r="4.5" /><circle cx="390.5" cy="412" r="4.5" /><circle cx="404" cy="412" r="4.5" /><circle cx="417.5" cy="412" r="4.5" /><circle cx="431" cy="412" r="4.5" /><circle cx="444.5" cy="412" r="4.5" /><circle cx="458" cy="412" r="4.5" /><circle cx="471.5" cy="412" r="4.5" /><circle cx="876.5" cy="412" r="4.5" /><circle cx="890" cy="412" r="4.5" /><circle cx="903.5" cy="412" r="4.5" /><circle cx="917" cy="412" r="4.5" /><circle cx="930.5" cy="412" r="4.5" /><circle cx="944" cy="412" r="4.5" /><circle cx="120.5" cy="425.5" r="4.5" /><circle cx="134" cy="425.5" r="4.5" /><circle cx="147.5" cy="425.5" r="4.5" /><circle cx="161" cy="425.5" r="4.5" /><circle cx="390.5" cy="425.5" r="4.5" /><circle cx="404" cy="425.5" r="4.5" /><circle cx="417.5" cy="425.5" r="4.5" /><circle cx="431" cy="425.5" r="4.5" /><circle cx="444.5" cy="425.5" r="4.5" /><circle cx="458" cy="425.5" r="4.5" /><circle cx="471.5" cy="425.5" r="4.5" /><circle cx="485" cy="425.5" r="4.5" /><circle cx="876.5" cy="425.5" r="4.5" /><circle cx="890" cy="425.5" r="4.5" /><circle cx="903.5" cy="425.5" r="4.5" /><circle cx="917" cy="425.5" r="4.5" /><circle cx="134" cy="439" r="4.5" /><circle cx="147.5" cy="439" r="4.5" /><circle cx="390.5" cy="439" r="4.5" /><circle cx="404" cy="439" r="4.5" /><circle cx="417.5" cy="439" r="4.5" /><circle cx="431" cy="439" r="4.5" /><circle cx="444.5" cy="439" r="4.5" /><circle cx="458" cy="439" r="4.5" /><circle cx="471.5" cy="439" r="4.5" /><circle cx="485" cy="439" r="4.5" /><circle cx="876.5" cy="439" r="4.5" /><circle cx="890" cy="439" r="4.5" /><circle cx="903.5" cy="439" r="4.5" /><circle cx="917" cy="439" r="4.5" /><circle cx="458" cy="452.5" r="4.5" /><circle cx="471.5" cy="452.5" r="4.5" /><circle cx="485" cy="452.5" r="4.5" /><circle cx="863" cy="452.5" r="4.5" /><circle cx="876.5" cy="452.5" r="4.5" /><circle cx="890" cy="452.5" r="4.5" /><circle cx="903.5" cy="452.5" r="4.5" /><circle cx="552.5" cy="466" r="4.5" /><circle cx="863" cy="466" r="4.5" /><circle cx="876.5" cy="466" r="4.5" /><circle cx="890" cy="466" r="4.5" /><circle cx="863" cy="479.5" r="4.5" /><circle cx="876.5" cy="479.5" r="4.5" /><circle cx="863" cy="493" r="4.5" /><circle cx="876.5" cy="493" r="4.5" /><circle cx="863" cy="506.5" r="4.5" /></g>
+
+                <!-- Delicate Dotted Export Network Arcs from South Korea -->
+                <g aria-hidden="true">
+                  <path class="export-arc" data-country="china" d="M425 240 Q383.5 223 374 242" />
+                  <path class="export-arc" data-country="japan" d="M425 240 Q455 225.5 457 239" />
+                  <path class="export-arc" data-country="taiwan" d="M425 240 Q427.5 269 406 286" />
+                  <path class="export-arc" data-country="hongkong" d="M425 240 Q397.5 277.5 386 291" />
+                  <path class="export-arc" data-country="vietnam" d="M425 240 Q384.5 293.5 368 315" />
+                  <path class="export-arc" data-country="singapore" d="M425 240 Q411.5 323 362 358" />
+                  <path class="export-arc" data-country="australia" d="M425 240 Q495.5 338 482 448" />
+                  <path class="export-arc" data-country="canada" d="M425 240 Q587.5 127.5 750 167" />
+                  <path class="export-arc" data-country="usa" d="M425 240 Q614.5 184 780 240" />
+                </g>
+
+                <!-- 9 Destination Concentric Double-Ring Markers -->
+                <g class="export-pin-group" data-country="china">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="374" cy="242" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="374" cy="242" r="5.3" fill="none" stroke="#FFFFFF" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="374" cy="242" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="358" y="247" text-anchor="end">중국</text>
+                </g>
+
+                <g class="export-pin-group" data-country="japan">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="457" cy="239" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="457" cy="239" r="5.3" fill="none" stroke="#FFFFFF" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="457" cy="239" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="473" y="244" text-anchor="start">일본</text>
+                </g>
+
+                <g class="export-pin-group" data-country="hongkong">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="386" cy="291" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="386" cy="291" r="5.3" fill="none" stroke="#7A92E3" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="386" cy="291" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="370" y="296" text-anchor="end">홍콩</text>
+                </g>
+
+                <g class="export-pin-group" data-country="taiwan">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="406" cy="286" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="406" cy="286" r="5.3" fill="none" stroke="#FFFFFF" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="406" cy="286" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="422" y="291" text-anchor="start">대만</text>
+                </g>
+
+                <g class="export-pin-group" data-country="vietnam">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="368" cy="315" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="368" cy="315" r="5.3" fill="none" stroke="#7A92E3" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="368" cy="315" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="352" y="320" text-anchor="end">베트남</text>
+                </g>
+
+                <g class="export-pin-group" data-country="singapore">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="362" cy="358" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="362" cy="358" r="5.3" fill="none" stroke="#7A92E3" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="362" cy="358" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="362" y="384" text-anchor="middle">싱가포르</text>
+                </g>
+
+                <g class="export-pin-group" data-country="australia">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="482" cy="448" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="482" cy="448" r="5.3" fill="none" stroke="#7A92E3" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="482" cy="448" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="498" y="453" text-anchor="start">호주</text>
+                </g>
+
+                <g class="export-pin-group" data-country="canada">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="750" cy="167" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="750" cy="167" r="5.3" fill="none" stroke="#FFFFFF" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="750" cy="167" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="750" y="148" text-anchor="middle">캐나다</text>
+                </g>
+
+                <g class="export-pin-group" data-country="usa">
+                  <g class="export-pin-rings">
+                    <circle class="export-pin-outer" cx="780" cy="240" r="9.2" fill="rgba(11, 18, 32, 0.82)" stroke="#00BCE8" stroke-width="1.65" />
+                    <circle class="export-pin-inner" cx="780" cy="240" r="5.3" fill="none" stroke="#7A92E3" stroke-width="1.55" />
+                    <circle class="export-pin-core" cx="780" cy="240" r="1.9" fill="#00BCE8" />
+                  </g>
+                  <text class="export-pin-label" x="780" y="266" text-anchor="middle">미국</text>
+                </g>
+
+                <!-- Origin Hub: South Korea Concentric Double-Ring Beacon + Dotted Stem Badge -->
+                <g aria-label="출발 기점 한국 본사">
+                  <line x1="425" y1="227" x2="425" y2="213" stroke="#00BCE8" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round" />
+                  <circle class="export-origin-ripple" cx="425" cy="240" r="14" fill="none" stroke="#00BCE8" stroke-width="1.5" />
+                  <circle class="export-origin-ripple is-delay" cx="425" cy="240" r="14" fill="none" stroke="#485DAB" stroke-width="1.4" />
+                  <circle cx="425" cy="240" r="11.5" fill="#0D1422" stroke="#00BCE8" stroke-width="2" />
+                  <circle cx="425" cy="240" r="6.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+                  <circle cx="425" cy="240" r="2.8" fill="#00D4F5" />
+                  <rect x="374" y="185" width="102" height="27" rx="13.5" fill="url(#ojHqPillGrad)" stroke="#7DD3FC" stroke-width="1.2" />
+                  <text x="425" y="203" text-anchor="middle" fill="#FFFFFF" font-family="'Pretendard Variable','Pretendard',sans-serif" font-size="13" font-weight="800">한국 · 본사</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="export-info-grid">
+            <!-- Regional Country Tags Card -->
+            <div class="export-info-card reveal">
+              <div>
+                <span class="export-card-kicker">EXPORT DESTINATIONS</span>
+                <h3 class="export-card-title">권역별 해외 공급 국가 (총 9개국)</h3>
+              </div>
+              <div class="region-stack">
+                <div class="region-row">
+                  <span class="region-label">아시아 (6)</span>
+                  <div class="region-tags">
+                    <button type="button" class="country-tag" data-country="taiwan">대만</button>
+                    <button type="button" class="country-tag" data-country="hongkong">홍콩</button>
+                    <button type="button" class="country-tag" data-country="singapore">싱가포르</button>
+                    <button type="button" class="country-tag" data-country="china">중국</button>
+                    <button type="button" class="country-tag" data-country="japan">일본</button>
+                    <button type="button" class="country-tag" data-country="vietnam">베트남</button>
+                  </div>
+                </div>
+                <div class="region-row">
+                  <span class="region-label">북미 · 오세아니아 (3)</span>
+                  <div class="region-tags">
+                    <button type="button" class="country-tag" data-country="usa">미국</button>
+                    <button type="button" class="country-tag" data-country="canada">캐나다</button>
+                    <button type="button" class="country-tag" data-country="australia">호주</button>
+                  </div>
+                </div>
+              </div>
+              <div class="export-dest-note">
+                <span>✈️ 전 국가 수출 검역 및 초저온 항공·해상 콜드체인 기준 통과</span>
+              </div>
+            </div>
+
+            <!-- Core Cold-Chain Capability Badges Card -->
+            <div class="export-info-card reveal">
+              <div>
+                <span class="export-card-kicker">VERIFIED CAPABILITY</span>
+                <h3 class="export-card-title">검증된 수출·보냉 물류 역량</h3>
+              </div>
+              <div class="export-badge-list">
+                <div class="export-proof-badge">
+                  <span class="export-proof-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2l7 4v6c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div class="export-proof-copy">
+                    <strong>수출 검역·포장 기준 충족</strong>
+                    <span>까다로운 해외 통관·검역 기준에 맞춘 정품 선별과 위생 열접착 실링 관리</span>
+                  </div>
+                </div>
+
+                <div class="export-proof-badge">
+                  <span class="export-proof-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <div class="export-proof-copy">
+                    <strong>해외 콜드체인·항공 운송 경험</strong>
+                    <span>장거리 항공(Air) 운송에도 선도를 지키는 초저온 급냉·3중 보냉 포장 노하우</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1445,6 +2138,30 @@
       window.addEventListener('scroll', updateTimeline, { passive: true });
       window.addEventListener('resize', updateTimeline, { passive: true });
       updateTimeline();
+    })();
+
+    (function () {
+      const countryTags = Array.from(document.querySelectorAll('#globalExport .country-tag'));
+      const mapArcs = Array.from(document.querySelectorAll('#globalExport .export-arc'));
+      const mapPins = Array.from(document.querySelectorAll('#globalExport .export-pin-group'));
+      if (!countryTags.length) return;
+
+      function setFocusCountry(code) {
+        countryTags.forEach(function (el) { el.classList.toggle('is-focus', Boolean(code) && el.dataset.country === code); });
+        mapArcs.forEach(function (el) { el.classList.toggle('is-focus', Boolean(code) && el.dataset.country === code); });
+        mapPins.forEach(function (el) { el.classList.toggle('is-focus', Boolean(code) && el.dataset.country === code); });
+      }
+
+      let pinnedCode = '';
+      countryTags.concat(mapPins).forEach(function (el) {
+        const code = el.dataset.country;
+        el.addEventListener('mouseenter', function () { setFocusCountry(code); });
+        el.addEventListener('mouseleave', function () { setFocusCountry(pinnedCode); });
+        el.addEventListener('click', function () {
+          pinnedCode = pinnedCode === code ? '' : code;
+          setFocusCountry(pinnedCode);
+        });
+      });
     })();
   </script>
 </body>
